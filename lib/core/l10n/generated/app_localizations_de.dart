@@ -13,7 +13,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appName => 'Mizan';
 
   @override
-  String get appTagline => 'Intelligenter Rechnungsrechner';
+  String get appTagline => 'Intelligenter Rechner für Versorgungsrechnungen';
 
   @override
   String get homeSectionServices => 'Rechner';
@@ -23,13 +23,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get serviceElectricityDescription =>
-      'Schätzung nach Stufen- und Doppeltarifen';
+      'Gestaffelte und Doppeltarif-Schätzungen';
 
   @override
   String get serviceGas => 'Gas';
 
   @override
-  String get serviceGasDescription => 'Schätzung in Wärmeeinheit (th)';
+  String get serviceGasDescription => 'Schätzungen in Wärmeeinheiten (th)';
 
   @override
   String get serviceWater => 'Wasser';
@@ -41,7 +41,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get serviceSalary => 'Gehalt & Budget';
 
   @override
-  String get serviceSalaryDescription => 'Monatliche Ausgaben planen';
+  String get serviceSalaryDescription => 'Plane deine Monatsausgaben';
 
   @override
   String get comingSoon => 'Demnächst';
@@ -50,7 +50,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get themeLabel => 'Erscheinungsbild';
 
   @override
-  String get themeSystem => 'System';
+  String get themeSystem => 'Systemstandard';
 
   @override
   String get themeLight => 'Hell';
@@ -68,11 +68,312 @@ class AppLocalizationsDe extends AppLocalizations {
   String get fontLabel => 'Schriftart';
 
   @override
-  String get disclaimerShort =>
-      'Nur eine Schätzung — keine offizielle Rechnung.';
+  String get disclaimerShort => 'Nur Schätzung — keine offizielle Rechnung.';
 
   @override
   String versionLabel(String version) {
     return 'Version $version';
+  }
+
+  @override
+  String get calculatorTitle => 'Rechnungsrechner';
+
+  @override
+  String get energyBoth => 'Strom + Gas';
+
+  @override
+  String get sectionElectricity => 'Strom';
+
+  @override
+  String get sectionGas => 'Gas';
+
+  @override
+  String get tariffLabel => 'Tarifoption';
+
+  @override
+  String get tariff54M => '54M · Gestaffelt (Haushalt)';
+
+  @override
+  String get tariff54NM => '54NM · Gestaffelt (Nicht-Haushalt)';
+
+  @override
+  String get tariff51M =>
+      '51M · Zeitfenster: Spitze / Voll / Schwach (Haushalt)';
+
+  @override
+  String get tariff51NM =>
+      '51NM · Zeitfenster: Spitze / Voll / Schwach (Nicht-Haushalt)';
+
+  @override
+  String get tariff52M =>
+      '52M · Zeitfenster: Spitze / Außerhalb der Spitze (Haushalt)';
+
+  @override
+  String get tariff52NM =>
+      '52NM · Zeitfenster: Spitze / Außerhalb der Spitze (Nicht-Haushalt)';
+
+  @override
+  String get tariff53M => '53M · Zeitfenster: Tag / Nacht (Haushalt)';
+
+  @override
+  String get tariff53NM => '53NM · Zeitfenster: Tag / Nacht (Nicht-Haushalt)';
+
+  @override
+  String get tariff23M => '23M · Gestaffelt (Haushalt)';
+
+  @override
+  String get tariff23NM => '23NM · Gestaffelt (Nicht-Haushalt)';
+
+  @override
+  String get consumptionKwhLabel => 'Verbrauch (kWh)';
+
+  @override
+  String get consumptionHelper => 'Gesamt für das Quartal (3 Monate)';
+
+  @override
+  String get pmdLabel => 'Angemeldete Leistung (PMD)';
+
+  @override
+  String get pmdHelper => 'In Kilowatt (kW), laut Rechnung oder Zähler';
+
+  @override
+  String get slotTranche1 => 'Stufe 1';
+
+  @override
+  String get slotTranche2 => 'Stufe 2';
+
+  @override
+  String get slotTranche3 => 'Stufe 3';
+
+  @override
+  String get slotTranche4 => 'Stufe 4';
+
+  @override
+  String get slotPointe => 'Spitze';
+
+  @override
+  String get slotPleine => 'Voll';
+
+  @override
+  String get slotCreux => 'Schwach';
+
+  @override
+  String get slotHorsPointe => 'Außerhalb der Spitze';
+
+  @override
+  String get slotJour => 'Tag';
+
+  @override
+  String get slotNuit => 'Nacht';
+
+  @override
+  String get gasInputModeVolume => 'Volumen (m³)';
+
+  @override
+  String get gasInputModeThermies => 'Energie (th)';
+
+  @override
+  String get gasInputModeMeter => 'Zählerstand';
+
+  @override
+  String get gasVolumeLabel => 'Gasvolumen (m³)';
+
+  @override
+  String get gasThermiesLabel => 'Energie (th)';
+
+  @override
+  String get gasPreviousIndexLabel => 'Vorheriger Stand (m³)';
+
+  @override
+  String get gasCurrentIndexLabel => 'Aktueller Stand (m³)';
+
+  @override
+  String get gasMeterHelper => 'Verbrauch = aktueller Stand − vorheriger Stand';
+
+  @override
+  String get gasPcsLabel => 'PCS (th/m³)';
+
+  @override
+  String get gasPcsHelper => 'Standard 9,45 — zulässiger Bereich 8 bis 12';
+
+  @override
+  String get sectionBillSettings => 'Rechnungsangaben';
+
+  @override
+  String get usageLabel => 'Nutzungsart';
+
+  @override
+  String get usageHousehold => 'Haushalt';
+
+  @override
+  String get usageAgriculture => 'Landwirtschaft';
+
+  @override
+  String get usageEconomic => 'Gewerblich';
+
+  @override
+  String get locationLabel => 'Wilaya';
+
+  @override
+  String get communeTypeLabel => 'Gemeindetyp';
+
+  @override
+  String get communeChefLieu => 'Chef-lieu';
+
+  @override
+  String get communeOther => 'Andere Gemeinde';
+
+  @override
+  String get communeHelper =>
+      'Chef-lieu-Gemeinden zahlen die höhere Wohnsteuer.';
+
+  @override
+  String get communeAlwaysChefLieu =>
+      'Alle Gemeinden dieser Wilaya verwenden den Chef-lieu-Satz.';
+
+  @override
+  String get paymentLabel => 'Zahlungsart';
+
+  @override
+  String get paymentCash => 'Bargeld in der Agentur';
+
+  @override
+  String get paymentOther => 'Scheck / Überweisung / online';
+
+  @override
+  String get zoneSouthNote =>
+      'Südliche Wilaya: Strom erhält staatliche Unterstützung (65 % Haushalte und Landwirtschaft, 25 % Gewerbe).';
+
+  @override
+  String get zoneHighlandsNote =>
+      'Hochplateau-Wilaya: Strom erhält 10 % staatliche Unterstützung.';
+
+  @override
+  String get calculateButton => 'Rechnung berechnen';
+
+  @override
+  String get errorRequired => 'Erforderlich';
+
+  @override
+  String get errorInvalidNumber => 'Gib eine gültige Zahl ein';
+
+  @override
+  String get errorNegativeNumber => 'Der Wert darf nicht negativ sein';
+
+  @override
+  String get errorPcsRange => 'PCS muss zwischen 8 und 12 liegen';
+
+  @override
+  String get errorIndexOrder =>
+      'Der aktuelle Stand muss größer oder gleich dem vorherigen sein';
+
+  @override
+  String get errorFixFields => 'Bitte korrigiere die markierten Felder.';
+
+  @override
+  String get resultTitle => 'Geschätzte Rechnung';
+
+  @override
+  String get resultTotalDue => 'Zu zahlender Betrag';
+
+  @override
+  String get resultPeriod => 'Vierteljahresschätzung · 3 Monate (90 Tage)';
+
+  @override
+  String resultPerMonth(String amount) {
+    return 'Etwa $amount pro Monat';
+  }
+
+  @override
+  String get resultConsumption => 'Verbrauch';
+
+  @override
+  String get resultPrimeFixe => 'Grundgebühr (Prime fixe)';
+
+  @override
+  String get resultConsumptionHt => 'Verbrauch ohne Steuern';
+
+  @override
+  String get resultVat9 => 'MwSt. 9 %';
+
+  @override
+  String get resultVat19 => 'MwSt. 19 %';
+
+  @override
+  String get resultTotalHt => 'Gesamt ohne Steuern';
+
+  @override
+  String get resultTotalVat => 'MwSt.';
+
+  @override
+  String get resultTotalTtc => 'Gesamt inkl. Steuern';
+
+  @override
+  String resultSupport(String rate) {
+    return 'Staatliche Unterstützung ($rate %)';
+  }
+
+  @override
+  String get resultFixedDuty => 'Feste Rundfunk-/Fernsehgebühr';
+
+  @override
+  String get resultHousingTax => 'Wohnsteuer';
+
+  @override
+  String get resultNet => 'Nettobetrag';
+
+  @override
+  String get resultStampDuty => 'Urkundensteuer';
+
+  @override
+  String get resultAverages => 'Durchschnitte und Kennzahlen';
+
+  @override
+  String get resultDailyConsumption => 'Durchschnittlicher Tagesverbrauch';
+
+  @override
+  String get resultDailyCost => 'Durchschnittliche tägliche Energiekosten';
+
+  @override
+  String get resultTransparency => 'Transparenzbeitrag (nicht berechnet)';
+
+  @override
+  String get resultMonthlyEstimate => 'Monatsschätzung';
+
+  @override
+  String get resultTariff => 'Tarif';
+
+  @override
+  String get resultVolume => 'Volumen';
+
+  @override
+  String get resultPcs => 'PCS';
+
+  @override
+  String get resultNoConsumption => 'Kein Verbrauch — nur Festgebühren.';
+
+  @override
+  String get currencyDa => 'DA';
+
+  @override
+  String get unitKwh => 'kWh';
+
+  @override
+  String get unitTh => 'th';
+
+  @override
+  String get unitM3 => 'm³';
+
+  @override
+  String get unitKw => 'kW';
+
+  @override
+  String perDayKwh(String value) {
+    return '$value kWh/Tag';
+  }
+
+  @override
+  String perDayTh(String value) {
+    return '$value th/Tag';
   }
 }

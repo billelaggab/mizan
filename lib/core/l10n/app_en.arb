@@ -78,7 +78,7 @@
   },
   "disclaimerShort": "Estimates only — not an official invoice.",
   "@disclaimerShort": {
-    "description": "Short legal disclaimer shown on the home screen."
+    "description": "Short legal disclaimer shown on the home screen and results."
   },
   "versionLabel": "Version {version}",
   "@versionLabel": {
@@ -87,6 +87,410 @@
       "version": {
         "type": "String",
         "example": "1.0.0"
+      }
+    }
+  },
+  "calculatorTitle": "Bill calculator",
+  "@calculatorTitle": {
+    "description": "App bar title of the calculator input screen."
+  },
+  "energyBoth": "Electricity + Gas",
+  "@energyBoth": {
+    "description": "Energy selector option to estimate electricity and gas together."
+  },
+  "sectionElectricity": "Electricity",
+  "@sectionElectricity": {
+    "description": "Title of the electricity input section."
+  },
+  "sectionGas": "Gas",
+  "@sectionGas": {
+    "description": "Title of the gas input section."
+  },
+  "tariffLabel": "Tariff option",
+  "@tariffLabel": {
+    "description": "Label of the tariff dropdown."
+  },
+  "tariff54M": "54M · Progressive (household)",
+  "@tariff54M": {
+    "description": "Electricity tariff 54M."
+  },
+  "tariff54NM": "54NM · Progressive (non-household)",
+  "@tariff54NM": {
+    "description": "Electricity tariff 54NM."
+  },
+  "tariff51M": "51M · Time-of-use: peak / full / off-peak (household)",
+  "@tariff51M": {
+    "description": "Electricity tariff 51M."
+  },
+  "tariff51NM": "51NM · Time-of-use: peak / full / off-peak (non-household)",
+  "@tariff51NM": {
+    "description": "Electricity tariff 51NM."
+  },
+  "tariff52M": "52M · Time-of-use: peak / off-peak (household)",
+  "@tariff52M": {
+    "description": "Electricity tariff 52M."
+  },
+  "tariff52NM": "52NM · Time-of-use: peak / off-peak (non-household)",
+  "@tariff52NM": {
+    "description": "Electricity tariff 52NM."
+  },
+  "tariff53M": "53M · Time-of-use: day / night (household)",
+  "@tariff53M": {
+    "description": "Electricity tariff 53M."
+  },
+  "tariff53NM": "53NM · Time-of-use: day / night (non-household)",
+  "@tariff53NM": {
+    "description": "Electricity tariff 53NM."
+  },
+  "tariff23M": "23M · Progressive (household)",
+  "@tariff23M": {
+    "description": "Gas tariff 23M."
+  },
+  "tariff23NM": "23NM · Progressive (non-household)",
+  "@tariff23NM": {
+    "description": "Gas tariff 23NM."
+  },
+  "consumptionKwhLabel": "Consumption (kWh)",
+  "@consumptionKwhLabel": {
+    "description": "Label of the single electricity consumption field."
+  },
+  "consumptionHelper": "Total for the quarter (3 months)",
+  "@consumptionHelper": {
+    "description": "Helper text under the electricity consumption field."
+  },
+  "pmdLabel": "Subscribed power (PMD)",
+  "@pmdLabel": {
+    "description": "Label of the subscribed power dropdown."
+  },
+  "pmdHelper": "In kilowatts (kW), as shown on your bill or meter",
+  "@pmdHelper": {
+    "description": "Helper text under the subscribed power dropdown."
+  },
+  "slotTranche1": "Tranche 1",
+  "@slotTranche1": {
+    "description": "Name of the first progressive bracket."
+  },
+  "slotTranche2": "Tranche 2",
+  "@slotTranche2": {
+    "description": "Name of the second progressive bracket."
+  },
+  "slotTranche3": "Tranche 3",
+  "@slotTranche3": {
+    "description": "Name of the third progressive bracket."
+  },
+  "slotTranche4": "Tranche 4",
+  "@slotTranche4": {
+    "description": "Name of the fourth progressive bracket."
+  },
+  "slotPointe": "Peak (Pointe)",
+  "@slotPointe": {
+    "description": "Name of the time-of-use peak slot."
+  },
+  "slotPleine": "Full (Pleine)",
+  "@slotPleine": {
+    "description": "Name of the time-of-use full slot."
+  },
+  "slotCreux": "Off-peak (Creux)",
+  "@slotCreux": {
+    "description": "Name of the time-of-use off-peak slot."
+  },
+  "slotHorsPointe": "Off-peak (Hors-Pointe)",
+  "@slotHorsPointe": {
+    "description": "Name of the time-of-use outside-peak slot."
+  },
+  "slotJour": "Day (Jour)",
+  "@slotJour": {
+    "description": "Name of the time-of-use day slot."
+  },
+  "slotNuit": "Night (Nuit)",
+  "@slotNuit": {
+    "description": "Name of the time-of-use night slot."
+  },
+  "gasInputModeVolume": "Volume (m³)",
+  "@gasInputModeVolume": {
+    "description": "Gas input option: consumption given as a volume in m³."
+  },
+  "gasInputModeThermies": "Energy (th)",
+  "@gasInputModeThermies": {
+    "description": "Gas input option: consumption given directly in thermies."
+  },
+  "gasInputModeMeter": "Meter index",
+  "@gasInputModeMeter": {
+    "description": "Gas input option: consumption from two meter readings."
+  },
+  "gasVolumeLabel": "Gas volume (m³)",
+  "@gasVolumeLabel": {
+    "description": "Label of the gas volume field."
+  },
+  "gasThermiesLabel": "Energy (th)",
+  "@gasThermiesLabel": {
+    "description": "Label of the gas thermies field."
+  },
+  "gasPreviousIndexLabel": "Previous index (m³)",
+  "@gasPreviousIndexLabel": {
+    "description": "Label of the previous gas meter index field."
+  },
+  "gasCurrentIndexLabel": "Current index (m³)",
+  "@gasCurrentIndexLabel": {
+    "description": "Label of the current gas meter index field."
+  },
+  "gasMeterHelper": "Consumption = current index − previous index",
+  "@gasMeterHelper": {
+    "description": "Helper text under the gas meter index fields."
+  },
+  "gasPcsLabel": "PCS (th/m³)",
+  "@gasPcsLabel": {
+    "description": "Label of the gas PCS (calorific value) field."
+  },
+  "gasPcsHelper": "Default 9.45 — allowed range 8 to 12",
+  "@gasPcsHelper": {
+    "description": "Helper text under the gas PCS field."
+  },
+  "sectionBillSettings": "Bill settings",
+  "@sectionBillSettings": {
+    "description": "Title of the shared bill settings section."
+  },
+  "usageLabel": "Usage type",
+  "@usageLabel": {
+    "description": "Label of the usage type selector."
+  },
+  "usageHousehold": "Household",
+  "@usageHousehold": {
+    "description": "Household (ménage) usage option."
+  },
+  "usageAgriculture": "Agriculture",
+  "@usageAgriculture": {
+    "description": "Agricultural usage option."
+  },
+  "usageEconomic": "Professional",
+  "@usageEconomic": {
+    "description": "Professional / commercial usage option."
+  },
+  "locationLabel": "Wilaya",
+  "@locationLabel": {
+    "description": "Label of the wilaya dropdown."
+  },
+  "communeTypeLabel": "Commune type",
+  "@communeTypeLabel": {
+    "description": "Label of the commune type selector."
+  },
+  "communeChefLieu": "Chef-lieu",
+  "@communeChefLieu": {
+    "description": "Commune type option: chef-lieu de wilaya or de daïra."
+  },
+  "communeOther": "Other commune",
+  "@communeOther": {
+    "description": "Commune type option: any other commune."
+  },
+  "communeHelper": "Chef-lieu communes pay the higher housing tax.",
+  "@communeHelper": {
+    "description": "Helper text under the commune type selector."
+  },
+  "communeAlwaysChefLieu": "All communes of this wilaya use the chef-lieu rate.",
+  "@communeAlwaysChefLieu": {
+    "description": "Shown when the selected wilaya has only chef-lieu communes."
+  },
+  "paymentLabel": "Payment method",
+  "@paymentLabel": {
+    "description": "Label of the payment method selector."
+  },
+  "paymentCash": "Cash at agency",
+  "@paymentCash": {
+    "description": "Payment option: cash paid at an agency (stamp duty applies)."
+  },
+  "paymentOther": "Cheque / transfer / online",
+  "@paymentOther": {
+    "description": "Payment option: any non-cash channel (no stamp duty)."
+  },
+  "zoneSouthNote": "Southern wilaya: electricity gets state support (65% for households and agriculture, 25% for businesses).",
+  "@zoneSouthNote": {
+    "description": "Notice shown when the selected wilaya is in the south."
+  },
+  "zoneHighlandsNote": "Hauts-Plateaux wilaya: electricity gets 10% state support.",
+  "@zoneHighlandsNote": {
+    "description": "Notice shown when the selected wilaya is in the Hauts-Plateaux."
+  },
+  "calculateButton": "Calculate bill",
+  "@calculateButton": {
+    "description": "Label of the main calculate button."
+  },
+  "errorRequired": "Required",
+  "@errorRequired": {
+    "description": "Validation error for an empty field."
+  },
+  "errorInvalidNumber": "Enter a valid number",
+  "@errorInvalidNumber": {
+    "description": "Validation error for a non-numeric value."
+  },
+  "errorNegativeNumber": "Value cannot be negative",
+  "@errorNegativeNumber": {
+    "description": "Validation error for a negative number."
+  },
+  "errorPcsRange": "PCS must be between 8 and 12",
+  "@errorPcsRange": {
+    "description": "Validation error for the gas PCS out of range."
+  },
+  "errorIndexOrder": "Current index must be greater than or equal to the previous index",
+  "@errorIndexOrder": {
+    "description": "Validation error when the gas current index is below the previous one."
+  },
+  "errorFixFields": "Please correct the highlighted fields.",
+  "@errorFixFields": {
+    "description": "Snack bar shown when the form fails validation."
+  },
+  "resultTitle": "Estimated bill",
+  "@resultTitle": {
+    "description": "App bar title of the results screen."
+  },
+  "resultTotalDue": "Total to pay",
+  "@resultTotalDue": {
+    "description": "Label of the main total amount on the results screen."
+  },
+  "resultPeriod": "Quarterly estimate · 3 months (90 days)",
+  "@resultPeriod": {
+    "description": "Period covered by the estimate."
+  },
+  "resultPerMonth": "About {amount} per month",
+  "@resultPerMonth": {
+    "description": "Monthly equivalent shown under the total.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "475.06 DA"
+      }
+    }
+  },
+  "resultConsumption": "Consumption",
+  "@resultConsumption": {
+    "description": "Label of the energy consumption summary."
+  },
+  "resultPrimeFixe": "Fixed fee (prime fixe)",
+  "@resultPrimeFixe": {
+    "description": "Label of the fixed fee (prime fixe) row."
+  },
+  "resultConsumptionHt": "Consumption excl. tax",
+  "@resultConsumptionHt": {
+    "description": "Label of the consumption amount excluding tax."
+  },
+  "resultVat9": "VAT 9%",
+  "@resultVat9": {
+    "description": "Label of the reduced 9% VAT row."
+  },
+  "resultVat19": "VAT 19%",
+  "@resultVat19": {
+    "description": "Label of the standard 19% VAT row."
+  },
+  "resultTotalHt": "Total excl. tax",
+  "@resultTotalHt": {
+    "description": "Label of the total excluding tax row."
+  },
+  "resultTotalVat": "VAT",
+  "@resultTotalVat": {
+    "description": "Label of the total VAT row."
+  },
+  "resultTotalTtc": "Total incl. tax",
+  "@resultTotalTtc": {
+    "description": "Label of the total including tax row."
+  },
+  "resultSupport": "State support ({rate}%)",
+  "@resultSupport": {
+    "description": "Label of the state support deduction row.",
+    "placeholders": {
+      "rate": {
+        "type": "String",
+        "example": "65"
+      }
+    }
+  },
+  "resultFixedDuty": "Radio/TV fixed duty",
+  "@resultFixedDuty": {
+    "description": "Label of the fixed radio/TV duty row."
+  },
+  "resultHousingTax": "Housing tax",
+  "@resultHousingTax": {
+    "description": "Label of the housing tax row."
+  },
+  "resultNet": "Net amount",
+  "@resultNet": {
+    "description": "Label of the net amount row."
+  },
+  "resultStampDuty": "Stamp duty",
+  "@resultStampDuty": {
+    "description": "Label of the stamp duty row."
+  },
+  "resultAverages": "Averages & indicators",
+  "@resultAverages": {
+    "description": "Title of the averages and indicators card."
+  },
+  "resultDailyConsumption": "Daily average consumption",
+  "@resultDailyConsumption": {
+    "description": "Label of the daily average consumption row."
+  },
+  "resultDailyCost": "Daily average energy cost",
+  "@resultDailyCost": {
+    "description": "Label of the daily average energy cost row."
+  },
+  "resultTransparency": "Transparency contribution (not billed)",
+  "@resultTransparency": {
+    "description": "Label of the display-only transparency contribution row."
+  },
+  "resultMonthlyEstimate": "Monthly estimate",
+  "@resultMonthlyEstimate": {
+    "description": "Label of the monthly estimate row."
+  },
+  "resultTariff": "Tariff",
+  "@resultTariff": {
+    "description": "Label of the tariff code shown in the energy card."
+  },
+  "resultVolume": "Volume",
+  "@resultVolume": {
+    "description": "Label of the gas volume shown in the energy card."
+  },
+  "resultPcs": "PCS",
+  "@resultPcs": {
+    "description": "Label of the gas PCS shown in the energy card."
+  },
+  "resultNoConsumption": "No consumption — fixed charges only.",
+  "@resultNoConsumption": {
+    "description": "Shown in an energy card when the consumption is zero."
+  },
+  "currencyDa": "DA",
+  "@currencyDa": {
+    "description": "Algerian dinar currency label."
+  },
+  "unitKwh": "kWh",
+  "@unitKwh": {
+    "description": "Kilowatt-hour unit."
+  },
+  "unitTh": "th",
+  "@unitTh": {
+    "description": "Thermie unit used for gas."
+  },
+  "unitM3": "m³",
+  "@unitM3": {
+    "description": "Cubic metre unit."
+  },
+  "unitKw": "kW",
+  "@unitKw": {
+    "description": "Kilowatt unit."
+  },
+  "perDayKwh": "{value} kWh/day",
+  "@perDayKwh": {
+    "description": "Daily electricity consumption value with unit.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "3.33"
+      }
+    }
+  },
+  "perDayTh": "{value} th/day",
+  "@perDayTh": {
+    "description": "Daily gas consumption value with unit.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "10.5"
       }
     }
   }

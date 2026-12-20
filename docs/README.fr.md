@@ -35,7 +35,7 @@ Application Android gratuite (soutenue par la publicité) pour estimer les factu
 - [x] **Étape 2 :** Localisation (ar · en · fr · es · de), RTL et sélecteur de langue
 - [x] **Étape 3 :** Système de design (Modern UI · Material 3 · Mode sombre · polices arabe/latin)
 - [x] **Étape 4 :** Moteur de calcul (électricité · gaz) avec tests unitaires
-- [ ] **Étape 5 :** Écrans de saisie et de résultats
+- [x] **Étape 5 :** Écrans de saisie et de résultats
 - [ ] **Étape 6 :** Historique et stockage local
 - [ ] **Étape 7 :** Graphiques
 - [ ] **Étape 8 :** Publicités (AdMob) + consentement (UMP)
@@ -75,6 +75,19 @@ Périmètre : électricité basse tension (`54M`, `54NM` progressifs ; `51M`, `5
 - **Arrondi et compléments :** le HT de chaque tranche est arrondi au centime (demi vers le haut) avant le calcul de la TVA ; les totaux additionnent les lignes arrondies. Les moyennes quotidiennes divisent par 90 jours. La contribution de transparence (0,70 DA/kWh et 0,0007 DA/thermie) est affichée à titre indicatif et n'est jamais ajoutée au total.
 - **Écarts mineurs :** le simulateur affiche un écart de 0,01 DA sur de rares égalités d'arrondi et sur l'arrondi des factures combinées ; le moteur conserve un arrondi déterministe demi vers le haut. La liste des wilayas du sud suit la géographie réelle (50 Bordj Badji Mokhtar incluse, 34 Bordj Bou Arreridj exclue) alors que la configuration du simulateur contient une coquille.
 
+## Écrans de saisie et de résultats
+
+`lib/features/calculator/presentation/` fournit le formulaire Material 3 et le détail du résultat ; les cartes électricité et gaz de l'accueil ouvrent directement le mode correspondant (l'eau et le salaire restent marqués *bientôt disponible*).
+
+- **Mode énergie :** électricité, gaz, ou électricité + gaz sur une facture trimestrielle combinée.
+- **Électricité :** choix parmi les 8 tarifs (`54M`, `54NM`, `51M`, `51NM`, `52M`, `52NM`, `53M`, `53NM`), saisie d'un total trimestriel en kWh pour les tarifs progressifs ou d'un champ par plage horaire, et sélection de la puissance souscrite PMD (4 à 80 kW).
+- **Gaz :** choix de `23M` ou `23NM` et saisie du volume (m³), directement en thermies (th) ou à partir de deux index de compteur (actuel − précédent). Le PCS vaut 9,45 th/m³ par défaut et accepte 8 à 12.
+- **Paramètres :** type d'usage (ménage, agriculture, professionnel), wilaya (les 58, avec avis de zone pour le Sud et les Hauts-Plateaux), type de commune (chef-lieu ou autre ; imposé pour Alger, Annaba, Constantine et Oran) et mode de paiement (espèces ou autre).
+- **Validation :** les champs numériques acceptent les chiffres latins ou arabo-indiens et `.`, `,` ou `٫` comme séparateur décimal ; les erreurs (vide, non numérique, négatif, PCS hors plage, index inversé) s'affichent en ligne et sont localisées.
+- **Résultats :** total à payer avec équivalent mensuel, une carte de détail par énergie (chaque ligne avec quantité × prix unitaire et TTC, puis consommation HT, prime fixe, TVA 9 %/19 % et TTC), une carte taxes et droits (TVA, soutien de l'État, droit radio/TV, taxe d'habitation, net, timbre, total final), une carte moyennes (quotidien kWh ou th, coût énergétique quotidien, estimation mensuelle, contribution de transparence indicative) et l'avertissement légal.
+
+Les tests de widgets, de formatage et d'analyse des nombres se trouvent dans `test/calculator_ui_test.dart`, `test/calculator_data_test.dart` et `test/number_input_test.dart`.
+
 ## Structure du projet
 
 ```
@@ -88,7 +101,7 @@ lib/
 │   ├── widgets/           # Widgets partagés (logo, menu de choix…)
 │   └── app_info.dart      # Métadonnées de l'application
 └── features/              # Fonctionnalités (un dossier par fonctionnalité)
-    ├── calculator/        # Moteur de facturation (domain/) + futurs écrans de saisie/résultats
+    ├── calculator/        # Moteur de facturation (domain/) + interface saisie/résultats (presentation/)
     └── home/              # Écran d'accueil + widgets
 assets/
 └── fonts/                 # Cairo, Tajawal, Alyamama + licences OFL

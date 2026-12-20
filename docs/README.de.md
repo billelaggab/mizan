@@ -35,7 +35,7 @@ Kostenlose (werbefinanzierte) Android-App zur Schätzung von Strom-, Gas- und Wa
 - [x] **Schritt 2:** Lokalisierung (ar · en · fr · es · de), RTL und Sprachauswahl
 - [x] **Schritt 3:** Designsystem (Modern UI · Material 3 · Dunkelmodus · arabische/lateinische Schriften)
 - [x] **Schritt 4:** Berechnungs-Engine (Strom · Gas) mit Unit-Tests
-- [ ] **Schritt 5:** Eingabe- und Ergebnisbildschirme
+- [x] **Schritt 5:** Eingabe- und Ergebnisbildschirme
 - [ ] **Schritt 6:** Verlauf und lokale Speicherung
 - [ ] **Schritt 7:** Diagramme
 - [ ] **Schritt 8:** Werbung (AdMob) + Einwilligung (UMP)
@@ -75,6 +75,19 @@ Umfang: Niederspannungsstrom (`54M`, `54NM` gestaffelt; `51M`, `51NM`, `52M`, `5
 - **Rundung und Zusatzangaben:** Der HT-Betrag jeder Stufe wird auf den Cent gerundet (halbe Cent aufwärts), bevor die MwSt. darauf berechnet wird; Summen addieren die gerundeten Zeilen. Tagesdurchschnitte werden durch 90 Tage geteilt. Der Transparenzbeitrag (0,70 DA/kWh bzw. 0,0007 DA/Thermie) dient nur zur Anzeige und wird nie zum Gesamtbetrag addiert.
 - **Geringfügige Abweichungen:** Der Simulator zeigt bei seltenen Rundungs-Gleichständen und bei der Rundung kombinierter Rechnungen eine Abweichung von 0,01 DA; die Engine behält eine deterministische Aufrundung bei halben Cents bei. Die Südwilaya-Liste folgt der tatsächlichen Geografie (50 Bordj Badji Mokhtar enthalten, 34 Bordj Bou Arreridj ausgeschlossen), während die Simulator-Konfiguration einen Tippfehler enthält.
 
+## Eingabe- und Ergebnisbildschirme
+
+`lib/features/calculator/presentation/` enthält das Material-3-Formular und die Ergebnisaufschlüsselung; die Strom- und Gaskarten auf dem Startbildschirm öffnen direkt den passenden Modus (Wasser und Gehalt bleiben als *demnächst* markiert).
+
+- **Energiemodus:** Strom, Gas oder Strom + Gas auf einer kombinierten Quartalsrechnung.
+- **Strom:** Auswahl unter den 8 Tarifen (`54M`, `54NM`, `51M`, `51NM`, `52M`, `52NM`, `53M`, `53NM`), Eingabe eines Quartals-kWh-Gesamtwerts bei gestaffelten Tarifen oder je Zeitfenster und Auswahl der angemeldeten Leistung PMD (4 bis 80 kW).
+- **Gas:** Auswahl von `23M` oder `23NM` und Eingabe des Verbrauchs als Volumen (m³), direkt in Thermien (th) oder aus zwei Zählerständen (aktuell − vorherig). PCS ist standardmäßig 9,45 th/m³ und akzeptiert 8 bis 12.
+- **Abrechnungsdaten:** Nutzungsart (Haushalt, Landwirtschaft, Gewerbe), Wilaya (alle 58, mit Zonenhinweis für Süd- und Hochplateau-Wilayas), Gemeindetyp (Chef-lieu oder andere; festgelegt für Alger, Annaba, Constantine und Oran) und Zahlungsart (Bargeld oder andere).
+- **Validierung:** Zahlenfelder akzeptieren lateinische oder arabisch-indische Ziffern und `.`, `,` oder `٫` als Dezimaltrennzeichen; Fehler (leer, nicht numerisch, negativ, PCS außerhalb des Bereichs, umgekehrter Zählerstand) erscheinen lokalisiert direkt am Feld.
+- **Ergebnisse:** zu zahlender Gesamtbetrag mit Monatsäquivalent, eine Aufschlüsselungskarte je Energie (jede Zeile mit Menge × Einzelpreis und TTC, dann Verbrauch HT, Grundgebühr, MwSt. 9 %/19 % und TTC), eine Karte für Steuern und Abgaben (MwSt., staatliche Unterstützung, Rundfunk-/Fernsehgebühr, Wohnsteuer, Netto, Urkundensteuer, Endbetrag), eine Karte mit Durchschnitten (täglich kWh oder th, tägliche Energiekosten, Monatsschätzung, reiner Hinweis-Transparenzbeitrag) sowie der rechtliche Hinweis.
+
+Widget-, Formatter- und Zahlenparser-Tests liegen in `test/calculator_ui_test.dart`, `test/calculator_data_test.dart` und `test/number_input_test.dart`.
+
 ## Projektstruktur
 
 ```
@@ -88,7 +101,7 @@ lib/
 │   ├── widgets/           # Gemeinsame Widgets (Logo, Auswahlmenü…)
 │   └── app_info.dart      # App-Metadaten
 └── features/              # Funktionen (ein Ordner pro Funktion)
-    ├── calculator/        # Abrechnungs-Engine (domain/) + künftige Eingabe-/Ergebnisbildschirme
+    ├── calculator/        # Abrechnungs-Engine (domain/) + Eingabe-/Ergebnis-UI (presentation/)
     └── home/              # Startbildschirm + Widgets
 assets/
 └── fonts/                 # Cairo, Tajawal, Alyamama + OFL-Lizenzen

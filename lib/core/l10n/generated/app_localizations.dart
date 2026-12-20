@@ -218,7 +218,7 @@ abstract class AppLocalizations {
   /// **'Font'**
   String get fontLabel;
 
-  /// Short legal disclaimer shown on the home screen.
+  /// Short legal disclaimer shown on the home screen and results.
   ///
   /// In en, this message translates to:
   /// **'Estimates only — not an official invoice.'**
@@ -229,6 +229,576 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version {version}'**
   String versionLabel(String version);
+
+  /// App bar title of the calculator input screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill calculator'**
+  String get calculatorTitle;
+
+  /// Energy selector option to estimate electricity and gas together.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity + Gas'**
+  String get energyBoth;
+
+  /// Title of the electricity input section.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity'**
+  String get sectionElectricity;
+
+  /// Title of the gas input section.
+  ///
+  /// In en, this message translates to:
+  /// **'Gas'**
+  String get sectionGas;
+
+  /// Label of the tariff dropdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Tariff option'**
+  String get tariffLabel;
+
+  /// Electricity tariff 54M.
+  ///
+  /// In en, this message translates to:
+  /// **'54M · Progressive (household)'**
+  String get tariff54M;
+
+  /// Electricity tariff 54NM.
+  ///
+  /// In en, this message translates to:
+  /// **'54NM · Progressive (non-household)'**
+  String get tariff54NM;
+
+  /// Electricity tariff 51M.
+  ///
+  /// In en, this message translates to:
+  /// **'51M · Time-of-use: peak / full / off-peak (household)'**
+  String get tariff51M;
+
+  /// Electricity tariff 51NM.
+  ///
+  /// In en, this message translates to:
+  /// **'51NM · Time-of-use: peak / full / off-peak (non-household)'**
+  String get tariff51NM;
+
+  /// Electricity tariff 52M.
+  ///
+  /// In en, this message translates to:
+  /// **'52M · Time-of-use: peak / off-peak (household)'**
+  String get tariff52M;
+
+  /// Electricity tariff 52NM.
+  ///
+  /// In en, this message translates to:
+  /// **'52NM · Time-of-use: peak / off-peak (non-household)'**
+  String get tariff52NM;
+
+  /// Electricity tariff 53M.
+  ///
+  /// In en, this message translates to:
+  /// **'53M · Time-of-use: day / night (household)'**
+  String get tariff53M;
+
+  /// Electricity tariff 53NM.
+  ///
+  /// In en, this message translates to:
+  /// **'53NM · Time-of-use: day / night (non-household)'**
+  String get tariff53NM;
+
+  /// Gas tariff 23M.
+  ///
+  /// In en, this message translates to:
+  /// **'23M · Progressive (household)'**
+  String get tariff23M;
+
+  /// Gas tariff 23NM.
+  ///
+  /// In en, this message translates to:
+  /// **'23NM · Progressive (non-household)'**
+  String get tariff23NM;
+
+  /// Label of the single electricity consumption field.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumption (kWh)'**
+  String get consumptionKwhLabel;
+
+  /// Helper text under the electricity consumption field.
+  ///
+  /// In en, this message translates to:
+  /// **'Total for the quarter (3 months)'**
+  String get consumptionHelper;
+
+  /// Label of the subscribed power dropdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribed power (PMD)'**
+  String get pmdLabel;
+
+  /// Helper text under the subscribed power dropdown.
+  ///
+  /// In en, this message translates to:
+  /// **'In kilowatts (kW), as shown on your bill or meter'**
+  String get pmdHelper;
+
+  /// Name of the first progressive bracket.
+  ///
+  /// In en, this message translates to:
+  /// **'Tranche 1'**
+  String get slotTranche1;
+
+  /// Name of the second progressive bracket.
+  ///
+  /// In en, this message translates to:
+  /// **'Tranche 2'**
+  String get slotTranche2;
+
+  /// Name of the third progressive bracket.
+  ///
+  /// In en, this message translates to:
+  /// **'Tranche 3'**
+  String get slotTranche3;
+
+  /// Name of the fourth progressive bracket.
+  ///
+  /// In en, this message translates to:
+  /// **'Tranche 4'**
+  String get slotTranche4;
+
+  /// Name of the time-of-use peak slot.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak (Pointe)'**
+  String get slotPointe;
+
+  /// Name of the time-of-use full slot.
+  ///
+  /// In en, this message translates to:
+  /// **'Full (Pleine)'**
+  String get slotPleine;
+
+  /// Name of the time-of-use off-peak slot.
+  ///
+  /// In en, this message translates to:
+  /// **'Off-peak (Creux)'**
+  String get slotCreux;
+
+  /// Name of the time-of-use outside-peak slot.
+  ///
+  /// In en, this message translates to:
+  /// **'Off-peak (Hors-Pointe)'**
+  String get slotHorsPointe;
+
+  /// Name of the time-of-use day slot.
+  ///
+  /// In en, this message translates to:
+  /// **'Day (Jour)'**
+  String get slotJour;
+
+  /// Name of the time-of-use night slot.
+  ///
+  /// In en, this message translates to:
+  /// **'Night (Nuit)'**
+  String get slotNuit;
+
+  /// Gas input option: consumption given as a volume in m³.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume (m³)'**
+  String get gasInputModeVolume;
+
+  /// Gas input option: consumption given directly in thermies.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy (th)'**
+  String get gasInputModeThermies;
+
+  /// Gas input option: consumption from two meter readings.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter index'**
+  String get gasInputModeMeter;
+
+  /// Label of the gas volume field.
+  ///
+  /// In en, this message translates to:
+  /// **'Gas volume (m³)'**
+  String get gasVolumeLabel;
+
+  /// Label of the gas thermies field.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy (th)'**
+  String get gasThermiesLabel;
+
+  /// Label of the previous gas meter index field.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous index (m³)'**
+  String get gasPreviousIndexLabel;
+
+  /// Label of the current gas meter index field.
+  ///
+  /// In en, this message translates to:
+  /// **'Current index (m³)'**
+  String get gasCurrentIndexLabel;
+
+  /// Helper text under the gas meter index fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumption = current index − previous index'**
+  String get gasMeterHelper;
+
+  /// Label of the gas PCS (calorific value) field.
+  ///
+  /// In en, this message translates to:
+  /// **'PCS (th/m³)'**
+  String get gasPcsLabel;
+
+  /// Helper text under the gas PCS field.
+  ///
+  /// In en, this message translates to:
+  /// **'Default 9.45 — allowed range 8 to 12'**
+  String get gasPcsHelper;
+
+  /// Title of the shared bill settings section.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill settings'**
+  String get sectionBillSettings;
+
+  /// Label of the usage type selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage type'**
+  String get usageLabel;
+
+  /// Household (ménage) usage option.
+  ///
+  /// In en, this message translates to:
+  /// **'Household'**
+  String get usageHousehold;
+
+  /// Agricultural usage option.
+  ///
+  /// In en, this message translates to:
+  /// **'Agriculture'**
+  String get usageAgriculture;
+
+  /// Professional / commercial usage option.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional'**
+  String get usageEconomic;
+
+  /// Label of the wilaya dropdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Wilaya'**
+  String get locationLabel;
+
+  /// Label of the commune type selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Commune type'**
+  String get communeTypeLabel;
+
+  /// Commune type option: chef-lieu de wilaya or de daïra.
+  ///
+  /// In en, this message translates to:
+  /// **'Chef-lieu'**
+  String get communeChefLieu;
+
+  /// Commune type option: any other commune.
+  ///
+  /// In en, this message translates to:
+  /// **'Other commune'**
+  String get communeOther;
+
+  /// Helper text under the commune type selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Chef-lieu communes pay the higher housing tax.'**
+  String get communeHelper;
+
+  /// Shown when the selected wilaya has only chef-lieu communes.
+  ///
+  /// In en, this message translates to:
+  /// **'All communes of this wilaya use the chef-lieu rate.'**
+  String get communeAlwaysChefLieu;
+
+  /// Label of the payment method selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get paymentLabel;
+
+  /// Payment option: cash paid at an agency (stamp duty applies).
+  ///
+  /// In en, this message translates to:
+  /// **'Cash at agency'**
+  String get paymentCash;
+
+  /// Payment option: any non-cash channel (no stamp duty).
+  ///
+  /// In en, this message translates to:
+  /// **'Cheque / transfer / online'**
+  String get paymentOther;
+
+  /// Notice shown when the selected wilaya is in the south.
+  ///
+  /// In en, this message translates to:
+  /// **'Southern wilaya: electricity gets state support (65% for households and agriculture, 25% for businesses).'**
+  String get zoneSouthNote;
+
+  /// Notice shown when the selected wilaya is in the Hauts-Plateaux.
+  ///
+  /// In en, this message translates to:
+  /// **'Hauts-Plateaux wilaya: electricity gets 10% state support.'**
+  String get zoneHighlandsNote;
+
+  /// Label of the main calculate button.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate bill'**
+  String get calculateButton;
+
+  /// Validation error for an empty field.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get errorRequired;
+
+  /// Validation error for a non-numeric value.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number'**
+  String get errorInvalidNumber;
+
+  /// Validation error for a negative number.
+  ///
+  /// In en, this message translates to:
+  /// **'Value cannot be negative'**
+  String get errorNegativeNumber;
+
+  /// Validation error for the gas PCS out of range.
+  ///
+  /// In en, this message translates to:
+  /// **'PCS must be between 8 and 12'**
+  String get errorPcsRange;
+
+  /// Validation error when the gas current index is below the previous one.
+  ///
+  /// In en, this message translates to:
+  /// **'Current index must be greater than or equal to the previous index'**
+  String get errorIndexOrder;
+
+  /// Snack bar shown when the form fails validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Please correct the highlighted fields.'**
+  String get errorFixFields;
+
+  /// App bar title of the results screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated bill'**
+  String get resultTitle;
+
+  /// Label of the main total amount on the results screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Total to pay'**
+  String get resultTotalDue;
+
+  /// Period covered by the estimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly estimate · 3 months (90 days)'**
+  String get resultPeriod;
+
+  /// Monthly equivalent shown under the total.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} per month'**
+  String resultPerMonth(String amount);
+
+  /// Label of the energy consumption summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumption'**
+  String get resultConsumption;
+
+  /// Label of the fixed fee (prime fixe) row.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed fee (prime fixe)'**
+  String get resultPrimeFixe;
+
+  /// Label of the consumption amount excluding tax.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumption excl. tax'**
+  String get resultConsumptionHt;
+
+  /// Label of the reduced 9% VAT row.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT 9%'**
+  String get resultVat9;
+
+  /// Label of the standard 19% VAT row.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT 19%'**
+  String get resultVat19;
+
+  /// Label of the total excluding tax row.
+  ///
+  /// In en, this message translates to:
+  /// **'Total excl. tax'**
+  String get resultTotalHt;
+
+  /// Label of the total VAT row.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get resultTotalVat;
+
+  /// Label of the total including tax row.
+  ///
+  /// In en, this message translates to:
+  /// **'Total incl. tax'**
+  String get resultTotalTtc;
+
+  /// Label of the state support deduction row.
+  ///
+  /// In en, this message translates to:
+  /// **'State support ({rate}%)'**
+  String resultSupport(String rate);
+
+  /// Label of the fixed radio/TV duty row.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio/TV fixed duty'**
+  String get resultFixedDuty;
+
+  /// Label of the housing tax row.
+  ///
+  /// In en, this message translates to:
+  /// **'Housing tax'**
+  String get resultHousingTax;
+
+  /// Label of the net amount row.
+  ///
+  /// In en, this message translates to:
+  /// **'Net amount'**
+  String get resultNet;
+
+  /// Label of the stamp duty row.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp duty'**
+  String get resultStampDuty;
+
+  /// Title of the averages and indicators card.
+  ///
+  /// In en, this message translates to:
+  /// **'Averages & indicators'**
+  String get resultAverages;
+
+  /// Label of the daily average consumption row.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily average consumption'**
+  String get resultDailyConsumption;
+
+  /// Label of the daily average energy cost row.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily average energy cost'**
+  String get resultDailyCost;
+
+  /// Label of the display-only transparency contribution row.
+  ///
+  /// In en, this message translates to:
+  /// **'Transparency contribution (not billed)'**
+  String get resultTransparency;
+
+  /// Label of the monthly estimate row.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly estimate'**
+  String get resultMonthlyEstimate;
+
+  /// Label of the tariff code shown in the energy card.
+  ///
+  /// In en, this message translates to:
+  /// **'Tariff'**
+  String get resultTariff;
+
+  /// Label of the gas volume shown in the energy card.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume'**
+  String get resultVolume;
+
+  /// Label of the gas PCS shown in the energy card.
+  ///
+  /// In en, this message translates to:
+  /// **'PCS'**
+  String get resultPcs;
+
+  /// Shown in an energy card when the consumption is zero.
+  ///
+  /// In en, this message translates to:
+  /// **'No consumption — fixed charges only.'**
+  String get resultNoConsumption;
+
+  /// Algerian dinar currency label.
+  ///
+  /// In en, this message translates to:
+  /// **'DA'**
+  String get currencyDa;
+
+  /// Kilowatt-hour unit.
+  ///
+  /// In en, this message translates to:
+  /// **'kWh'**
+  String get unitKwh;
+
+  /// Thermie unit used for gas.
+  ///
+  /// In en, this message translates to:
+  /// **'th'**
+  String get unitTh;
+
+  /// Cubic metre unit.
+  ///
+  /// In en, this message translates to:
+  /// **'m³'**
+  String get unitM3;
+
+  /// Kilowatt unit.
+  ///
+  /// In en, this message translates to:
+  /// **'kW'**
+  String get unitKw;
+
+  /// Daily electricity consumption value with unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kWh/day'**
+  String perDayKwh(String value);
+
+  /// Daily gas consumption value with unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} th/day'**
+  String perDayTh(String value);
 }
 
 class _AppLocalizationsDelegate

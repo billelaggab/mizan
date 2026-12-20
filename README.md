@@ -35,7 +35,7 @@ A free (ad-supported) Android app to estimate electricity, gas and water bills *
 - [x] **Step 2:** Localization (ar · en · fr · es · de), RTL and language picker
 - [x] **Step 3:** Design system (Modern UI · Material 3 · Dark mode · Arabic/Latin fonts)
 - [x] **Step 4:** Calculation engine (electricity · gas) with unit tests
-- [ ] **Step 5:** Input & results screens
+- [x] **Step 5:** Input & results screens
 - [ ] **Step 6:** History & local storage
 - [ ] **Step 7:** Charts
 - [ ] **Step 8:** Ads (AdMob) + consent (UMP)
@@ -82,6 +82,19 @@ Scope: low-voltage electricity (`54M`, `54NM` progressive; `51M`, `51NM`, `52M`,
 - **Rounding and extras:** each band's HT is rounded half-up to the cent before VAT is computed on it; totals sum the rounded lines. Daily averages divide by 90 days. The transparency contribution (0.70 DA/kWh, 0.0007 DA/therm) is calculated for display only and never added to the total.
 - **Known minor differences:** the simulator shows a 0.01 DA difference on rare exact-half rounding ties and on combined-bill rounding; the engine keeps deterministic half-up rounding. The southern wilaya list uses the actual geography (50 Bordj Badji Mokhtar included, 34 Bordj Bou Arreridj excluded) where the simulator configuration contains a typo.
 
+## Input & results screens
+
+`lib/features/calculator/presentation/` provides the Material 3 input form and the result breakdown; the electricity and gas cards on the home screen open it directly in the matching mode (water and salary stay marked *coming soon*).
+
+- **Energy mode:** electricity, gas, or electricity + gas on one combined quarterly bill.
+- **Electricity:** choose one of the 8 tariffs (`54M`, `54NM`, `51M`, `51NM`, `52M`, `52NM`, `53M`, `53NM`), enter one quarterly kWh total for progressive tariffs or one kWh field per time-of-use slot (peak/full/off-peak, day/night), and pick the subscribed power PMD (4 to 80 kW).
+- **Gas:** choose `23M` or `23NM` and enter consumption as a volume (m³), directly in thermies (th), or from two meter readings (current − previous). PCS defaults to 9.45 th/m³ and accepts 8 to 12.
+- **Bill settings:** usage type (household, agriculture, professional), wilaya (all 58, with zone notices for southern and Hauts-Plateaux wilayas), commune class (chef-lieu or other; forced for Alger, Annaba, Constantine and Oran) and payment method (cash or other).
+- **Validation:** all numeric fields accept Latin or Arabic-Indic digits and `.`, `,` or `٫` as decimal mark; empty, non-numeric, negative, out-of-range PCS and reversed gas meter readings show localized inline errors.
+- **Results:** total to pay with monthly equivalent, one breakdown card per energy (each line with quantity × unit price and TTC, then consumption HT, prime fixe, VAT 9%/19% and energy TTC), a taxes & duties card (VAT, state support deduction, radio/TV duty, housing tax, net, stamp duty, final total), an averages card (daily kWh or th, daily energy cost, monthly estimate, display-only transparency contribution) and the legal disclaimer.
+
+Widget, formatter and number-parser tests live in `test/calculator_ui_test.dart`, `test/calculator_data_test.dart` and `test/number_input_test.dart`.
+
 ## Project structure
 
 ```
@@ -95,7 +108,7 @@ lib/
 │   ├── widgets/           # Shared widgets (brand mark, choice menu…)
 │   └── app_info.dart      # App metadata
 └── features/              # Features (one folder per feature)
-    ├── calculator/        # Billing engine (domain/) + future input/result screens
+    ├── calculator/        # Billing engine (domain/) + input/results UI (presentation/)
     └── home/              # Home screen + widgets (hero banner, service card)
 assets/
 └── fonts/                 # Cairo, Tajawal, Alyamama + OFL licenses

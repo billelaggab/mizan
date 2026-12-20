@@ -191,7 +191,7 @@ void main() {
     expect(find.text(l10n.serviceGas), findsOneWidget);
     expect(find.text(l10n.serviceWater), findsOneWidget);
     expect(find.text(l10n.serviceSalary), findsOneWidget);
-    expect(find.text(l10n.comingSoon), findsNWidgets(4));
+    expect(find.text(l10n.comingSoon), findsNWidgets(2));
     expect(find.text(l10n.homeSectionServices), findsOneWidget);
   });
 }

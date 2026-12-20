@@ -74,4 +74,302 @@ class AppLocalizationsAr extends AppLocalizations {
   String versionLabel(String version) {
     return 'الإصدار $version';
   }
+
+  @override
+  String get calculatorTitle => 'حاسبة الفاتورة';
+
+  @override
+  String get energyBoth => 'كهرباء + غاز';
+
+  @override
+  String get sectionElectricity => 'الكهرباء';
+
+  @override
+  String get sectionGas => 'الغاز';
+
+  @override
+  String get tariffLabel => 'خيار التعريفة';
+
+  @override
+  String get tariff54M => '54M · تدريجية (منزلي)';
+
+  @override
+  String get tariff54NM => '54NM · تدريجية (غير منزلي)';
+
+  @override
+  String get tariff51M => '51M · حسب الأوقات: ذروة / ممتلئة / منخفضة (منزلي)';
+
+  @override
+  String get tariff51NM =>
+      '51NM · حسب الأوقات: ذروة / ممتلئة / منخفضة (غير منزلي)';
+
+  @override
+  String get tariff52M => '52M · حسب الأوقات: ذروة / خارج الذروة (منزلي)';
+
+  @override
+  String get tariff52NM => '52NM · حسب الأوقات: ذروة / خارج الذروة (غير منزلي)';
+
+  @override
+  String get tariff53M => '53M · حسب الأوقات: نهار / ليل (منزلي)';
+
+  @override
+  String get tariff53NM => '53NM · حسب الأوقات: نهار / ليل (غير منزلي)';
+
+  @override
+  String get tariff23M => '23M · تدريجية (منزلي)';
+
+  @override
+  String get tariff23NM => '23NM · تدريجية (غير منزلي)';
+
+  @override
+  String get consumptionKwhLabel => 'الاستهلاك (ك.و.س)';
+
+  @override
+  String get consumptionHelper => 'إجمالي الفصل (3 أشهر)';
+
+  @override
+  String get pmdLabel => 'القدرة المشتركة (PMD)';
+
+  @override
+  String get pmdHelper => 'بالكيلوواط (kW) كما هو مذكور في الفاتورة أو العداد';
+
+  @override
+  String get slotTranche1 => 'الشريحة 1';
+
+  @override
+  String get slotTranche2 => 'الشريحة 2';
+
+  @override
+  String get slotTranche3 => 'الشريحة 3';
+
+  @override
+  String get slotTranche4 => 'الشريحة 4';
+
+  @override
+  String get slotPointe => 'الذروة (Pointe)';
+
+  @override
+  String get slotPleine => 'ممتلئة (Pleine)';
+
+  @override
+  String get slotCreux => 'منخفضة (Creux)';
+
+  @override
+  String get slotHorsPointe => 'خارج الذروة (Hors-Pointe)';
+
+  @override
+  String get slotJour => 'نهار (Jour)';
+
+  @override
+  String get slotNuit => 'ليل (Nuit)';
+
+  @override
+  String get gasInputModeVolume => 'الحجم (م³)';
+
+  @override
+  String get gasInputModeThermies => 'الطاقة (th)';
+
+  @override
+  String get gasInputModeMeter => 'قراءة العداد';
+
+  @override
+  String get gasVolumeLabel => 'حجم الغاز (م³)';
+
+  @override
+  String get gasThermiesLabel => 'الطاقة (th)';
+
+  @override
+  String get gasPreviousIndexLabel => 'القراءة السابقة (م³)';
+
+  @override
+  String get gasCurrentIndexLabel => 'القراءة الحالية (م³)';
+
+  @override
+  String get gasMeterHelper => 'الاستهلاك = القراءة الحالية − القراءة السابقة';
+
+  @override
+  String get gasPcsLabel => 'PCS (th/م³)';
+
+  @override
+  String get gasPcsHelper => 'القيمة الافتراضية 9,45 — المدى المسموح 8 إلى 12';
+
+  @override
+  String get sectionBillSettings => 'إعدادات الفاتورة';
+
+  @override
+  String get usageLabel => 'نوع الاستعمال';
+
+  @override
+  String get usageHousehold => 'منزلي';
+
+  @override
+  String get usageAgriculture => 'فلاحي';
+
+  @override
+  String get usageEconomic => 'مهني';
+
+  @override
+  String get locationLabel => 'الولاية';
+
+  @override
+  String get communeTypeLabel => 'نوع البلدية';
+
+  @override
+  String get communeChefLieu => 'مقرّ دائرة أو ولاية';
+
+  @override
+  String get communeOther => 'بلدية أخرى';
+
+  @override
+  String get communeHelper => 'بلديات المقرّ تدفع الضريبة على السكن الأعلى.';
+
+  @override
+  String get communeAlwaysChefLieu =>
+      'جميع بلديات هذه الولاية تطبّق سعر المقرّ.';
+
+  @override
+  String get paymentLabel => 'طريقة الدفع';
+
+  @override
+  String get paymentCash => 'نقداً في الوكالة';
+
+  @override
+  String get paymentOther => 'شيك / تحويل / دفع إلكتروني';
+
+  @override
+  String get zoneSouthNote =>
+      'ولاية جنوبية: الكهرباء تشملها مساعدة الدولة (65% للمنزليين والفلاحين، 25% للمهنيين).';
+
+  @override
+  String get zoneHighlandsNote =>
+      'ولاية من الهضاب العليا: الكهرباء تشملها مساعدة الدولة بنسبة 10%.';
+
+  @override
+  String get calculateButton => 'احسب الفاتورة';
+
+  @override
+  String get errorRequired => 'مطلوب';
+
+  @override
+  String get errorInvalidNumber => 'أدخل رقماً صحيحاً';
+
+  @override
+  String get errorNegativeNumber => 'القيمة لا يمكن أن تكون سالبة';
+
+  @override
+  String get errorPcsRange => 'يجب أن يكون PCS بين 8 و12';
+
+  @override
+  String get errorIndexOrder =>
+      'يجب أن تكون القراءة الحالية أكبر من أو تساوي القراءة السابقة';
+
+  @override
+  String get errorFixFields => 'يرجى تصحيح الحقول المحدّدة.';
+
+  @override
+  String get resultTitle => 'الفاتورة التقديرية';
+
+  @override
+  String get resultTotalDue => 'المجموع للدفع';
+
+  @override
+  String get resultPeriod => 'تقدير ربع سنوي · 3 أشهر (90 يوماً)';
+
+  @override
+  String resultPerMonth(String amount) {
+    return 'حوالي $amount شهرياً';
+  }
+
+  @override
+  String get resultConsumption => 'الاستهلاك';
+
+  @override
+  String get resultPrimeFixe => 'الرسم الثابت (prime fixe)';
+
+  @override
+  String get resultConsumptionHt => 'الاستهلاك بدون رسم';
+
+  @override
+  String get resultVat9 => 'الرسم على القيمة المضافة 9%';
+
+  @override
+  String get resultVat19 => 'الرسم على القيمة المضافة 19%';
+
+  @override
+  String get resultTotalHt => 'المجموع بدون رسم (HT)';
+
+  @override
+  String get resultTotalVat => 'الرسم على القيمة المضافة';
+
+  @override
+  String get resultTotalTtc => 'المجموع مع الرسم (TTC)';
+
+  @override
+  String resultSupport(String rate) {
+    return 'مساعدة الدولة ($rate%)';
+  }
+
+  @override
+  String get resultFixedDuty => 'الرسم الثابت للإذاعة/التلفزيون';
+
+  @override
+  String get resultHousingTax => 'الضريبة على السكن';
+
+  @override
+  String get resultNet => 'المبلغ الصافي';
+
+  @override
+  String get resultStampDuty => 'رسم الطابع';
+
+  @override
+  String get resultAverages => 'المعدلات والمؤشرات';
+
+  @override
+  String get resultDailyConsumption => 'متوسط الاستهلاك اليومي';
+
+  @override
+  String get resultDailyCost => 'متوسط تكلفة الطاقة اليومية';
+
+  @override
+  String get resultTransparency => 'مساهمة الشفافية (غير محتسبة)';
+
+  @override
+  String get resultMonthlyEstimate => 'التقدير الشهري';
+
+  @override
+  String get resultTariff => 'التعريفة';
+
+  @override
+  String get resultVolume => 'الحجم';
+
+  @override
+  String get resultPcs => 'PCS';
+
+  @override
+  String get resultNoConsumption => 'لا يوجد استهلاك — الرسوم الثابتة فقط.';
+
+  @override
+  String get currencyDa => 'دج';
+
+  @override
+  String get unitKwh => 'ك.و.س';
+
+  @override
+  String get unitTh => 'ث.ح';
+
+  @override
+  String get unitM3 => 'م³';
+
+  @override
+  String get unitKw => 'ك.و';
+
+  @override
+  String perDayKwh(String value) {
+    return '$value ك.و.س/يوم';
+  }
+
+  @override
+  String perDayTh(String value) {
+    return '$value ث.ح/يوم';
+  }
 }

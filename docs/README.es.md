@@ -35,7 +35,7 @@ Aplicación Android gratuita (con anuncios) para estimar las facturas de electri
 - [x] **Paso 2:** Localización (ar · en · fr · es · de), RTL y selector de idioma
 - [x] **Paso 3:** Sistema de diseño (Modern UI · Material 3 · Modo oscuro · fuentes árabe/latina)
 - [x] **Paso 4:** Motor de cálculo (electricidad · gas) con pruebas unitarias
-- [ ] **Paso 5:** Pantallas de entrada y resultados
+- [x] **Paso 5:** Pantallas de entrada y resultados
 - [ ] **Paso 6:** Historial y almacenamiento local
 - [ ] **Paso 7:** Gráficos
 - [ ] **Paso 8:** Anuncios (AdMob) + consentimiento (UMP)
@@ -75,6 +75,19 @@ Alcance: electricidad de baja tensión (`54M`, `54NM` progresivas; `51M`, `51NM`
 - **Redondeo y extras:** el HT de cada tramo se redondea al céntimo (mitad hacia arriba) antes de calcular el IVA; los totales suman las líneas redondeadas. Los promedios diarios dividen entre 90 días. La contribución de transparencia (0,70 DA/kWh y 0,0007 DA/termia) es solo informativa y nunca se añade al total.
 - **Diferencias menores:** el simulador muestra una diferencia de 0,01 DA en raras igualdades de redondeo y en el redondeo de facturas combinadas; el motor mantiene un redondeo determinista de mitad hacia arriba. La lista de wilayas del sur sigue la geografía real (50 Bordj Badji Mokhtar incluida, 34 Bordj Bou Arreridj excluida), mientras que la configuración del simulador tiene una errata.
 
+## Pantallas de entrada y resultados
+
+`lib/features/calculator/presentation/` ofrece el formulario Material 3 y el desglose del resultado; las tarjetas de electricidad y gas de la pantalla de inicio abren directamente el modo correspondiente (agua y salario siguen marcadas como *próximamente*).
+
+- **Modo de energía:** electricidad, gas o electricidad + gas en una factura trimestral combinada.
+- **Electricidad:** elección entre las 8 tarifas (`54M`, `54NM`, `51M`, `51NM`, `52M`, `52NM`, `53M`, `53NM`), un total trimestral de kWh para tarifas progresivas o un campo por franja horaria, y selección de la potencia contratada PMD (4 a 80 kW).
+- **Gas:** elección de `23M` o `23NM` e introducción del consumo como volumen (m³), directamente en termias (th) o a partir de dos lecturas del contador (actual − anterior). El PCS es 9,45 th/m³ por defecto y admite de 8 a 12.
+- **Ajustes:** tipo de uso (hogar, agricultura, profesional), wilaya (las 58, con aviso de zona para el sur y los Altos Plateaus), tipo de municipio (chef-lieu u otro; forzado en Argel, Annaba, Constantina y Orán) y forma de pago (efectivo u otra).
+- **Validación:** los campos numéricos aceptan dígitos latinos o árabe-índicos y `.`, `,` o `٫` como separador decimal; los errores (vacío, no numérico, negativo, PCS fuera de rango, contador invertido) se muestran en línea y localizados.
+- **Resultados:** total a pagar con equivalente mensual, una tarjeta de desglose por energía (cada línea con cantidad × precio unitario y TTC, luego consumo HT, cargo fijo, IVA 9 %/19 % y TTC), una tarjeta de impuestos y derechos (IVA, apoyo del Estado, derecho radio/TV, impuesto de vivienda, neto, timbre, total final), una tarjeta de promedios (diario kWh o th, coste energético diario, estimación mensual, contribución de transparencia solo informativa) y el aviso legal.
+
+Las pruebas de widgets, formato y análisis de números están en `test/calculator_ui_test.dart`, `test/calculator_data_test.dart` y `test/number_input_test.dart`.
+
 ## Estructura del proyecto
 
 ```
@@ -88,7 +101,7 @@ lib/
 │   ├── widgets/           # Widgets compartidos (logo, menú de elección…)
 │   └── app_info.dart      # Metadatos de la aplicación
 └── features/              # Funcionalidades (una carpeta por función)
-    ├── calculator/        # Motor de facturación (domain/) + futuras pantallas de entrada/resultados
+    ├── calculator/        # Motor de facturación (domain/) + interfaz de entrada/resultados (presentation/)
     └── home/              # Pantalla de inicio + widgets
 assets/
 └── fonts/                 # Cairo, Tajawal, Alyamama + licencias OFL

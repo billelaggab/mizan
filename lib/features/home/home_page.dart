@@ -14,6 +14,8 @@ import '../../core/theme/theme_controller.dart';
 import '../../core/theme/theme_scope.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/choice_menu_button.dart';
+import '../calculator/domain/tariffs.dart';
+import '../calculator/presentation/calculator_page.dart';
 import 'widgets/hero_banner.dart';
 import 'widgets/service_card.dart';
 
@@ -37,24 +39,42 @@ class HomePage extends StatelessWidget {
         color: AppColors.electricity,
         title: l10n.serviceElectricity,
         description: l10n.serviceElectricityDescription,
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (BuildContext context) =>
+                  const CalculatorPage(initialKind: EnergyKind.electricity),
+            ),
+          );
+        },
       ),
       _ServiceSpec(
         icon: Icons.local_fire_department_rounded,
         color: AppColors.gas,
         title: l10n.serviceGas,
         description: l10n.serviceGasDescription,
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (BuildContext context) =>
+                  const CalculatorPage(initialKind: EnergyKind.gas),
+            ),
+          );
+        },
       ),
       _ServiceSpec(
         icon: Icons.water_drop_rounded,
         color: AppColors.water,
         title: l10n.serviceWater,
         description: l10n.serviceWaterDescription,
+        badge: l10n.comingSoon,
       ),
       _ServiceSpec(
         icon: Icons.account_balance_wallet_rounded,
         color: AppColors.salary,
         title: l10n.serviceSalary,
         description: l10n.serviceSalaryDescription,
+        badge: l10n.comingSoon,
       ),
     ];
 
@@ -152,7 +172,7 @@ class HomePage extends StatelessWidget {
                   style: theme.textTheme.titleMedium,
                 ),
                 const SizedBox(height: AppSpacing.md),
-                _ServiceGrid(services: services, badge: l10n.comingSoon),
+                _ServiceGrid(services: services),
                 const SizedBox(height: AppSpacing.xl),
                 _DisclaimerCard(text: l10n.disclaimerShort),
                 const SizedBox(height: AppSpacing.lg),
@@ -180,21 +200,24 @@ class _ServiceSpec {
     required this.color,
     required this.title,
     required this.description,
+    this.badge,
+    this.onTap,
   });
 
   final IconData icon;
   final Color color;
   final String title;
   final String description;
+  final String? badge;
+  final VoidCallback? onTap;
 }
 
 /// Two-column grid of service cards, built from rows so the height stays
 /// deterministic on every screen size.
 class _ServiceGrid extends StatelessWidget {
-  const _ServiceGrid({required this.services, required this.badge});
+  const _ServiceGrid({required this.services});
 
   final List<_ServiceSpec> services;
-  final String badge;
 
   static const double _cardHeight = 168;
 
@@ -237,7 +260,8 @@ class _ServiceGrid extends StatelessWidget {
         color: spec.color,
         title: spec.title,
         description: spec.description,
-        badge: badge,
+        badge: spec.badge,
+        onTap: spec.onTap,
       ),
     );
   }
