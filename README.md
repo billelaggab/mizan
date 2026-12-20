@@ -34,7 +34,7 @@ A free (ad-supported) Android app to estimate electricity, gas and water bills *
 - [x] **Step 1:** Project skeleton + `com.dzair.mizan` package + `Mizan` app label + GitHub sync
 - [x] **Step 2:** Localization (ar · en · fr · es · de), RTL and language picker
 - [x] **Step 3:** Design system (Modern UI · Material 3 · Dark mode · Arabic/Latin fonts)
-- [ ] **Step 4:** Calculation engine (electricity · gas) with unit tests
+- [x] **Step 4:** Calculation engine (electricity · gas) with unit tests
 - [ ] **Step 5:** Input & results screens
 - [ ] **Step 6:** History & local storage
 - [ ] **Step 7:** Charts
@@ -67,6 +67,21 @@ Requires Flutter 3.50+ (Dart 3.14+).
 - Spacing, radii, colours and typography tokens live in `lib/core/theme/`.
 - Home screen: gradient hero banner, calculator cards (electricity, gas, water, salary/budget) and a legal disclaimer.
 
+## Calculation engine
+
+The billing engine is pure Dart under `lib/features/calculator/domain/`, with no Flutter dependencies, so it is fully unit-tested (`test/calculator_test.dart`, 66 cases).
+
+Scope: low-voltage electricity (`54M`, `54NM` progressive; `51M`, `51NM`, `52M`, `52NM`, `53M`, `53NM` time-of-use), low-pressure natural gas (`23M`, `23NM`), and combined electricity + gas bills. All amounts are quarterly (3 months / 90 days) in Algerian dinars, excluding tax (HT) unless stated. Rules follow the official CREG bill simulator (`mouhakat.creg.dz`) and the tariffs of CREG decision D/22-15/CD (effective 1 January 2016).
+
+- **Electricity – progressive (DA/kWh HT):** `54M` 0–125: 1.7787 · 125–250: 4.1789 · 250–1000: 4.8120 · >1000: 5.4796. `54NM` starts at 4.1789 for 0–250, then 4.8120 and 5.4796. VAT is 9% on the first two bands and 19% above.
+- **Electricity – time-of-use (DA/kWh HT):** `51` Pointe 8.1147, Pleine 2.1645, Creux 1.2050; `52` Pointe 8.1147, Hors-Pointe 1.7807; `53` Jour 4.8698, Nuit 1.2050. The reduced 9% VAT covers the first 250 kWh proportionally across slots; the rest is taxed at 19%.
+- **Electricity fixed fee:** `(redevance + PMD × MAD) × 3` with 9% VAT. `54M`/`54NM`: 4.37 DA/kW/month; `51`: 286.44 DA/month + 29.85 DA/kW/month; `52`: 66.40 + 29.85; `53`: 66.40 + 14.81. PMD choices: 4, 6, 12, 20, 40, 60, 80 kW.
+- **Gas (DA/therm HT, 1 therm = m³ × PCS):** `23M` 0–1125: 0.1682 (9%) · 1125–2500: 0.3245 (9%) · 2500–7500: 0.4025 (19%) · >7500: 0.4599 (19%). `23NM` 0–2500: 0.3245 (9%) · 2500–7500: 0.4025 (19%) · >7500: 0.4599 (19%). Default PCS is 9.45 thermies/m³ (accepted range 8–12); fixed fee 28.50 DA/month (85.50 DA/quarter, 9% VAT).
+- **Duties and taxes:** fixed radio/TV duty applies to household usage on `M` electricity tariffs only: 0 up to 70 kWh, 25 up to 190 kWh, 100 up to 390 kWh, 200 above (on total electricity kWh of the bill). Housing tax per quarter: household tariff 150 DA (chef-lieu) or 75 DA (other), non-household 600 / 300 DA; on combined bills the electricity tariff decides. Stamp duty on cash payments is `max(5 DA, ceil(1% × net))`; other payment channels pay none.
+- **State support (electricity only, deducted after VAT):** southern wilayas (01, 03, 07, 08, 11, 30, 33, 37, 39, 47 and 49–58) give 65% of (electricity energy HT + fixed fee HT) to households and agriculture, and 25% to other economic activities. Hauts-Plateaux wilayas (17, 32, 45) give 10% of electricity consumption HT. Gas is never discounted. The annual ceilings (12,000 / 200,000 kWh) are not prorated or enforced on one quarterly estimate, matching the official simulator; for the Hauts-Plateaux, the engine applies the documented 10% rule to correctly bracketed consumption (the web simulator has a pricing bug on `54M`).
+- **Rounding and extras:** each band's HT is rounded half-up to the cent before VAT is computed on it; totals sum the rounded lines. Daily averages divide by 90 days. The transparency contribution (0.70 DA/kWh, 0.0007 DA/therm) is calculated for display only and never added to the total.
+- **Known minor differences:** the simulator shows a 0.01 DA difference on rare exact-half rounding ties and on combined-bill rounding; the engine keeps deterministic half-up rounding. The southern wilaya list uses the actual geography (50 Bordj Badji Mokhtar included, 34 Bordj Bou Arreridj excluded) where the simulator configuration contains a typo.
+
 ## Project structure
 
 ```
@@ -80,6 +95,7 @@ lib/
 │   ├── widgets/           # Shared widgets (brand mark, choice menu…)
 │   └── app_info.dart      # App metadata
 └── features/              # Features (one folder per feature)
+    ├── calculator/        # Billing engine (domain/) + future input/result screens
     └── home/              # Home screen + widgets (hero banner, service card)
 assets/
 └── fonts/                 # Cairo, Tajawal, Alyamama + OFL licenses

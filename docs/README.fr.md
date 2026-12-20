@@ -34,7 +34,7 @@ Application Android gratuite (soutenue par la publicité) pour estimer les factu
 - [x] **Étape 1 :** Squelette du projet + package `com.dzair.mizan` + nom `Mizan` + synchronisation GitHub
 - [x] **Étape 2 :** Localisation (ar · en · fr · es · de), RTL et sélecteur de langue
 - [x] **Étape 3 :** Système de design (Modern UI · Material 3 · Mode sombre · polices arabe/latin)
-- [ ] **Étape 4 :** Moteur de calcul (électricité · gaz) avec tests unitaires
+- [x] **Étape 4 :** Moteur de calcul (électricité · gaz) avec tests unitaires
 - [ ] **Étape 5 :** Écrans de saisie et de résultats
 - [ ] **Étape 6 :** Historique et stockage local
 - [ ] **Étape 7 :** Graphiques
@@ -60,6 +60,21 @@ Nécessite Flutter 3.50+ (Dart 3.14+).
 - Les jetons d'espacement, de rayons, de couleurs et de typographie se trouvent dans `lib/core/theme/`.
 - Écran d'accueil : bannière dégradée, cartes de calculateurs (électricité, gaz, eau, salaire/budget) et avertissement légal.
 
+## Moteur de calcul
+
+Le moteur de facturation est écrit en Dart pur dans `lib/features/calculator/domain/`, sans dépendance à Flutter, et entièrement couvert par des tests unitaires (`test/calculator_test.dart`, 66 cas).
+
+Périmètre : électricité basse tension (`54M`, `54NM` progressifs ; `51M`, `51NM`, `52M`, `52NM`, `53M`, `53NM` à plages horaires), gaz naturel basse pression (`23M`, `23NM`) et factures combinées électricité + gaz. Tous les montants sont trimestriels (3 mois / 90 jours) en dinars algériens, hors taxes (HT) sauf mention contraire. Les règles suivent le simulateur officiel de facture de la CREG (`mouhakat.creg.dz`) et les tarifs de la décision CREG n° D/22-15/CD (applicables au 1er janvier 2016).
+
+- **Électricité – progressif (DA/kWh HT) :** `54M` 0–125 : 1,7787 · 125–250 : 4,1789 · 250–1000 : 4,8120 · >1000 : 5,4796. `54NM` commence à 4,1789 pour 0–250, puis 4,8120 et 5,4796. La TVA est de 9 % sur les deux premières tranches et de 19 % au-delà.
+- **Électricité – plages horaires (DA/kWh HT) :** `51` Pointe 8,1147, Pleine 2,1645, Creux 1,2050 ; `52` Pointe 8,1147, Hors-Pointe 1,7807 ; `53` Jour 4,8698, Nuit 1,2050. La TVA réduite de 9 % couvre les 250 premiers kWh au prorata des plages ; le reste est taxé à 19 %.
+- **Prime fixe électricité :** `(redevance + PMD × MAD) × 3` avec TVA 9 %. `54M`/`54NM` : 4,37 DA/kW/mois ; `51` : 286,44 DA/mois + 29,85 DA/kW/mois ; `52` : 66,40 + 29,85 ; `53` : 66,40 + 14,81. Choix de PMD : 4, 6, 12, 20, 40, 60, 80 kW.
+- **Gaz (DA/thermie HT, 1 thermie = m³ × PCS) :** `23M` 0–1125 : 0,1682 (9 %) · 1125–2500 : 0,3245 (9 %) · 2500–7500 : 0,4025 (19 %) · >7500 : 0,4599 (19 %). `23NM` 0–2500 : 0,3245 (9 %) · 2500–7500 : 0,4025 (19 %) · >7500 : 0,4599 (19 %). PCS par défaut : 9,45 thermie/m³ (plage acceptée 8–12) ; redevance fixe : 28,50 DA/mois (85,50 DA/trimestre, TVA 9 %).
+- **Droits et taxes :** le droit fixe radio/TV ne s'applique qu'à l'usage ménage sur les tarifs électricité `M` : 0 jusqu'à 70 kWh, 25 jusqu'à 190 kWh, 100 jusqu'à 390 kWh, 200 au-delà (sur le total des kWh électriques de la facture). Taxe d'habitation trimestrielle : 150 DA (chef-lieu) ou 75 DA (autres) pour le tarif ménage, 600 / 300 DA pour le non-ménage ; sur une facture combinée, c'est le tarif électricité qui décide. Droit de timbre pour paiement en espèces : `max(5 DA, ceil(1 % × net))` ; aucun pour les autres moyens de paiement.
+- **Soutien de l'État (électricité uniquement, déduit après TVA) :** les wilayas du sud (01, 03, 07, 08, 11, 30, 33, 37, 39, 47 et 49–58) accordent 65 % de (montant énergie électricité HT + prime fixe HT) aux ménages et agriculteurs, et 25 % aux autres activités économiques. Les wilayas des Hauts-Plateaux (17, 32, 45) accordent 10 % du montant de la consommation électrique HT. Le gaz n'est jamais subventionné. Les plafonds annuels (12 000 / 200 000 kWh) ne sont ni proratisés ni appliqués à une estimation trimestrielle, comme dans le simulateur officiel ; pour les Hauts-Plateaux, le moteur applique la règle documentée de 10 % sur une consommation correctement tranchée (le simulateur web a un bug de tarification sur `54M`).
+- **Arrondi et compléments :** le HT de chaque tranche est arrondi au centime (demi vers le haut) avant le calcul de la TVA ; les totaux additionnent les lignes arrondies. Les moyennes quotidiennes divisent par 90 jours. La contribution de transparence (0,70 DA/kWh et 0,0007 DA/thermie) est affichée à titre indicatif et n'est jamais ajoutée au total.
+- **Écarts mineurs :** le simulateur affiche un écart de 0,01 DA sur de rares égalités d'arrondi et sur l'arrondi des factures combinées ; le moteur conserve un arrondi déterministe demi vers le haut. La liste des wilayas du sud suit la géographie réelle (50 Bordj Badji Mokhtar incluse, 34 Bordj Bou Arreridj exclue) alors que la configuration du simulateur contient une coquille.
+
 ## Structure du projet
 
 ```
@@ -73,6 +88,7 @@ lib/
 │   ├── widgets/           # Widgets partagés (logo, menu de choix…)
 │   └── app_info.dart      # Métadonnées de l'application
 └── features/              # Fonctionnalités (un dossier par fonctionnalité)
+    ├── calculator/        # Moteur de facturation (domain/) + futurs écrans de saisie/résultats
     └── home/              # Écran d'accueil + widgets
 assets/
 └── fonts/                 # Cairo, Tajawal, Alyamama + licences OFL

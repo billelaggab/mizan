@@ -34,7 +34,7 @@ Kostenlose (werbefinanzierte) Android-App zur Schätzung von Strom-, Gas- und Wa
 - [x] **Schritt 1:** Projektgerüst + Paket `com.dzair.mizan` + App-Name `Mizan` + GitHub-Synchronisierung
 - [x] **Schritt 2:** Lokalisierung (ar · en · fr · es · de), RTL und Sprachauswahl
 - [x] **Schritt 3:** Designsystem (Modern UI · Material 3 · Dunkelmodus · arabische/lateinische Schriften)
-- [ ] **Schritt 4:** Berechnungs-Engine (Strom · Gas) mit Unit-Tests
+- [x] **Schritt 4:** Berechnungs-Engine (Strom · Gas) mit Unit-Tests
 - [ ] **Schritt 5:** Eingabe- und Ergebnisbildschirme
 - [ ] **Schritt 6:** Verlauf und lokale Speicherung
 - [ ] **Schritt 7:** Diagramme
@@ -60,6 +60,21 @@ Erfordert Flutter 3.50+ (Dart 3.14+).
 - Abstands-, Radius-, Farb- und Typografie-Tokens liegen in `lib/core/theme/`.
 - Startbildschirm: Farbverlaufs-Banner, Rechner-Karten (Strom, Gas, Wasser, Gehalt/Budget) und rechtlicher Hinweis.
 
+## Berechnungs-Engine
+
+Die Abrechnungs-Engine ist in reinem Dart unter `lib/features/calculator/domain/` geschrieben, hat keine Flutter-Abhängigkeiten und ist vollständig durch Unit-Tests abgedeckt (`test/calculator_test.dart`, 66 Fälle).
+
+Umfang: Niederspannungsstrom (`54M`, `54NM` gestaffelt; `51M`, `51NM`, `52M`, `52NM`, `53M`, `53NM` mit Zeitfenstern), Niederdruck-Erdgas (`23M`, `23NM`) sowie kombinierte Strom- und Gasrechnungen. Alle Beträge gelten pro Quartal (3 Monate / 90 Tage) in algerischen Dinar, ohne Steuern (HT), sofern nicht anders angegeben. Die Regeln folgen dem offiziellen CREG-Rechnungssimulator (`mouhakat.creg.dz`) und den Tarifen des CREG-Beschlusses Nr. D/22-15/CD (gültig ab 1. Januar 2016).
+
+- **Strom – gestaffelt (DA/kWh HT):** `54M` 0–125: 1,7787 · 125–250: 4,1789 · 250–1000: 4,8120 · >1000: 5,4796. `54NM` beginnt bei 4,1789 für 0–250, dann 4,8120 und 5,4796. Die Mehrwertsteuer beträgt 9 % auf die ersten beiden Stufen und 19 % darüber.
+- **Strom – Zeitfenster (DA/kWh HT):** `51` Spitze 8,1147, Voll 2,1645, Schwach 1,2050; `52` Spitze 8,1147, Außerhalb der Spitze 1,7807; `53` Tag 4,8698, Nacht 1,2050. Der ermäßigte Steuersatz von 9 % gilt anteilig für die ersten 250 kWh je Zeitfenster; der Rest wird mit 19 % besteuert.
+- **Strom-Grundgebühr:** `(redevance + PMD × MAD) × 3` mit 9 % MwSt. `54M`/`54NM`: 4,37 DA/kW/Monat; `51`: 286,44 DA/Monat + 29,85 DA/kW/Monat; `52`: 66,40 + 29,85; `53`: 66,40 + 14,81. PMD-Optionen: 4, 6, 12, 20, 40, 60, 80 kW.
+- **Gas (DA/Thermie HT, 1 Thermie = m³ × PCS):** `23M` 0–1125: 0,1682 (9 %) · 1125–2500: 0,3245 (9 %) · 2500–7500: 0,4025 (19 %) · >7500: 0,4599 (19 %). `23NM` 0–2500: 0,3245 (9 %) · 2500–7500: 0,4025 (19 %) · >7500: 0,4599 (19 %). Standard-PCS: 9,45 Thermie/m³ (zulässiger Bereich 8–12); Grundgebühr: 28,50 DA/Monat (85,50 DA/Quartal, 9 % MwSt.).
+- **Abgaben und Steuern:** Die feste Rundfunk-/Fernsehgebühr gilt nur für Haushaltsnutzung mit `M`-Stromtarifen: 0 bis 70 kWh, 25 bis 190 kWh, 100 bis 390 kWh, 200 darüber (auf die gesamten Strom-kWh der Rechnung). Wohnsteuer pro Quartal: 150 DA (chef-lieu) oder 75 DA (sonst) beim Haushaltstarif, 600 / 300 DA beim Nicht-Haushaltstarif; bei kombinierten Rechnungen entscheidet der Stromtarif. Urkundensteuer bei Barzahlung: `max(5 DA, ceil(1 % × Netto))`; andere Zahlungswege zahlen keine.
+- **Staatliche Unterstützung (nur Strom, nach MwSt. abgezogen):** Südwilayas (01, 03, 07, 08, 11, 30, 33, 37, 39, 47 und 49–58) gewähren 65 % von (Stromenergie HT + Grundgebühr HT) für Haushalte und Landwirtschaft sowie 25 % für sonstige wirtschaftliche Tätigkeiten. Hochplateau-Wilayas (17, 32, 45) gewähren 10 % des Stromverbrauchsbetrags HT. Gas wird nie bezuschusst. Die Jahresobergrenzen (12.000 / 200.000 kWh) werden bei einer Quartalsschätzung weder anteilig noch angewendet, wie im offiziellen Simulator; auf den Hochplateaus wendet die Engine die dokumentierte 10-%-Regel auf korrekt gestaffelten Verbrauch an (der Websimulator hat einen Tariffehler bei `54M`).
+- **Rundung und Zusatzangaben:** Der HT-Betrag jeder Stufe wird auf den Cent gerundet (halbe Cent aufwärts), bevor die MwSt. darauf berechnet wird; Summen addieren die gerundeten Zeilen. Tagesdurchschnitte werden durch 90 Tage geteilt. Der Transparenzbeitrag (0,70 DA/kWh bzw. 0,0007 DA/Thermie) dient nur zur Anzeige und wird nie zum Gesamtbetrag addiert.
+- **Geringfügige Abweichungen:** Der Simulator zeigt bei seltenen Rundungs-Gleichständen und bei der Rundung kombinierter Rechnungen eine Abweichung von 0,01 DA; die Engine behält eine deterministische Aufrundung bei halben Cents bei. Die Südwilaya-Liste folgt der tatsächlichen Geografie (50 Bordj Badji Mokhtar enthalten, 34 Bordj Bou Arreridj ausgeschlossen), während die Simulator-Konfiguration einen Tippfehler enthält.
+
 ## Projektstruktur
 
 ```
@@ -73,6 +88,7 @@ lib/
 │   ├── widgets/           # Gemeinsame Widgets (Logo, Auswahlmenü…)
 │   └── app_info.dart      # App-Metadaten
 └── features/              # Funktionen (ein Ordner pro Funktion)
+    ├── calculator/        # Abrechnungs-Engine (domain/) + künftige Eingabe-/Ergebnisbildschirme
     └── home/              # Startbildschirm + Widgets
 assets/
 └── fonts/                 # Cairo, Tajawal, Alyamama + OFL-Lizenzen
