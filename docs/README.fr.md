@@ -32,7 +32,7 @@ Application Android gratuite (soutenue par la publicité) pour estimer les factu
 ## État d'avancement
 
 - [x] **Étape 1 :** Squelette du projet + package `com.dzair.mizan` + nom `Mizan` + synchronisation GitHub
-- [ ] **Étape 2 :** Localisation (ar · en · fr · es · de) et support RTL
+- [x] **Étape 2 :** Localisation (ar · en · fr · es · de), RTL et sélecteur de langue
 - [ ] **Étape 3 :** Système de design (Modern UI · Material 3 · Mode sombre)
 - [ ] **Étape 4 :** Moteur de calcul (électricité · gaz) avec tests unitaires
 - [ ] **Étape 5 :** Écrans de saisie et de résultats

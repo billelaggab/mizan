@@ -1,0 +1,9 @@
+{
+  "@@locale": "es",
+  "appName": "Mizan",
+  "appTagline": "Calculadora inteligente de facturas",
+  "languageLabel": "Idioma",
+  "languageSystem": "Idioma del sistema",
+  "disclaimerShort": "Solo una estimación — no es una factura oficial.",
+  "versionLabel": "Versión {version}"
+}

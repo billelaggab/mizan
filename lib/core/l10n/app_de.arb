@@ -1,0 +1,9 @@
+{
+  "@@locale": "de",
+  "appName": "Mizan",
+  "appTagline": "Intelligenter Rechnungsrechner",
+  "languageLabel": "Sprache",
+  "languageSystem": "Systemsprache",
+  "disclaimerShort": "Nur eine Schätzung — keine offizielle Rechnung.",
+  "versionLabel": "Version {version}"
+}

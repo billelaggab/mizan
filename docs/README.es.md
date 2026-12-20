@@ -32,7 +32,7 @@ Aplicación Android gratuita (con anuncios) para estimar las facturas de electri
 ## Estado
 
 - [x] **Paso 1:** Esqueleto del proyecto + paquete `com.dzair.mizan` + nombre `Mizan` + sincronización con GitHub
-- [ ] **Paso 2:** Localización (ar · en · fr · es · de) y soporte RTL
+- [x] **Paso 2:** Localización (ar · en · fr · es · de), RTL y selector de idioma
 - [ ] **Paso 3:** Sistema de diseño (Modern UI · Material 3 · Modo oscuro)
 - [ ] **Paso 4:** Motor de cálculo (electricidad · gas) con pruebas unitarias
 - [ ] **Paso 5:** Pantallas de entrada y resultados

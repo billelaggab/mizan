@@ -1,0 +1,9 @@
+{
+  "@@locale": "ar",
+  "appName": "ميزان",
+  "appTagline": "حاسبة الفواتير الذكية",
+  "languageLabel": "اللغة",
+  "languageSystem": "حسب لغة النظام",
+  "disclaimerShort": "تقدير فقط — ليست فاتورة رسمية.",
+  "versionLabel": "الإصدار {version}"
+}

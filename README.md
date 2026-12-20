@@ -32,7 +32,7 @@ A free (ad-supported) Android app to estimate electricity, gas and water bills *
 ## Status
 
 - [x] **Step 1:** Project skeleton + `com.dzair.mizan` package + `Mizan` app label + GitHub sync
-- [ ] **Step 2:** Localization (ar · en · fr · es · de) and RTL support
+- [x] **Step 2:** Localization (ar · en · fr · es · de), RTL and language picker
 - [ ] **Step 3:** Design system (Modern UI · Material 3 · Dark mode)
 - [ ] **Step 4:** Calculation engine (electricity · gas) with unit tests
 - [ ] **Step 5:** Input & results screens
@@ -53,12 +53,23 @@ flutter test
 
 Requires Flutter 3.50+ (Dart 3.14+).
 
+## Localization
+
+- Translations live in `lib/core/l10n/app_<locale>.arb`; the template is `app_en.arb`.
+- To add a language: create `app_<code>.arb` with every key translated, then run `flutter gen-l10n`. The locale is picked up automatically by `AppLocalizations.supportedLocales` and shown in the language picker.
+- The app follows the device language and falls back to **Arabic** when the device language is not supported. RTL layouts are automatic.
+- The selected language is stored in `SharedPreferences` (key `app.locale`).
+
 ## Project structure
 
 ```
 lib/
-├── main.dart              # Entry point
+├── main.dart              # Entry point (loads preferences, starts the app)
 ├── app/                   # App bootstrap (MizanApp)
+├── core/                  # Shared infrastructure
+│   ├── l10n/              # ARB files + generated AppLocalizations
+│   ├── localization/      # Locale controller, scope & delegates
+│   └── app_info.dart      # App metadata
 └── features/              # Features (one folder per feature)
     └── home/              # Home screen
 ```

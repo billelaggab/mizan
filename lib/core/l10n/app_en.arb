@@ -1,0 +1,33 @@
+{
+  "@@locale": "en",
+  "appName": "Mizan",
+  "@appName": {
+    "description": "Application brand name. Never translated."
+  },
+  "appTagline": "Smart utility bill calculator",
+  "@appTagline": {
+    "description": "Short marketing tagline shown on the home screen."
+  },
+  "languageLabel": "Language",
+  "@languageLabel": {
+    "description": "Label and tooltip for the language switcher."
+  },
+  "languageSystem": "System default",
+  "@languageSystem": {
+    "description": "Language option that follows the device language."
+  },
+  "disclaimerShort": "Estimates only — not an official invoice.",
+  "@disclaimerShort": {
+    "description": "Short legal disclaimer shown on the home screen."
+  },
+  "versionLabel": "Version {version}",
+  "@versionLabel": {
+    "description": "App version label shown in the footer.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.0.0"
+      }
+    }
+  }
+}

@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
 
-void main() {
-  runApp(const MizanApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final SharedPreferences preferences = await SharedPreferences.getInstance();
+  runApp(MizanApp(preferences: preferences));
 }

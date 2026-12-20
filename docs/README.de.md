@@ -32,7 +32,7 @@ Kostenlose (werbefinanzierte) Android-App zur Schätzung von Strom-, Gas- und Wa
 ## Status
 
 - [x] **Schritt 1:** Projektgerüst + Paket `com.dzair.mizan` + App-Name `Mizan` + GitHub-Synchronisierung
-- [ ] **Schritt 2:** Lokalisierung (ar · en · fr · es · de) und RTL-Unterstützung
+- [x] **Schritt 2:** Lokalisierung (ar · en · fr · es · de), RTL und Sprachauswahl
 - [ ] **Schritt 3:** Designsystem (Modern UI · Material 3 · Dunkelmodus)
 - [ ] **Schritt 4:** Berechnungs-Engine (Strom · Gas) mit Unit-Tests
 - [ ] **Schritt 5:** Eingabe- und Ergebnisbildschirme
