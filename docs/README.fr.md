@@ -33,7 +33,7 @@ Application Android gratuite (soutenue par la publicité) pour estimer les factu
 
 - [x] **Étape 1 :** Squelette du projet + package `com.dzair.mizan` + nom `Mizan` + synchronisation GitHub
 - [x] **Étape 2 :** Localisation (ar · en · fr · es · de), RTL et sélecteur de langue
-- [ ] **Étape 3 :** Système de design (Modern UI · Material 3 · Mode sombre)
+- [x] **Étape 3 :** Système de design (Modern UI · Material 3 · Mode sombre · polices arabe/latin)
 - [ ] **Étape 4 :** Moteur de calcul (électricité · gaz) avec tests unitaires
 - [ ] **Étape 5 :** Écrans de saisie et de résultats
 - [ ] **Étape 6 :** Historique et stockage local
@@ -53,12 +53,27 @@ flutter test
 
 Nécessite Flutter 3.50+ (Dart 3.14+).
 
+## Système de design
+
+- Thème Material 3 (`lib/core/theme/app_theme.dart`) avec palettes claire et sombre générées à partir de la couleur de marque émeraude `#0E7A5A`. L'apparence suit le système ou peut être forcée en clair/sombre ; le choix est enregistré dans `SharedPreferences` (clé `app.themeMode`).
+- Polices arabe + latin intégrées (licence SIL Open Font License, voir `assets/fonts/licenses/`) : **Cairo** (par défaut), **Tajawal** et **Alyamama**. L'utilisateur choisit la police ; le choix est enregistré dans `SharedPreferences` (clé `app.font`).
+- Les jetons d'espacement, de rayons, de couleurs et de typographie se trouvent dans `lib/core/theme/`.
+- Écran d'accueil : bannière dégradée, cartes de calculateurs (électricité, gaz, eau, salaire/budget) et avertissement légal.
+
 ## Structure du projet
 
 ```
 lib/
-├── main.dart              # Point d'entrée
+├── main.dart              # Point d'entrée (charge les préférences)
 ├── app/                   # Initialisation (MizanApp)
+├── core/                  # Infrastructure partagée
+│   ├── l10n/              # Fichiers ARB + AppLocalizations générées
+│   ├── localization/      # Contrôleur de langue, portée et délégués
+│   ├── theme/             # Couleurs, typographie, espacements, thèmes
+│   ├── widgets/           # Widgets partagés (logo, menu de choix…)
+│   └── app_info.dart      # Métadonnées de l'application
 └── features/              # Fonctionnalités (un dossier par fonctionnalité)
-    └── home/              # Écran d'accueil
+    └── home/              # Écran d'accueil + widgets
+assets/
+└── fonts/                 # Cairo, Tajawal, Alyamama + licences OFL
 ```

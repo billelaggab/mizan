@@ -8,6 +8,62 @@
   "@appTagline": {
     "description": "Short marketing tagline shown on the home screen."
   },
+  "homeSectionServices": "Calculators",
+  "@homeSectionServices": {
+    "description": "Section title above the calculator cards."
+  },
+  "serviceElectricity": "Electricity",
+  "@serviceElectricity": {
+    "description": "Title of the electricity calculator card."
+  },
+  "serviceElectricityDescription": "Progressive and dual-tariff estimates",
+  "@serviceElectricityDescription": {
+    "description": "Subtitle of the electricity calculator card."
+  },
+  "serviceGas": "Gas",
+  "@serviceGas": {
+    "description": "Title of the gas calculator card."
+  },
+  "serviceGasDescription": "Estimates in thermal units (th)",
+  "@serviceGasDescription": {
+    "description": "Subtitle of the gas calculator card."
+  },
+  "serviceWater": "Water",
+  "@serviceWater": {
+    "description": "Title of the water calculator card."
+  },
+  "serviceWaterDescription": "Consumption bill estimates",
+  "@serviceWaterDescription": {
+    "description": "Subtitle of the water calculator card."
+  },
+  "serviceSalary": "Salary & budget",
+  "@serviceSalary": {
+    "description": "Title of the salary and budget card."
+  },
+  "serviceSalaryDescription": "Plan your monthly expenses",
+  "@serviceSalaryDescription": {
+    "description": "Subtitle of the salary and budget card."
+  },
+  "comingSoon": "Coming soon",
+  "@comingSoon": {
+    "description": "Badge shown on features that are not available yet."
+  },
+  "themeLabel": "Appearance",
+  "@themeLabel": {
+    "description": "Label and tooltip for the theme switcher."
+  },
+  "themeSystem": "System default",
+  "@themeSystem": {
+    "description": "Theme option that follows the device setting."
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Light theme option."
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Dark theme option."
+  },
   "languageLabel": "Language",
   "@languageLabel": {
     "description": "Label and tooltip for the language switcher."
@@ -15,6 +71,10 @@
   "languageSystem": "System default",
   "@languageSystem": {
     "description": "Language option that follows the device language."
+  },
+  "fontLabel": "Font",
+  "@fontLabel": {
+    "description": "Label and tooltip for the app font picker."
   },
   "disclaimerShort": "Estimates only — not an official invoice.",
   "@disclaimerShort": {

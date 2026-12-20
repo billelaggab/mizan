@@ -25,6 +25,16 @@ TextDirection _appDirection(WidgetTester tester) =>
 Future<AppLocalizations> _localizations(String code) =>
     AppLocalizations.delegate.load(Locale(code));
 
+/// Scrolls the home page until [text] is visible (it can be below the fold).
+Future<void> _scrollTo(WidgetTester tester, String text) async {
+  await tester.scrollUntilVisible(
+    find.text(text),
+    200,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('uses Arabic and RTL when the device language is unsupported', (
     WidgetTester tester,
@@ -36,8 +46,9 @@ void main() {
 
     final AppLocalizations ar = await _localizations('ar');
     expect(find.text(ar.appTagline), findsOneWidget);
-    expect(find.text(ar.versionLabel(kAppVersion)), findsOneWidget);
     expect(_appDirection(tester), TextDirection.rtl);
+    await _scrollTo(tester, ar.versionLabel(kAppVersion));
+    expect(find.text(ar.versionLabel(kAppVersion)), findsOneWidget);
   });
 
   testWidgets('follows the device language when it is supported', (
@@ -104,6 +115,8 @@ void main() {
         findsOneWidget,
         reason: 'Tagline missing for ${locale.languageCode}',
       );
+
+      await _scrollTo(tester, l10n.versionLabel(kAppVersion));
       expect(
         find.text(l10n.versionLabel(kAppVersion)),
         findsOneWidget,

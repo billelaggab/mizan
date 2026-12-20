@@ -6,21 +6,30 @@ import '../core/localization/locale_controller.dart';
 import '../core/localization/locale_scope.dart';
 import '../core/localization/localization_delegates.dart';
 import '../core/localization/supported_locales.dart';
+import '../core/theme/app_theme.dart';
+import '../core/theme/font_controller.dart';
+import '../core/theme/font_scope.dart';
+import '../core/theme/theme_controller.dart';
+import '../core/theme/theme_scope.dart';
 import '../features/home/home_page.dart';
 
 /// Root widget of the Mizan application.
 class MizanApp extends StatefulWidget {
-  const MizanApp({super.key, this.preferences, this.localeController});
+  const MizanApp({
+    super.key,
+    this.preferences,
+    this.localeController,
+    this.themeController,
+    this.fontController,
+  });
 
-  /// Persistent storage used to remember the selected language.
+  /// Persistent storage used to remember the user's settings.
   final SharedPreferences? preferences;
 
-  /// Optional pre-built controller, mainly used by tests.
+  /// Optional pre-built controllers, mainly used by tests.
   final LocaleController? localeController;
-
-  /// Brand seed colour. Full design tokens are introduced in the design system
-  /// step.
-  static const Color brandSeed = Color(0xFF0B7A5A);
+  final ThemeController? themeController;
+  final FontController? fontController;
 
   @override
   State<MizanApp> createState() => _MizanAppState();
@@ -31,37 +40,58 @@ class _MizanAppState extends State<MizanApp> {
       widget.localeController ??
       LocaleController(preferences: widget.preferences);
 
+  late final ThemeController _themeController =
+      widget.themeController ??
+      ThemeController(preferences: widget.preferences);
+
+  late final FontController _fontController =
+      widget.fontController ?? FontController(preferences: widget.preferences);
+
   @override
   void dispose() {
-    // Only dispose the controller we created ourselves.
+    // Only dispose the controllers we created ourselves.
     if (widget.localeController == null) {
       _localeController.dispose();
+    }
+    if (widget.themeController == null) {
+      _themeController.dispose();
+    }
+    if (widget.fontController == null) {
+      _fontController.dispose();
     }
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final ColorScheme colorScheme = ColorScheme.fromSeed(
-      seedColor: MizanApp.brandSeed,
-    );
-
     return LocaleScope(
       controller: _localeController,
-      child: ListenableBuilder(
-        listenable: _localeController,
-        builder: (BuildContext context, Widget? _) {
-          return MaterialApp(
-            debugShowCheckedModeBanner: false,
-            onGenerateTitle: (BuildContext context) =>
-                AppLocalizations.of(context).appName,
-            locale: _localeController.value,
-            supportedLocales: kSupportedLocales,
-            localizationsDelegates: kLocalizationDelegates,
-            theme: ThemeData(colorScheme: colorScheme),
-            home: const HomePage(),
-          );
-        },
+      child: ThemeScope(
+        controller: _themeController,
+        child: FontScope(
+          controller: _fontController,
+          child: ListenableBuilder(
+            listenable: Listenable.merge(<Listenable>[
+              _localeController,
+              _themeController,
+              _fontController,
+            ]),
+            builder: (BuildContext context, Widget? _) {
+              return MaterialApp(
+                debugShowCheckedModeBanner: false,
+                onGenerateTitle: (BuildContext context) =>
+                    AppLocalizations.of(context).appName,
+                locale: _localeController.value,
+                supportedLocales: kSupportedLocales,
+                localizationsDelegates: kLocalizationDelegates,
+                theme: AppTheme.light(_fontController.value),
+                darkTheme: AppTheme.dark(_fontController.value),
+                themeMode: _themeController.value,
+                home: const HomePage(),
+              );
+            },
+          ),
+        ),
       ),
     );
   }

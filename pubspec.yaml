@@ -59,6 +59,36 @@ flutter:
   # Generates AppLocalizations from the ARB files (see l10n.yaml).
   generate: true
 
+  # Bundled Arabic + Latin typefaces (SIL OFL, see assets/fonts/licenses/).
+  # The user picks one in Settings; Cairo is the default.
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Cairo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700
+    - family: Tajawal
+      fonts:
+        - asset: assets/fonts/Tajawal-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Tajawal-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Tajawal-Bold.ttf
+          weight: 700
+    - family: Alyamama
+      fonts:
+        - asset: assets/fonts/Alyamama-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Alyamama-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Alyamama-Bold.ttf
+          weight: 700
+
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

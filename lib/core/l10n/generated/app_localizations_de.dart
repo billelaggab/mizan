@@ -16,10 +16,56 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appTagline => 'Intelligenter Rechnungsrechner';
 
   @override
+  String get homeSectionServices => 'Rechner';
+
+  @override
+  String get serviceElectricity => 'Strom';
+
+  @override
+  String get serviceElectricityDescription =>
+      'Schätzung nach Stufen- und Doppeltarifen';
+
+  @override
+  String get serviceGas => 'Gas';
+
+  @override
+  String get serviceGasDescription => 'Schätzung in Wärmeeinheit (th)';
+
+  @override
+  String get serviceWater => 'Wasser';
+
+  @override
+  String get serviceWaterDescription => 'Schätzung der Verbrauchsrechnung';
+
+  @override
+  String get serviceSalary => 'Gehalt & Budget';
+
+  @override
+  String get serviceSalaryDescription => 'Monatliche Ausgaben planen';
+
+  @override
+  String get comingSoon => 'Demnächst';
+
+  @override
+  String get themeLabel => 'Erscheinungsbild';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Hell';
+
+  @override
+  String get themeDark => 'Dunkel';
+
+  @override
   String get languageLabel => 'Sprache';
 
   @override
   String get languageSystem => 'Systemsprache';
+
+  @override
+  String get fontLabel => 'Schriftart';
 
   @override
   String get disclaimerShort =>

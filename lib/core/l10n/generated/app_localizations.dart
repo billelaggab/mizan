@@ -116,6 +116,90 @@ abstract class AppLocalizations {
   /// **'Smart utility bill calculator'**
   String get appTagline;
 
+  /// Section title above the calculator cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculators'**
+  String get homeSectionServices;
+
+  /// Title of the electricity calculator card.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity'**
+  String get serviceElectricity;
+
+  /// Subtitle of the electricity calculator card.
+  ///
+  /// In en, this message translates to:
+  /// **'Progressive and dual-tariff estimates'**
+  String get serviceElectricityDescription;
+
+  /// Title of the gas calculator card.
+  ///
+  /// In en, this message translates to:
+  /// **'Gas'**
+  String get serviceGas;
+
+  /// Subtitle of the gas calculator card.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimates in thermal units (th)'**
+  String get serviceGasDescription;
+
+  /// Title of the water calculator card.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get serviceWater;
+
+  /// Subtitle of the water calculator card.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumption bill estimates'**
+  String get serviceWaterDescription;
+
+  /// Title of the salary and budget card.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary & budget'**
+  String get serviceSalary;
+
+  /// Subtitle of the salary and budget card.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your monthly expenses'**
+  String get serviceSalaryDescription;
+
+  /// Badge shown on features that are not available yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoon;
+
+  /// Label and tooltip for the theme switcher.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get themeLabel;
+
+  /// Theme option that follows the device setting.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get themeSystem;
+
+  /// Light theme option.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// Dark theme option.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
   /// Label and tooltip for the language switcher.
   ///
   /// In en, this message translates to:
@@ -127,6 +211,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'System default'**
   String get languageSystem;
+
+  /// Label and tooltip for the app font picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Font'**
+  String get fontLabel;
 
   /// Short legal disclaimer shown on the home screen.
   ///

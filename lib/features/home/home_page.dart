@@ -5,172 +5,275 @@ import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/localization/locale_controller.dart';
 import '../../core/localization/locale_scope.dart';
 import '../../core/localization/supported_locales.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_font.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/theme/font_controller.dart';
+import '../../core/theme/font_scope.dart';
+import '../../core/theme/theme_controller.dart';
+import '../../core/theme/theme_scope.dart';
+import '../../core/widgets/brand_mark.dart';
+import '../../core/widgets/choice_menu_button.dart';
+import 'widgets/hero_banner.dart';
+import 'widgets/service_card.dart';
 
-/// Temporary landing screen.
-///
-/// It already exercises localisation, RTL layout and language switching; the
-/// real home experience replaces it once the calculators are implemented.
+/// Landing screen: brand header, calculators grid and settings shortcuts.
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
+
+  static const String _systemLanguageCode = 'system';
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final ThemeData theme = Theme.of(context);
+    final LocaleController localeController = LocaleScope.of(context);
+    final ThemeController themeController = ThemeScope.of(context);
+    final FontController fontController = FontScope.of(context);
+
+    final List<_ServiceSpec> services = <_ServiceSpec>[
+      _ServiceSpec(
+        icon: Icons.bolt_rounded,
+        color: AppColors.electricity,
+        title: l10n.serviceElectricity,
+        description: l10n.serviceElectricityDescription,
+      ),
+      _ServiceSpec(
+        icon: Icons.local_fire_department_rounded,
+        color: AppColors.gas,
+        title: l10n.serviceGas,
+        description: l10n.serviceGasDescription,
+      ),
+      _ServiceSpec(
+        icon: Icons.water_drop_rounded,
+        color: AppColors.water,
+        title: l10n.serviceWater,
+        description: l10n.serviceWaterDescription,
+      ),
+      _ServiceSpec(
+        icon: Icons.account_balance_wallet_rounded,
+        color: AppColors.salary,
+        title: l10n.serviceSalary,
+        description: l10n.serviceSalaryDescription,
+      ),
+    ];
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.appName),
-        actions: <Widget>[
-          _LanguageButton(
-            tooltip: l10n.languageLabel,
-            systemLabel: l10n.languageSystem,
+      body: CustomScrollView(
+        slivers: <Widget>[
+          SliverAppBar(
+            pinned: true,
+            titleSpacing: AppSpacing.page,
+            title: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                const BrandMark(size: 32),
+                const SizedBox(width: AppSpacing.sm),
+                Flexible(child: Text(l10n.appName)),
+              ],
+            ),
+            actions: <Widget>[
+              ChoiceMenuButton<ThemeMode>(
+                icon: switch (themeController.value) {
+                  ThemeMode.light => Icons.light_mode_rounded,
+                  ThemeMode.dark => Icons.dark_mode_rounded,
+                  ThemeMode.system => Icons.brightness_auto_rounded,
+                },
+                tooltip: l10n.themeLabel,
+                selectedValue: themeController.value,
+                onSelected: themeController.select,
+                items: <ChoiceMenuItem<ThemeMode>>[
+                  ChoiceMenuItem<ThemeMode>(
+                    value: ThemeMode.system,
+                    label: l10n.themeSystem,
+                  ),
+                  ChoiceMenuItem<ThemeMode>(
+                    value: ThemeMode.light,
+                    label: l10n.themeLight,
+                  ),
+                  ChoiceMenuItem<ThemeMode>(
+                    value: ThemeMode.dark,
+                    label: l10n.themeDark,
+                  ),
+                ],
+              ),
+              ChoiceMenuButton<AppFont>(
+                icon: Icons.text_format_rounded,
+                tooltip: l10n.fontLabel,
+                selectedValue: fontController.value,
+                onSelected: fontController.select,
+                items: <ChoiceMenuItem<AppFont>>[
+                  for (final AppFont font in AppFont.values)
+                    ChoiceMenuItem<AppFont>(
+                      value: font,
+                      label: font.label,
+                    ),
+                ],
+              ),
+              ChoiceMenuButton<String>(
+                icon: Icons.translate_rounded,
+                tooltip: l10n.languageLabel,
+                selectedValue:
+                    localeController.value?.languageCode ??
+                    _systemLanguageCode,
+                onSelected: (String code) => localeController.select(
+                  code == _systemLanguageCode ? null : Locale(code),
+                ),
+                items: <ChoiceMenuItem<String>>[
+                  for (final Locale locale in kSupportedLocales)
+                    ChoiceMenuItem<String>(
+                      value: locale.languageCode,
+                      label:
+                          kLocaleNativeNames[locale.languageCode] ??
+                          locale.languageCode,
+                    ),
+                  ChoiceMenuItem<String>(
+                    value: _systemLanguageCode,
+                    label: l10n.languageSystem,
+                  ),
+                ],
+              ),
+              const SizedBox(width: AppSpacing.xs),
+            ],
           ),
-        ],
-      ),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  Container(
-                    width: 96,
-                    height: 96,
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.primaryContainer,
-                      borderRadius: BorderRadius.circular(28),
-                    ),
-                    child: Icon(
-                      Icons.balance_rounded,
-                      size: 48,
-                      color: theme.colorScheme.onPrimaryContainer,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  Text(
-                    l10n.appName,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.appTagline,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-                  Card(
-                    elevation: 0,
-                    color: theme.colorScheme.surfaceContainerHighest,
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Row(
-                        children: <Widget>[
-                          Icon(
-                            Icons.info_outline_rounded,
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              l10n.disclaimerShort,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  Text(
+          SliverPadding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              AppSpacing.page,
+              AppSpacing.sm,
+              AppSpacing.page,
+              AppSpacing.xxl,
+            ),
+            sliver: SliverList.list(
+              children: <Widget>[
+                HeroBanner(title: l10n.appName, subtitle: l10n.appTagline),
+                const SizedBox(height: AppSpacing.xl),
+                Text(
+                  l10n.homeSectionServices,
+                  style: theme.textTheme.titleMedium,
+                ),
+                const SizedBox(height: AppSpacing.md),
+                _ServiceGrid(services: services, badge: l10n.comingSoon),
+                const SizedBox(height: AppSpacing.xl),
+                _DisclaimerCard(text: l10n.disclaimerShort),
+                const SizedBox(height: AppSpacing.lg),
+                Center(
+                  child: Text(
                     l10n.versionLabel(kAppVersion),
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: theme.colorScheme.outline,
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
-        ),
+        ],
       ),
     );
   }
 }
 
-/// App-bar action that lets the user pick the app language.
-class _LanguageButton extends StatelessWidget {
-  const _LanguageButton({required this.tooltip, required this.systemLabel});
+/// Immutable description of one calculator card.
+class _ServiceSpec {
+  const _ServiceSpec({
+    required this.icon,
+    required this.color,
+    required this.title,
+    required this.description,
+  });
 
-  final String tooltip;
-  final String systemLabel;
+  final IconData icon;
+  final Color color;
+  final String title;
+  final String description;
+}
 
-  static const String _systemCode = 'system';
+/// Two-column grid of service cards, built from rows so the height stays
+/// deterministic on every screen size.
+class _ServiceGrid extends StatelessWidget {
+  const _ServiceGrid({required this.services, required this.badge});
+
+  final List<_ServiceSpec> services;
+  final String badge;
+
+  static const double _cardHeight = 168;
 
   @override
   Widget build(BuildContext context) {
-    final LocaleController controller = LocaleScope.of(context);
-    final String selectedCode = controller.value?.languageCode ?? _systemCode;
+    final List<Widget> rows = <Widget>[];
 
-    return PopupMenuButton<String>(
-      tooltip: tooltip,
-      icon: const Icon(Icons.translate_rounded),
-      initialValue: selectedCode,
-      onSelected: (String code) {
-        controller.select(code == _systemCode ? null : Locale(code));
-      },
-      itemBuilder: (BuildContext context) {
-        return <PopupMenuEntry<String>>[
-          for (final Locale locale in kSupportedLocales)
-            _languageItem(
-              code: locale.languageCode,
-              label: kLocaleNativeNames[locale.languageCode] ??
-                  locale.languageCode,
-              selected: selectedCode == locale.languageCode,
-            ),
-          const PopupMenuDivider(),
-          _languageItem(
-            code: _systemCode,
-            label: systemLabel,
-            selected: selectedCode == _systemCode,
+    for (int i = 0; i < services.length; i += 2) {
+      final _ServiceSpec first = services[i];
+      final _ServiceSpec? second = i + 1 < services.length
+          ? services[i + 1]
+          : null;
+
+      rows.add(
+        Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.md),
+          child: Row(
+            children: <Widget>[
+              Expanded(child: _cell(first)),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: second == null
+                    ? const SizedBox.shrink()
+                    : _cell(second),
+              ),
+            ],
           ),
-        ];
-      },
-    );
+        ),
+      );
+    }
+
+    return Column(children: rows);
   }
 
-  PopupMenuItem<String> _languageItem({
-    required String code,
-    required String label,
-    required bool selected,
-  }) {
-    return PopupMenuItem<String>(
-      value: code,
+  Widget _cell(_ServiceSpec spec) {
+    return SizedBox(
+      height: _cardHeight,
+      child: ServiceCard(
+        icon: spec.icon,
+        color: spec.color,
+        title: spec.title,
+        description: spec.description,
+        badge: badge,
+      ),
+    );
+  }
+}
+
+/// Small informational banner used for the legal disclaimer.
+class _DisclaimerCard extends StatelessWidget {
+  const _DisclaimerCard({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerLow,
+        borderRadius: AppRadius.card,
+        border: Border.all(color: theme.colorScheme.outlineVariant),
+      ),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          SizedBox(
-            width: 24,
-            child: selected
-                ? const Icon(Icons.check_rounded, size: 18)
-                : null,
+          Icon(
+            Icons.info_outline_rounded,
+            color: theme.colorScheme.onSurfaceVariant,
+            size: 20,
           ),
-          const SizedBox(width: 8),
-          Flexible(
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
             child: Text(
-              label,
-              overflow: TextOverflow.ellipsis,
-              maxLines: 1,
+              text,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
         ],

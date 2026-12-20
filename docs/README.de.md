@@ -33,7 +33,7 @@ Kostenlose (werbefinanzierte) Android-App zur Schätzung von Strom-, Gas- und Wa
 
 - [x] **Schritt 1:** Projektgerüst + Paket `com.dzair.mizan` + App-Name `Mizan` + GitHub-Synchronisierung
 - [x] **Schritt 2:** Lokalisierung (ar · en · fr · es · de), RTL und Sprachauswahl
-- [ ] **Schritt 3:** Designsystem (Modern UI · Material 3 · Dunkelmodus)
+- [x] **Schritt 3:** Designsystem (Modern UI · Material 3 · Dunkelmodus · arabische/lateinische Schriften)
 - [ ] **Schritt 4:** Berechnungs-Engine (Strom · Gas) mit Unit-Tests
 - [ ] **Schritt 5:** Eingabe- und Ergebnisbildschirme
 - [ ] **Schritt 6:** Verlauf und lokale Speicherung
@@ -53,12 +53,27 @@ flutter test
 
 Erfordert Flutter 3.50+ (Dart 3.14+).
 
+## Designsystem
+
+- Material-3-Theme (`lib/core/theme/app_theme.dart`) mit hellem und dunklem Farbschema, abgeleitet von der Smaragd-Markenfarbe `#0E7A5A`. Das Erscheinungsbild folgt dem System oder kann auf hell/dunkel festgelegt werden; die Auswahl wird in `SharedPreferences` gespeichert (Schlüssel `app.themeMode`).
+- Integrierte arabische + lateinische Schriften (SIL Open Font License, siehe `assets/fonts/licenses/`): **Cairo** (Standard), **Tajawal** und **Alyamama**. Der Nutzer wählt die Schrift; die Auswahl wird in `SharedPreferences` gespeichert (Schlüssel `app.font`).
+- Abstands-, Radius-, Farb- und Typografie-Tokens liegen in `lib/core/theme/`.
+- Startbildschirm: Farbverlaufs-Banner, Rechner-Karten (Strom, Gas, Wasser, Gehalt/Budget) und rechtlicher Hinweis.
+
 ## Projektstruktur
 
 ```
 lib/
-├── main.dart              # Einstiegspunkt
+├── main.dart              # Einstiegspunkt (lädt Einstellungen)
 ├── app/                   # App-Initialisierung (MizanApp)
+├── core/                  # Gemeinsame Infrastruktur
+│   ├── l10n/              # ARB-Dateien + generierte AppLocalizations
+│   ├── localization/      # Sprach-Controller, Scope und Delegates
+│   ├── theme/             # Farben, Typografie, Abstände, Themes
+│   ├── widgets/           # Gemeinsame Widgets (Logo, Auswahlmenü…)
+│   └── app_info.dart      # App-Metadaten
 └── features/              # Funktionen (ein Ordner pro Funktion)
-    └── home/              # Startbildschirm
+    └── home/              # Startbildschirm + Widgets
+assets/
+└── fonts/                 # Cairo, Tajawal, Alyamama + OFL-Lizenzen
 ```
