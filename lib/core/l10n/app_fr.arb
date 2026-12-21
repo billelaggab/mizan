@@ -139,5 +139,7 @@
   "chartsTotal": "Total",
   "chartsNoRecent": "Aucune estimation sur les 6 derniers mois.",
   "chartsEmptyTitle": "Aucune donnée à afficher",
-  "chartsEmptyBody": "Calculez une facture et vos tendances de dépenses apparaîtront ici."
+  "chartsEmptyBody": "Calculez une facture et vos tendances de dépenses apparaîtront ici.",
+  "privacyOptions": "Options de confidentialité",
+  "advertisement": "Publicité"
 }

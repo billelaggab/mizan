@@ -943,6 +943,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calculate a bill and your spending trends will appear here.'**
   String get chartsEmptyBody;
+
+  /// Button opening the consent privacy options form when required by UMP.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy options'**
+  String get privacyOptions;
+
+  /// Accessibility label marking an ad slot as advertising.
+  ///
+  /// In en, this message translates to:
+  /// **'Advertisement'**
+  String get advertisement;
 }
 
 class _AppLocalizationsDelegate

@@ -449,4 +449,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get chartsEmptyBody =>
       'Calculate a bill and your spending trends will appear here.';
+
+  @override
+  String get privacyOptions => 'Privacy options';
+
+  @override
+  String get advertisement => 'Advertisement';
 }

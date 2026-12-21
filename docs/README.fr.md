@@ -38,7 +38,7 @@ Application Android gratuite (soutenue par la publicité) pour estimer les factu
 - [x] **Étape 5 :** Écrans de saisie et de résultats
 - [x] **Étape 6 :** Historique et stockage local
 - [x] **Étape 7 :** Graphiques
-- [ ] **Étape 8 :** Publicités (AdMob) + consentement (UMP)
+- [x] **Étape 8 :** Publicités (AdMob) + consentement (UMP)
 - [ ] **Étape 9 :** Conformité Google Play (confidentialité · autorisations · fiche Play)
 - [ ] **Étape 10 :** Build final (AAB) et QA
 
@@ -106,6 +106,17 @@ Chaque calcul réussi est enregistré automatiquement dans un historique hors li
 - L'agrégation pure Dart se trouve dans `lib/features/calculator/domain/history_stats.dart` (`HistoryStats.monthlySpend`, `HistoryStats.energyMix`) ; un historique vide affiche un message localisé à la place des graphiques.
 - Tests : `test/history_stats_test.dart` (regroupement mensuel, changement d'année, entrées hors fenêtre, répartitions) et `test/charts_ui_test.dart` (état vide, graphiques depuis les factures enregistrées, accès depuis l'historique, arabe RTL et mise en page étroite).
 
+## Publicités et consentement
+
+L'application est gratuite grâce aux bannières Google AdMob, conditionnées au flux de consentement Google User Messaging Platform (UMP) fourni avec `google_mobile_ads` 9.3.0.
+
+- **Flux de consentement au démarrage** (`lib/core/ads/`) : à chaque lancement l'application demande une mise à jour des informations de consentement, affiche le formulaire UMP si nécessaire, actualise `canRequestAds()` et l'exigence du formulaire d'options de confidentialité, puis initialise le Mobile Ads SDK. Toute erreur réseau, de consentement ou de SDK est interceptée et laisse les publicités désactivées sans affecter les calculateurs.
+- **Conditionnement au consentement :** aucune bannière n'est demandée tant que UMP ne l'autorise pas. `AdBanner` se réduit à rien pendant l'attente, en cas de refus ou d'échec de chargement, sans déplacer le reste de la mise en page.
+- **Emplacement :** une bannière adaptative ancrée en bas de l'accueil et une à la fin du détail du résultat. Chaque emplacement est étiqueté *Publicité* (traduit dans les cinq langues, avec libellé sémantique) et ne recouvre jamais les boutons ni le contenu.
+- **Options de confidentialité :** lorsque UMP l'exige, un bouton localisé *Options de confidentialité* apparaît sur l'accueil (au-dessus de la bannière) et rouvre le formulaire d'options de confidentialité.
+- **Configuration :** les identifiants de test officiels de Google sont utilisés par défaut (bannière `ca-app-pub-3940256099942544/9214589741`, ID d'application `ca-app-pub-3940256099942544~3347511713`). Pour une version de production, définissez la bannière avec `--dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-.../...` et ajoutez `admobAppId=ca-app-pub-...~...` dans `android/gradle.properties` ; le manifeste lit `${admobAppId}`. Pour les tests de consentement : `--dart-define=ADMOB_CONSENT_DEBUG_GEOGRAPHY=eea|us|other` et `--dart-define=ADMOB_CONSENT_TEST_DEVICE_IDS=<hashed-id,...>`.
+- Tests : `test/ads_test.dart` (identifiants de test, filtrage par consentement, gestion des erreurs, actualisation du formulaire, sécurité à la destruction) et `test/ads_ui_test.dart` (initialisation au démarrage, visibilité/action des options de confidentialité, arabe RTL, refus du consentement, échec de bannière sur l'accueil et les résultats).
+
 ## Structure du projet
 
 ```
@@ -113,6 +124,7 @@ lib/
 ├── main.dart              # Point d'entrée (charge les préférences)
 ├── app/                   # Initialisation (MizanApp)
 ├── core/                  # Infrastructure partagée
+│   ├── ads/               # Bannière AdMob, contrôleur et portée de consentement UMP
 │   ├── l10n/              # Fichiers ARB + AppLocalizations générées
 │   ├── localization/      # Contrôleur de langue, portée et délégués
 │   ├── theme/             # Couleurs, typographie, espacements, thèmes

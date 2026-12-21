@@ -6,5 +6,5 @@ import 'app/app.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final SharedPreferences preferences = await SharedPreferences.getInstance();
-  runApp(MizanApp(preferences: preferences));
+  runApp(MizanApp(preferences: preferences, initializeAds: true));
 }

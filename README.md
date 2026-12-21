@@ -38,7 +38,7 @@ A free (ad-supported) Android app to estimate electricity, gas and water bills *
 - [x] **Step 5:** Input & results screens
 - [x] **Step 6:** History & local storage
 - [x] **Step 7:** Charts
-- [ ] **Step 8:** Ads (AdMob) + consent (UMP)
+- [x] **Step 8:** Ads (AdMob) + consent (UMP)
 - [ ] **Step 9:** Google Play compliance (privacy · permissions · store listing)
 - [ ] **Step 10:** Final release build (AAB) and QA
 
@@ -113,6 +113,17 @@ Every successful calculation is saved automatically in an offline history stored
 - Pure-Dart aggregation lives in `lib/features/calculator/domain/history_stats.dart` (`HistoryStats.monthlySpend`, `HistoryStats.energyMix`); empty histories show a localized placeholder instead of charts.
 - Tests: `test/history_stats_test.dart` (month buckets, year boundaries, out-of-window entries, splits) and `test/charts_ui_test.dart` (empty state, charts from saved bills, history entry point, Arabic RTL and narrow layout).
 
+## Ads and consent
+
+The app is free thanks to Google AdMob banner ads, gated by Google's User Messaging Platform (UMP) consent flow shipped with `google_mobile_ads` 9.3.0.
+
+- **Startup consent flow** (`lib/core/ads/`): on every launch the app requests a consent information update, shows the UMP consent form when required, refreshes `canRequestAds()` and the privacy-options requirement, then initializes the Mobile Ads SDK. Any network, consent or SDK failure is caught and leaves ads disabled without affecting the calculators.
+- **Consent gating:** banner ads are only requested when UMP allows ad requests. `AdBanner` collapses to nothing while consent is pending, denied or when the ad fails to load; the rest of the layout does not move.
+- **Placement:** one anchored adaptive banner at the bottom of the home screen and one at the end of the result breakdown. Each slot is labelled *Advertisement* (localized in all five languages, with a semantic label) and never overlays buttons or content.
+- **Privacy options:** when UMP requires it, a localized *Privacy options* button appears on the home screen (above the banner) and reopens the privacy options form.
+- **Configuration:** Google's official test IDs are used by default (banner `ca-app-pub-3940256099942544/9214589741`, app ID `ca-app-pub-3940256099942544~3347511713`). For a production release set the banner with `--dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-.../...` and add `admobAppId=ca-app-pub-...~...` to `android/gradle.properties`; the manifest reads `${admobAppId}`. For consent QA, `--dart-define=ADMOB_CONSENT_DEBUG_GEOGRAPHY=eea|us|other` and `--dart-define=ADMOB_CONSENT_TEST_DEVICE_IDS=<hashed-id,...>` configure UMP debug settings.
+- Tests: `test/ads_test.dart` (test IDs, consent gating, failure handling, privacy form refresh, dispose safety) and `test/ads_ui_test.dart` (startup init, privacy options visibility/tap, Arabic RTL, denied consent, banner failure on home and results).
+
 ## Project structure
 
 ```
@@ -120,6 +131,7 @@ lib/
 ├── main.dart              # Entry point (loads preferences, starts the app)
 ├── app/                   # App bootstrap (MizanApp)
 ├── core/                  # Shared infrastructure
+│   ├── ads/               # AdMob banner, UMP consent controller & scope
 │   ├── l10n/              # ARB files + generated AppLocalizations
 │   ├── localization/      # Locale controller, scope & delegates
 │   ├── theme/             # Colours, typography, spacing, theme & controllers

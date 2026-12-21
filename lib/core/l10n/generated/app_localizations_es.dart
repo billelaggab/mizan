@@ -450,4 +450,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get chartsEmptyBody =>
       'Calcula una factura y tus tendencias de gasto aparecerán aquí.';
+
+  @override
+  String get privacyOptions => 'Opciones de privacidad';
+
+  @override
+  String get advertisement => 'Publicidad';
 }

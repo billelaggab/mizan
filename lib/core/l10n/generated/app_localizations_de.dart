@@ -452,4 +452,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get chartsEmptyBody =>
       'Berechnen Sie eine Rechnung und Ihre Ausgabentrends erscheinen hier.';
+
+  @override
+  String get privacyOptions => 'Datenschutzoptionen';
+
+  @override
+  String get advertisement => 'Werbung';
 }

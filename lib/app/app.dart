@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/ads/ads_controller.dart';
+import '../core/ads/ads_scope.dart';
 import '../core/l10n/generated/app_localizations.dart';
 import '../core/localization/locale_controller.dart';
 import '../core/localization/locale_scope.dart';
@@ -24,6 +26,8 @@ class MizanApp extends StatefulWidget {
     this.themeController,
     this.fontController,
     this.historyController,
+    this.adsController,
+    this.initializeAds = false,
   });
 
   /// Persistent storage used to remember the user's settings.
@@ -34,6 +38,13 @@ class MizanApp extends StatefulWidget {
   final ThemeController? themeController;
   final FontController? fontController;
   final HistoryController? historyController;
+  final AdsController? adsController;
+
+  /// Starts the UMP consent flow and initializes the Mobile Ads SDK.
+  ///
+  /// Enabled from `main.dart` so widget tests never touch the ads platform
+  /// channels unless they explicitly opt in.
+  final bool initializeAds;
 
   @override
   State<MizanApp> createState() => _MizanAppState();
@@ -55,6 +66,21 @@ class _MizanAppState extends State<MizanApp> {
       widget.historyController ??
       HistoryController(preferences: widget.preferences);
 
+  late final AdsController _adsController =
+      widget.adsController ?? AdsController();
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initializeAds) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _adsController.initialize();
+        }
+      });
+    }
+  }
+
   @override
   void dispose() {
     // Only dispose the controllers we created ourselves.
@@ -70,39 +96,45 @@ class _MizanAppState extends State<MizanApp> {
     if (widget.historyController == null) {
       _historyController.dispose();
     }
+    if (widget.adsController == null) {
+      _adsController.dispose();
+    }
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return HistoryScope(
-      controller: _historyController,
-      child: LocaleScope(
-        controller: _localeController,
-        child: ThemeScope(
-          controller: _themeController,
-          child: FontScope(
-            controller: _fontController,
-            child: ListenableBuilder(
-              listenable: Listenable.merge(<Listenable>[
-                _localeController,
-                _themeController,
-                _fontController,
-              ]),
-              builder: (BuildContext context, Widget? _) {
-                return MaterialApp(
-                  debugShowCheckedModeBanner: false,
-                  onGenerateTitle: (BuildContext context) =>
-                      AppLocalizations.of(context).appName,
-                  locale: _localeController.value,
-                  supportedLocales: kSupportedLocales,
-                  localizationsDelegates: kLocalizationDelegates,
-                  theme: AppTheme.light(_fontController.value),
-                  darkTheme: AppTheme.dark(_fontController.value),
-                  themeMode: _themeController.value,
-                  home: const HomePage(),
-                );
-              },
+    return AdsScope(
+      controller: _adsController,
+      child: HistoryScope(
+        controller: _historyController,
+        child: LocaleScope(
+          controller: _localeController,
+          child: ThemeScope(
+            controller: _themeController,
+            child: FontScope(
+              controller: _fontController,
+              child: ListenableBuilder(
+                listenable: Listenable.merge(<Listenable>[
+                  _localeController,
+                  _themeController,
+                  _fontController,
+                ]),
+                builder: (BuildContext context, Widget? _) {
+                  return MaterialApp(
+                    debugShowCheckedModeBanner: false,
+                    onGenerateTitle: (BuildContext context) =>
+                        AppLocalizations.of(context).appName,
+                    locale: _localeController.value,
+                    supportedLocales: kSupportedLocales,
+                    localizationsDelegates: kLocalizationDelegates,
+                    theme: AppTheme.light(_fontController.value),
+                    darkTheme: AppTheme.dark(_fontController.value),
+                    themeMode: _themeController.value,
+                    home: const HomePage(),
+                  );
+                },
+              ),
             ),
           ),
         ),

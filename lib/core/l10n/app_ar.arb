@@ -139,5 +139,7 @@
   "chartsTotal": "الإجمالي",
   "chartsNoRecent": "لا توجد تقديرات في آخر 6 أشهر.",
   "chartsEmptyTitle": "لا توجد بيانات للرسم بعد",
-  "chartsEmptyBody": "احسب فاتورة وستظهر هنا اتجاهات مصاريفك."
+  "chartsEmptyBody": "احسب فاتورة وستظهر هنا اتجاهات مصاريفك.",
+  "privacyOptions": "خيارات الخصوصية",
+  "advertisement": "إعلان"
 }

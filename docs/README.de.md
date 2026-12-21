@@ -38,7 +38,7 @@ Kostenlose (werbefinanzierte) Android-App zur Schätzung von Strom-, Gas- und Wa
 - [x] **Schritt 5:** Eingabe- und Ergebnisbildschirme
 - [x] **Schritt 6:** Verlauf und lokale Speicherung
 - [x] **Schritt 7:** Diagramme
-- [ ] **Schritt 8:** Werbung (AdMob) + Einwilligung (UMP)
+- [x] **Schritt 8:** Werbung (AdMob) + Einwilligung (UMP)
 - [ ] **Schritt 9:** Google-Play-Konformität (Datenschutz · Berechtigungen · Store-Eintrag)
 - [ ] **Schritt 10:** Finaler Release-Build (AAB) und QA
 
@@ -106,6 +106,17 @@ Jede erfolgreiche Berechnung wird automatisch in einem Offline-Verlauf in `Share
 - Die reine Dart-Aggregation liegt in `lib/features/calculator/domain/history_stats.dart` (`HistoryStats.monthlySpend`, `HistoryStats.energyMix`); ein leerer Verlauf zeigt einen lokalisierten Platzhalter statt Diagrammen.
 - Tests: `test/history_stats_test.dart` (Monatsgruppierung, Jahreswechsel, Einträge außerhalb des Fensters, Aufteilungen) und `test/charts_ui_test.dart` (Leerzustand, Diagramme aus gespeicherten Rechnungen, Zugang über den Verlauf, arabisches RTL und schmales Layout).
 
+## Werbung und Einwilligung
+
+Die App ist dank Google-AdMob-Banner kostenlos; Anzeigen werden erst nach dem Einwilligungsablauf der Google User Messaging Platform (UMP) angefordert, die in `google_mobile_ads` 9.3.0 enthalten ist.
+
+- **Einwilligungsablauf beim Start** (`lib/core/ads/`): Bei jedem Start fordert die App eine Aktualisierung der Einwilligungsinformationen an, zeigt bei Bedarf das UMP-Formular, aktualisiert `canRequestAds()` und die Pflicht zu den Datenschutzoptionen und initialisiert anschließend das Mobile Ads SDK. Netzwerk-, Einwilligungs- oder SDK-Fehler werden abgefangen und lassen Anzeigen deaktiviert, ohne die Rechner zu beeinträchtigen.
+- **Einwilligungsschranke:** Banner werden nur angefordert, wenn UMP dies erlaubt. `AdBanner` schrumpft auf nichts, solange die Einwilligung aussteht, verweigert wird oder die Anzeige nicht lädt, ohne das übrige Layout zu verschieben.
+- **Platzierung:** ein verankertes adaptives Banner am Ende des Startbildschirms und eines am Ende der Ergebnisaufschlüsselung. Jeder Platz ist als *Werbung* gekennzeichnet (in allen fünf Sprachen lokalisiert, mit semantischer Beschriftung) und überlagert nie Schaltflächen oder Inhalte.
+- **Datenschutzoptionen:** Wenn UMP es verlangt, erscheint auf dem Startbildschirm (über dem Banner) eine lokalisierte Schaltfläche *Datenschutzoptionen*, die das Formular für Datenschutzoptionen erneut öffnet.
+- **Konfiguration:** Standardmäßig werden Googles offizielle Test-IDs verwendet (Banner `ca-app-pub-3940256099942544/9214589741`, App-ID `ca-app-pub-3940256099942544~3347511713`). Für eine Produktionsversion setzen Sie das Banner mit `--dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-.../...` und fügen `admobAppId=ca-app-pub-...~...` in `android/gradle.properties` hinzu; das Manifest liest `${admobAppId}`. Für Einwilligungstests: `--dart-define=ADMOB_CONSENT_DEBUG_GEOGRAPHY=eea|us|other` und `--dart-define=ADMOB_CONSENT_TEST_DEVICE_IDS=<hashed-id,...>`.
+- Tests: `test/ads_test.dart` (Test-IDs, Einwilligungsschranke, Fehlerbehandlung, Aktualisierung des Datenschutzformulars, Dispose-Sicherheit) und `test/ads_ui_test.dart` (Initialisierung beim Start, Sichtbarkeit/Auslösung der Datenschutzoptionen, arabisches RTL, verweigerte Einwilligung, Bannerfehler auf Start und Ergebnissen).
+
 ## Projektstruktur
 
 ```
@@ -113,6 +124,7 @@ lib/
 ├── main.dart              # Einstiegspunkt (lädt Einstellungen)
 ├── app/                   # App-Initialisierung (MizanApp)
 ├── core/                  # Gemeinsame Infrastruktur
+│   ├── ads/               # AdMob-Banner, UMP-Einwilligungscontroller & -Scope
 │   ├── l10n/              # ARB-Dateien + generierte AppLocalizations
 │   ├── localization/      # Sprach-Controller, Scope und Delegates
 │   ├── theme/             # Farben, Typografie, Abstände, Themes

@@ -445,4 +445,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chartsEmptyBody => 'احسب فاتورة وستظهر هنا اتجاهات مصاريفك.';
+
+  @override
+  String get privacyOptions => 'خيارات الخصوصية';
+
+  @override
+  String get advertisement => 'إعلان';
 }

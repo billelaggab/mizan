@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/ads/widgets/ad_banner.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../domain/bill_result.dart';
@@ -45,6 +46,8 @@ class CalculatorResultPage extends StatelessWidget {
           AveragesCard(result: result),
           const SizedBox(height: AppSpacing.lg),
           const _ResultDisclaimer(),
+          const SizedBox(height: AppSpacing.lg),
+          const AdBanner(),
         ],
       ),
     );

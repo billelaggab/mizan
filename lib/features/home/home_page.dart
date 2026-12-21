@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/ads_controller.dart';
+import '../../core/ads/ads_scope.dart';
+import '../../core/ads/widgets/ad_banner.dart';
 import '../../core/app_info.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/localization/locale_controller.dart';
@@ -41,6 +44,7 @@ class HomePage extends StatelessWidget {
     final ThemeController themeController = ThemeScope.of(context);
     final FontController fontController = FontScope.of(context);
     final HistoryController historyController = HistoryScope.of(context);
+    final AdsController adsController = AdsScope.of(context);
     final List<BillHistoryEntry> recentHistory = historyController.entries
         .take(3)
         .toList();
@@ -230,12 +234,32 @@ class HomePage extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (adsController.privacyOptionsRequired) ...<Widget>[
+                  const SizedBox(height: AppSpacing.sm),
+                  Center(
+                    child: TextButton.icon(
+                      key: const Key('privacy-options-button'),
+                      onPressed: () => _showPrivacyOptions(context),
+                      icon: const Icon(
+                        Icons.privacy_tip_outlined,
+                        size: 18,
+                      ),
+                      label: Text(l10n.privacyOptions),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: AppSpacing.lg),
+                const AdBanner(),
               ],
             ),
           ),
         ],
       ),
     );
+  }
+
+  Future<void> _showPrivacyOptions(BuildContext context) {
+    return AdsScope.read(context).showPrivacyOptionsForm();
   }
 
   void _openHistory(BuildContext context) {

@@ -589,5 +589,13 @@
   "chartsEmptyBody": "Calculate a bill and your spending trends will appear here.",
   "@chartsEmptyBody": {
     "description": "Body text shown on the charts screen before any estimate exists."
+  },
+  "privacyOptions": "Privacy options",
+  "@privacyOptions": {
+    "description": "Button opening the consent privacy options form when required by UMP."
+  },
+  "advertisement": "Advertisement",
+  "@advertisement": {
+    "description": "Accessibility label marking an ad slot as advertising."
   }
 }
