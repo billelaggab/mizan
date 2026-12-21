@@ -955,6 +955,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Advertisement'**
   String get advertisement;
+
+  /// Title of the in-app privacy policy screen and label of the footer button that opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicyTitle;
+
+  /// Shows the effective date of the privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Effective date: {date}'**
+  String privacyEffectiveDate(String date);
+
+  /// Opening paragraph of the privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Mizan is a free, independent utility bill estimator. This policy explains what information is stored on your device and how advertising works in the app. We do not operate accounts or servers.'**
+  String get privacyIntro;
+
+  /// Independence disclaimer shown inside the privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Mizan is an independent estimation tool. It is not an official invoice and is not affiliated with, endorsed by, or connected to any government body or utility provider.'**
+  String get privacyIndependentBody;
+
+  /// Heading for the section about data stored on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Data stored on your device'**
+  String get privacyLocalTitle;
+
+  /// Explains that bill history and settings stay on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bill inputs, saved estimates (up to 50), language, theme and font choices are stored only on your device. They are never uploaded to us. You can delete individual estimates or clear the whole history inside the app, and uninstalling the app removes the remaining local data.'**
+  String get privacyLocalBody;
+
+  /// Heading for the advertising and consent section.
+  ///
+  /// In en, this message translates to:
+  /// **'Advertising and consent'**
+  String get privacyAdsTitle;
+
+  /// Describes data collected by the Google Mobile Ads SDK and the UMP consent flow.
+  ///
+  /// In en, this message translates to:
+  /// **'The app is free and supported by Google AdMob. The Google Mobile Ads SDK may automatically collect and share an IP address (used to estimate general location), app interactions (such as launches, taps and views), diagnostic information (crash logs, launch time, hang rate, energy use) and device or account identifiers (Android advertising ID and app set ID). This data is used for advertising, analytics and fraud prevention and is encrypted in transit with TLS. Where required by law, the app asks for consent through Google\'s User Messaging Platform before requesting ads; a Privacy options button appears on the home screen when you can change your choice. Ads are not requested when consent is denied or required information is unavailable.'**
+  String get privacyAdsBody;
+
+  /// Explains Google's role and how users can reset their advertising ID.
+  ///
+  /// In en, this message translates to:
+  /// **'Google processes data collected by the Mobile Ads SDK under its own privacy policy: https://policies.google.com/privacy. You can reset or delete your advertising ID in your device\'s Android settings.'**
+  String get privacyGoogleBody;
+
+  /// Heading for the section listing data the app does not collect.
+  ///
+  /// In en, this message translates to:
+  /// **'Data we do not collect'**
+  String get privacyNoCollectTitle;
+
+  /// Lists the categories of data the app itself does not collect.
+  ///
+  /// In en, this message translates to:
+  /// **'Mizan has no account or sign-in and does not ask for your name, email address, phone number, contacts, photos, files or precise location. We do not sell personal data and do not include third-party analytics or crash-reporting tools beyond the Google Mobile Ads SDK.'**
+  String get privacyNoCollectBody;
+
+  /// Heading for the children's privacy section.
+  ///
+  /// In en, this message translates to:
+  /// **'Children\'s privacy'**
+  String get privacyChildrenTitle;
+
+  /// States the app is not directed to children under 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Mizan is intended for a general audience and is not directed to children under 13. We do not knowingly collect personal information from children. If you believe a child has provided information, please contact us so we can help remove it.'**
+  String get privacyChildrenBody;
+
+  /// Heading for the retention and deletion section.
+  ///
+  /// In en, this message translates to:
+  /// **'Retention and deletion'**
+  String get privacyRetentionTitle;
+
+  /// Explains how long data is kept and how users can delete or manage it.
+  ///
+  /// In en, this message translates to:
+  /// **'Local history stays on your device until you delete it or uninstall the app. Data collected by Google is retained according to Google\'s policies. You can use the Privacy options button when available, reset your advertising ID, or open an issue to ask us anything about this policy.'**
+  String get privacyRetentionBody;
+
+  /// Heading for the policy changes section.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes to this policy'**
+  String get privacyChangesTitle;
+
+  /// Explains how updates to the policy are communicated.
+  ///
+  /// In en, this message translates to:
+  /// **'We may update this policy when the app or legal requirements change. The revised version will show a new effective date both in the app and at the online policy page.'**
+  String get privacyChangesBody;
+
+  /// Heading for the contact section of the privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get privacyContactTitle;
+
+  /// Contact instructions for privacy questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions, requests or concerns about privacy? Open an issue at https://github.com/billelaggab/mizan/issues.'**
+  String get privacyContactBody;
 }
 
 class _AppLocalizationsDelegate

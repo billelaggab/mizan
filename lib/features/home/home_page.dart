@@ -4,6 +4,7 @@ import '../../core/ads/ads_controller.dart';
 import '../../core/ads/ads_scope.dart';
 import '../../core/ads/widgets/ad_banner.dart';
 import '../../core/app_info.dart';
+import '../../core/legal/privacy_policy_page.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/localization/locale_controller.dart';
 import '../../core/localization/locale_scope.dart';
@@ -140,18 +141,14 @@ class HomePage extends StatelessWidget {
                 onSelected: fontController.select,
                 items: <ChoiceMenuItem<AppFont>>[
                   for (final AppFont font in AppFont.values)
-                    ChoiceMenuItem<AppFont>(
-                      value: font,
-                      label: font.label,
-                    ),
+                    ChoiceMenuItem<AppFont>(value: font, label: font.label),
                 ],
               ),
               ChoiceMenuButton<String>(
                 icon: Icons.translate_rounded,
                 tooltip: l10n.languageLabel,
                 selectedValue:
-                    localeController.value?.languageCode ??
-                    _systemLanguageCode,
+                    localeController.value?.languageCode ?? _systemLanguageCode,
                 onSelected: (String code) => localeController.select(
                   code == _systemLanguageCode ? null : Locale(code),
                 ),
@@ -234,20 +231,27 @@ class HomePage extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (adsController.privacyOptionsRequired) ...<Widget>[
-                  const SizedBox(height: AppSpacing.sm),
-                  Center(
-                    child: TextButton.icon(
-                      key: const Key('privacy-options-button'),
-                      onPressed: () => _showPrivacyOptions(context),
-                      icon: const Icon(
-                        Icons.privacy_tip_outlined,
-                        size: 18,
-                      ),
-                      label: Text(l10n.privacyOptions),
+                const SizedBox(height: AppSpacing.xs),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: AppSpacing.xs,
+                  runSpacing: AppSpacing.xs,
+                  children: <Widget>[
+                    TextButton.icon(
+                      key: const Key('privacy-policy-button'),
+                      onPressed: () => _openPrivacyPolicy(context),
+                      icon: const Icon(Icons.policy_outlined, size: 18),
+                      label: Text(l10n.privacyPolicyTitle),
                     ),
-                  ),
-                ],
+                    if (adsController.privacyOptionsRequired)
+                      TextButton.icon(
+                        key: const Key('privacy-options-button'),
+                        onPressed: () => _showPrivacyOptions(context),
+                        icon: const Icon(Icons.privacy_tip_outlined, size: 18),
+                        label: Text(l10n.privacyOptions),
+                      ),
+                  ],
+                ),
                 const SizedBox(height: AppSpacing.lg),
                 const AdBanner(),
               ],
@@ -260,6 +264,14 @@ class HomePage extends StatelessWidget {
 
   Future<void> _showPrivacyOptions(BuildContext context) {
     return AdsScope.read(context).showPrivacyOptionsForm();
+  }
+
+  void _openPrivacyPolicy(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) => const PrivacyPolicyPage(),
+      ),
+    );
   }
 
   void _openHistory(BuildContext context) {
@@ -281,9 +293,8 @@ class HomePage extends StatelessWidget {
   void _openHistoryResult(BuildContext context, BillHistoryEntry entry) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (BuildContext context) => CalculatorResultPage(
-          result: BillCalculator.calculate(entry.input),
-        ),
+        builder: (BuildContext context) =>
+            CalculatorResultPage(result: BillCalculator.calculate(entry.input)),
       ),
     );
   }
@@ -447,9 +458,7 @@ class _ServiceGrid extends StatelessWidget {
               Expanded(child: _cell(first)),
               const SizedBox(width: AppSpacing.md),
               Expanded(
-                child: second == null
-                    ? const SizedBox.shrink()
-                    : _cell(second),
+                child: second == null ? const SizedBox.shrink() : _cell(second),
               ),
             ],
           ),

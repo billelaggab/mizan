@@ -458,4 +458,73 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get advertisement => 'Werbung';
+
+  @override
+  String get privacyPolicyTitle => 'Datenschutzerklärung';
+
+  @override
+  String privacyEffectiveDate(String date) {
+    return 'Gültig ab: $date';
+  }
+
+  @override
+  String get privacyIntro =>
+      'Mizan ist eine kostenlose, unabhängige App zur Schätzung von Versorgungsrechnungen. Diese Erklärung beschreibt, welche Daten auf Ihrem Gerät gespeichert werden und wie Werbung in der App funktioniert. Wir betreiben weder Konten noch Server.';
+
+  @override
+  String get privacyIndependentBody =>
+      'Mizan ist ein unabhängiges Schätzwerkzeug. Es ist keine offizielle Rechnung und steht in keiner Verbindung zu Behörden oder Versorgungsunternehmen und wird von diesen nicht unterstützt.';
+
+  @override
+  String get privacyLocalTitle => 'Auf Ihrem Gerät gespeicherte Daten';
+
+  @override
+  String get privacyLocalBody =>
+      'Ihre Eingaben, gespeicherten Schätzungen (bis zu 50) sowie Sprach-, Design- und Schriftauswahl werden nur auf Ihrem Gerät gespeichert und nie an uns übertragen. Sie können einzelne Schätzungen oder den gesamten Verlauf in der App löschen; durch die Deinstallation werden die verbleibenden lokalen Daten entfernt.';
+
+  @override
+  String get privacyAdsTitle => 'Werbung und Einwilligung';
+
+  @override
+  String get privacyAdsBody =>
+      'Die App ist kostenlos und wird durch Google AdMob finanziert. Das Google Mobile Ads SDK kann automatisch die IP-Adresse (zur Schätzung des ungefähren Standorts), App-Interaktionen (z. B. Starts, Tipps und Aufrufe), Diagnoseinformationen (Absturzprotokolle, Startzeit, Hängeraten, Energieverbrauch) sowie Geräte- oder Kontokennungen (Android-Werbe-ID und App-Set-ID) erfassen und teilen. Diese Daten dienen Werbung, Analysen und Betrugsprävention und werden bei der Übertragung mit TLS verschlüsselt. Wo gesetzlich erforderlich, fragt die App vor Anzeigenanfragen über Googles User Messaging Platform um Einwilligung; auf dem Startbildschirm erscheint dann eine Schaltfläche Datenschutzoptionen, um Ihre Wahl zu ändern. Bei verweigerter Einwilligung oder fehlenden Pflichtangaben werden keine Anzeigen angefordert.';
+
+  @override
+  String get privacyGoogleBody =>
+      'Google verarbeitet die vom Mobile Ads SDK erfassten Daten gemäß seiner eigenen Datenschutzerklärung: https://policies.google.com/privacy. Sie können Ihre Werbe-ID in den Android-Einstellungen Ihres Geräts zurücksetzen oder löschen.';
+
+  @override
+  String get privacyNoCollectTitle => 'Daten, die wir nicht erfassen';
+
+  @override
+  String get privacyNoCollectBody =>
+      'Mizan hat keine Konten oder Anmeldung und fragt nicht nach Name, E-Mail-Adresse, Telefonnummer, Kontakten, Fotos, Dateien oder genauem Standort. Wir verkaufen keine personenbezogenen Daten und binden außer dem Google Mobile Ads SDK keine Analyse- oder Absturzberichtswerkzeuge Dritter ein.';
+
+  @override
+  String get privacyChildrenTitle => 'Datenschutz für Kinder';
+
+  @override
+  String get privacyChildrenBody =>
+      'Mizan richtet sich an ein allgemeines Publikum und nicht an Kinder unter 13 Jahren. Wir erfassen wissentlich keine personenbezogenen Daten von Kindern. Wenn Sie glauben, dass ein Kind Daten bereitgestellt hat, kontaktieren Sie uns, damit wir bei der Löschung helfen können.';
+
+  @override
+  String get privacyRetentionTitle => 'Aufbewahrung und Löschung';
+
+  @override
+  String get privacyRetentionBody =>
+      'Der lokale Verlauf bleibt auf Ihrem Gerät, bis Sie ihn löschen oder die App deinstallieren. Von Google erfasste Daten werden gemäß Googles Richtlinien aufbewahrt. Sie können die Schaltfläche Datenschutzoptionen nutzen, sofern verfügbar, Ihre Werbe-ID zurücksetzen oder ein Issue öffnen, um Fragen zu dieser Erklärung zu stellen.';
+
+  @override
+  String get privacyChangesTitle => 'Änderungen dieser Erklärung';
+
+  @override
+  String get privacyChangesBody =>
+      'Wir können diese Erklärung aktualisieren, wenn sich die App oder rechtliche Anforderungen ändern. Die überarbeitete Fassung zeigt ein neues Gültigkeitsdatum in der App und auf der Online-Seite.';
+
+  @override
+  String get privacyContactTitle => 'Kontakt';
+
+  @override
+  String get privacyContactBody =>
+      'Fragen, Anfragen oder Bedenken zum Datenschutz? Öffnen Sie ein Issue unter https://github.com/billelaggab/mizan/issues.';
 }

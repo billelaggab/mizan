@@ -39,7 +39,7 @@ Kostenlose (werbefinanzierte) Android-App zur Schätzung von Strom-, Gas- und Wa
 - [x] **Schritt 6:** Verlauf und lokale Speicherung
 - [x] **Schritt 7:** Diagramme
 - [x] **Schritt 8:** Werbung (AdMob) + Einwilligung (UMP)
-- [ ] **Schritt 9:** Google-Play-Konformität (Datenschutz · Berechtigungen · Store-Eintrag)
+- [x] **Schritt 9:** Google-Play-Konformität (Datenschutz · Berechtigungen · Store-Eintrag)
 - [ ] **Schritt 10:** Finaler Release-Build (AAB) und QA
 
 ## Entwicklung
@@ -117,6 +117,16 @@ Die App ist dank Google-AdMob-Banner kostenlos; Anzeigen werden erst nach dem Ei
 - **Konfiguration:** Standardmäßig werden Googles offizielle Test-IDs verwendet (Banner `ca-app-pub-3940256099942544/9214589741`, App-ID `ca-app-pub-3940256099942544~3347511713`). Für eine Produktionsversion setzen Sie das Banner mit `--dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-.../...` und fügen `admobAppId=ca-app-pub-...~...` in `android/gradle.properties` hinzu; das Manifest liest `${admobAppId}`. Für Einwilligungstests: `--dart-define=ADMOB_CONSENT_DEBUG_GEOGRAPHY=eea|us|other` und `--dart-define=ADMOB_CONSENT_TEST_DEVICE_IDS=<hashed-id,...>`.
 - Tests: `test/ads_test.dart` (Test-IDs, Einwilligungsschranke, Fehlerbehandlung, Aktualisierung des Datenschutzformulars, Dispose-Sicherheit) und `test/ads_ui_test.dart` (Initialisierung beim Start, Sichtbarkeit/Auslösung der Datenschutzoptionen, arabisches RTL, verweigerte Einwilligung, Bannerfehler auf Start und Ergebnissen).
 
+## Google-Play-Konformität und Datenschutz
+
+Die Unterlagen für die Google-Play-Einreichung liegen in `docs/play/`; die gehostete Datenschutzerklärung ist `docs/privacy-policy.html` (fünf Sprachen, arabisches RTL, hell/dunkel-fähig; über GitHub Pages aus `/docs` veröffentlichen).
+
+- **Datenschutzerklärung in der App:** Eine Schaltfläche *Datenschutzerklärung* im Fuß des Startbildschirms öffnet eine vollständig Offline-Erklärung in allen fünf Sprachen (Gültigkeitsdatum `2026-12-21`): reine lokale Speicherung, Datenerfassung durch Google Mobile Ads, UMP-Einwilligung, Datenschutz für Kinder, Aufbewahrung und Kontakt über den Issue-Tracker.
+- **Berechtigungen:** nur normale Berechtigungen (`INTERNET` sowie SDK-Berechtigungen wie `AD_ID`, `ACCESS_NETWORK_STATE` und Privacy-Sandbox-Einträge); kein Standort, keine Kamera, kein Mikrofon, keine Kontakte, kein Speicher und keine Laufzeitberechtigungen. Siehe `docs/play/permissions.md`.
+- **Play-Console-Antworten:** `docs/play/data-safety.md` (Datentypen von Google Mobile Ads, Zwecke, Verschlüsselung), `docs/play/app-content.md` (Werbung, Zugriff, Altersfreigabe, Zielgruppe 13+, Werbe-ID, Unabhängigkeit) und `docs/play/store-listing/` (Titel, Kurz-/Langbeschreibung und Versionshinweise in `en`, `ar`, `fr`, `es`, `de`, innerhalb der Play-Grenzen und mit dem Hinweis „nur Schätzung“).
+- **Release-Checkliste:** `docs/play/release-checklist.md` behandelt das Hosten der Erklärung, den Austausch der AdMob-Test-IDs gegen Produktions-IDs (`admobAppId` in Gradle + `--dart-define=ADMOB_ANDROID_BANNER_ID=...`), die Signierung mit dem Upload-Schlüssel, den Bau und die Prüfung des AAB, QA und die Veröffentlichung.
+- **Schutztests:** `test/privacy_policy_ui_test.dart` (Offline-Erklärung, arabisches RTL, schmale Bildschirme in allen Sprachen) und `test/play_compliance_test.dart` (gehostete Erklärung stimmt mit ARB-Texten überein, Längenlimits des Store-Eintrags, Pflichtangaben, Manifest-Berechtigungen, Scan auf verbotene Marken).
+
 ## Projektstruktur
 
 ```
@@ -125,6 +135,7 @@ lib/
 ├── app/                   # App-Initialisierung (MizanApp)
 ├── core/                  # Gemeinsame Infrastruktur
 │   ├── ads/               # AdMob-Banner, UMP-Einwilligungscontroller & -Scope
+│   ├── legal/             # Offline-Datenschutzseite in der App
 │   ├── l10n/              # ARB-Dateien + generierte AppLocalizations
 │   ├── localization/      # Sprach-Controller, Scope und Delegates
 │   ├── theme/             # Farben, Typografie, Abstände, Themes

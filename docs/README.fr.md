@@ -39,7 +39,7 @@ Application Android gratuite (soutenue par la publicité) pour estimer les factu
 - [x] **Étape 6 :** Historique et stockage local
 - [x] **Étape 7 :** Graphiques
 - [x] **Étape 8 :** Publicités (AdMob) + consentement (UMP)
-- [ ] **Étape 9 :** Conformité Google Play (confidentialité · autorisations · fiche Play)
+- [x] **Étape 9 :** Conformité Google Play (confidentialité · autorisations · fiche Play)
 - [ ] **Étape 10 :** Build final (AAB) et QA
 
 ## Développement
@@ -117,6 +117,16 @@ L'application est gratuite grâce aux bannières Google AdMob, conditionnées au
 - **Configuration :** les identifiants de test officiels de Google sont utilisés par défaut (bannière `ca-app-pub-3940256099942544/9214589741`, ID d'application `ca-app-pub-3940256099942544~3347511713`). Pour une version de production, définissez la bannière avec `--dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-.../...` et ajoutez `admobAppId=ca-app-pub-...~...` dans `android/gradle.properties` ; le manifeste lit `${admobAppId}`. Pour les tests de consentement : `--dart-define=ADMOB_CONSENT_DEBUG_GEOGRAPHY=eea|us|other` et `--dart-define=ADMOB_CONSENT_TEST_DEVICE_IDS=<hashed-id,...>`.
 - Tests : `test/ads_test.dart` (identifiants de test, filtrage par consentement, gestion des erreurs, actualisation du formulaire, sécurité à la destruction) et `test/ads_ui_test.dart` (initialisation au démarrage, visibilité/action des options de confidentialité, arabe RTL, refus du consentement, échec de bannière sur l'accueil et les résultats).
 
+## Conformité Google Play et confidentialité
+
+Les éléments de soumission Google Play se trouvent dans `docs/play/` ; la politique hébergée est `docs/privacy-policy.html` (cinq langues, arabe RTL, modes clair/sombre ; à publier via GitHub Pages depuis `/docs`).
+
+- **Politique de confidentialité dans l'app :** un bouton *Politique de confidentialité* en pied de l'accueil ouvre une page hors ligne traduite dans les cinq langues (date d'effet `2026-12-21`) : stockage local uniquement, données collectées par Google Mobile Ads, consentement UMP, confidentialité des enfants, conservation et contact via le suivi des tickets.
+- **Autorisations :** uniquement des autorisations normales (`INTERNET` et celles du SDK publicitaire : `AD_ID`, `ACCESS_NETWORK_STATE`, Privacy Sandbox) ; ni localisation, ni caméra, ni micro, ni contacts, ni stockage, ni autorisation à l'exécution. Voir `docs/play/permissions.md`.
+- **Réponses Play Console :** `docs/play/data-safety.md` (types de données Google Mobile Ads, finalités, chiffrement), `docs/play/app-content.md` (publicités, accès, classement, public cible 13+, identifiant publicitaire, indépendance) et `docs/play/store-listing/` (titres, descriptions courtes/longues et notes de version en `en`, `ar`, `fr`, `es`, `de`, dans les limites Play et avec la mention estimation uniquement).
+- **Liste de contrôle de version :** `docs/play/release-checklist.md` couvre l'hébergement de la politique, le remplacement des identifiants AdMob de test par ceux de production (`admobAppId` côté Gradle + `--dart-define=ADMOB_ANDROID_BANNER_ID=...`), la signature avec la clé d'upload, la compilation et la vérification de l'AAB, les tests QA et le déploiement.
+- **Tests de garde :** `test/privacy_policy_ui_test.dart` (politique hors ligne, arabe RTL, écran étroit dans chaque langue) et `test/play_compliance_test.dart` (politique hébergée alignée sur les chaînes ARB, limites de longueur de la fiche, déclarations requises, autorisations du manifeste, scan des marques interdites).
+
 ## Structure du projet
 
 ```
@@ -125,6 +135,7 @@ lib/
 ├── app/                   # Initialisation (MizanApp)
 ├── core/                  # Infrastructure partagée
 │   ├── ads/               # Bannière AdMob, contrôleur et portée de consentement UMP
+│   ├── legal/             # Page de politique de confidentialité hors ligne
 │   ├── l10n/              # Fichiers ARB + AppLocalizations générées
 │   ├── localization/      # Contrôleur de langue, portée et délégués
 │   ├── theme/             # Couleurs, typographie, espacements, thèmes

@@ -464,4 +464,73 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get advertisement => 'Publicité';
+
+  @override
+  String get privacyPolicyTitle => 'Politique de confidentialité';
+
+  @override
+  String privacyEffectiveDate(String date) {
+    return 'Date d\'effet : $date';
+  }
+
+  @override
+  String get privacyIntro =>
+      'Mizan est une application gratuite et indépendante d\'estimation de factures. Cette politique explique quelles informations sont stockées sur votre appareil et comment fonctionne la publicité dans l\'application. Nous n\'exploitons ni comptes ni serveurs.';
+
+  @override
+  String get privacyIndependentBody =>
+      'Mizan est un outil d\'estimation indépendant. Ce n\'est pas une facture officielle et il n\'est affilié ni approuvé par aucun organisme public ou fournisseur de services.';
+
+  @override
+  String get privacyLocalTitle => 'Données stockées sur votre appareil';
+
+  @override
+  String get privacyLocalBody =>
+      'Vos saisies, estimations enregistrées (50 maximum), choix de langue, de thème et de police restent uniquement sur votre appareil. Ils ne nous sont jamais transmis. Vous pouvez supprimer une estimation ou tout l\'historique dans l\'application, et la désinstaller efface les données locales restantes.';
+
+  @override
+  String get privacyAdsTitle => 'Publicité et consentement';
+
+  @override
+  String get privacyAdsBody =>
+      'L\'application est gratuite grâce à Google AdMob. Le Google Mobile Ads SDK peut collecter et partager automatiquement l\'adresse IP (pour estimer la localisation générale), les interactions avec l\'application (lancements, appuis, vues), des informations de diagnostic (journaux de plantage, temps de lancement, taux de blocage, consommation d\'énergie) et des identifiants d\'appareil ou de compte (identifiant publicitaire Android et app set ID). Ces données servent à la publicité, à l\'analyse et à la prévention de la fraude et sont chiffrées en transit via TLS. Lorsque la loi l\'exige, l\'application demande le consentement via Google User Messaging Platform avant de demander des publicités ; un bouton Options de confidentialité apparaît sur l\'accueil pour modifier votre choix. Aucune publicité n\'est demandée en cas de refus ou si les informations requises sont indisponibles.';
+
+  @override
+  String get privacyGoogleBody =>
+      'Google traite les données collectées par le Mobile Ads SDK selon sa propre politique de confidentialité : https://policies.google.com/privacy. Vous pouvez réinitialiser ou supprimer votre identifiant publicitaire dans les paramètres Android de votre appareil.';
+
+  @override
+  String get privacyNoCollectTitle => 'Données que nous ne collectons pas';
+
+  @override
+  String get privacyNoCollectBody =>
+      'Mizan n\'a ni compte ni connexion et ne demande pas votre nom, votre adresse e-mail, votre numéro de téléphone, vos contacts, vos photos, vos fichiers ni votre localisation précise. Nous ne vendons aucune donnée personnelle et n\'intégrons aucun outil tiers d\'analyse ou de rapport de plantage en dehors du Google Mobile Ads SDK.';
+
+  @override
+  String get privacyChildrenTitle => 'Confidentialité des enfants';
+
+  @override
+  String get privacyChildrenBody =>
+      'Mizan s\'adresse à un public général et n\'est pas destiné aux enfants de moins de 13 ans. Nous ne collectons pas sciemment de données personnelles auprès d\'enfants. Si vous pensez qu\'un enfant a fourni des informations, contactez-nous pour nous aider à les supprimer.';
+
+  @override
+  String get privacyRetentionTitle => 'Conservation et suppression';
+
+  @override
+  String get privacyRetentionBody =>
+      'L\'historique local reste sur votre appareil jusqu\'à sa suppression ou la désinstallation de l\'application. Les données collectées par Google sont conservées selon ses politiques. Vous pouvez utiliser le bouton Options de confidentialité lorsqu\'il est disponible, réinitialiser votre identifiant publicitaire ou ouvrir un ticket pour toute question sur cette politique.';
+
+  @override
+  String get privacyChangesTitle => 'Modifications de cette politique';
+
+  @override
+  String get privacyChangesBody =>
+      'Nous pouvons mettre à jour cette politique lorsque l\'application ou les exigences légales évoluent. La version révisée affichera une nouvelle date d\'effet dans l\'application et sur la page en ligne.';
+
+  @override
+  String get privacyContactTitle => 'Contact';
+
+  @override
+  String get privacyContactBody =>
+      'Questions, demandes ou préoccupations concernant la confidentialité ? Ouvrez un ticket sur https://github.com/billelaggab/mizan/issues.';
 }

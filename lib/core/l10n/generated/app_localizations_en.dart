@@ -455,4 +455,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get advertisement => 'Advertisement';
+
+  @override
+  String get privacyPolicyTitle => 'Privacy policy';
+
+  @override
+  String privacyEffectiveDate(String date) {
+    return 'Effective date: $date';
+  }
+
+  @override
+  String get privacyIntro =>
+      'Mizan is a free, independent utility bill estimator. This policy explains what information is stored on your device and how advertising works in the app. We do not operate accounts or servers.';
+
+  @override
+  String get privacyIndependentBody =>
+      'Mizan is an independent estimation tool. It is not an official invoice and is not affiliated with, endorsed by, or connected to any government body or utility provider.';
+
+  @override
+  String get privacyLocalTitle => 'Data stored on your device';
+
+  @override
+  String get privacyLocalBody =>
+      'Your bill inputs, saved estimates (up to 50), language, theme and font choices are stored only on your device. They are never uploaded to us. You can delete individual estimates or clear the whole history inside the app, and uninstalling the app removes the remaining local data.';
+
+  @override
+  String get privacyAdsTitle => 'Advertising and consent';
+
+  @override
+  String get privacyAdsBody =>
+      'The app is free and supported by Google AdMob. The Google Mobile Ads SDK may automatically collect and share an IP address (used to estimate general location), app interactions (such as launches, taps and views), diagnostic information (crash logs, launch time, hang rate, energy use) and device or account identifiers (Android advertising ID and app set ID). This data is used for advertising, analytics and fraud prevention and is encrypted in transit with TLS. Where required by law, the app asks for consent through Google\'s User Messaging Platform before requesting ads; a Privacy options button appears on the home screen when you can change your choice. Ads are not requested when consent is denied or required information is unavailable.';
+
+  @override
+  String get privacyGoogleBody =>
+      'Google processes data collected by the Mobile Ads SDK under its own privacy policy: https://policies.google.com/privacy. You can reset or delete your advertising ID in your device\'s Android settings.';
+
+  @override
+  String get privacyNoCollectTitle => 'Data we do not collect';
+
+  @override
+  String get privacyNoCollectBody =>
+      'Mizan has no account or sign-in and does not ask for your name, email address, phone number, contacts, photos, files or precise location. We do not sell personal data and do not include third-party analytics or crash-reporting tools beyond the Google Mobile Ads SDK.';
+
+  @override
+  String get privacyChildrenTitle => 'Children\'s privacy';
+
+  @override
+  String get privacyChildrenBody =>
+      'Mizan is intended for a general audience and is not directed to children under 13. We do not knowingly collect personal information from children. If you believe a child has provided information, please contact us so we can help remove it.';
+
+  @override
+  String get privacyRetentionTitle => 'Retention and deletion';
+
+  @override
+  String get privacyRetentionBody =>
+      'Local history stays on your device until you delete it or uninstall the app. Data collected by Google is retained according to Google\'s policies. You can use the Privacy options button when available, reset your advertising ID, or open an issue to ask us anything about this policy.';
+
+  @override
+  String get privacyChangesTitle => 'Changes to this policy';
+
+  @override
+  String get privacyChangesBody =>
+      'We may update this policy when the app or legal requirements change. The revised version will show a new effective date both in the app and at the online policy page.';
+
+  @override
+  String get privacyContactTitle => 'Contact';
+
+  @override
+  String get privacyContactBody =>
+      'Questions, requests or concerns about privacy? Open an issue at https://github.com/billelaggab/mizan/issues.';
 }

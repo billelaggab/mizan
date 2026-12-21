@@ -39,7 +39,7 @@ A free (ad-supported) Android app to estimate electricity, gas and water bills *
 - [x] **Step 6:** History & local storage
 - [x] **Step 7:** Charts
 - [x] **Step 8:** Ads (AdMob) + consent (UMP)
-- [ ] **Step 9:** Google Play compliance (privacy · permissions · store listing)
+- [x] **Step 9:** Google Play compliance (privacy · permissions · store listing)
 - [ ] **Step 10:** Final release build (AAB) and QA
 
 ## Development
@@ -124,6 +124,16 @@ The app is free thanks to Google AdMob banner ads, gated by Google's User Messag
 - **Configuration:** Google's official test IDs are used by default (banner `ca-app-pub-3940256099942544/9214589741`, app ID `ca-app-pub-3940256099942544~3347511713`). For a production release set the banner with `--dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-.../...` and add `admobAppId=ca-app-pub-...~...` to `android/gradle.properties`; the manifest reads `${admobAppId}`. For consent QA, `--dart-define=ADMOB_CONSENT_DEBUG_GEOGRAPHY=eea|us|other` and `--dart-define=ADMOB_CONSENT_TEST_DEVICE_IDS=<hashed-id,...>` configure UMP debug settings.
 - Tests: `test/ads_test.dart` (test IDs, consent gating, failure handling, privacy form refresh, dispose safety) and `test/ads_ui_test.dart` (startup init, privacy options visibility/tap, Arabic RTL, denied consent, banner failure on home and results).
 
+## Play compliance and privacy
+
+Google Play submission material lives in `docs/play/`; the hosted policy is `docs/privacy-policy.html` (all five languages, RTL Arabic, light/dark aware; publish it with GitHub Pages from `/docs`).
+
+- **In-app privacy policy:** a *Privacy policy* button in the home footer opens a fully offline policy screen localized in all five languages (effective date `2026-12-21`). It covers local-only storage, Google Mobile Ads data collection, UMP consent, children's privacy, retention and contact through the issue tracker.
+- **Permissions:** only normal permissions (`INTERNET` plus ads-SDK permissions such as `AD_ID`, `ACCESS_NETWORK_STATE` and Privacy Sandbox entries); no location, camera, microphone, contacts, storage or runtime permissions. See `docs/play/permissions.md`.
+- **Play Console answers:** `docs/play/data-safety.md` (Google Mobile Ads data types, purposes, encryption), `docs/play/app-content.md` (ads, app access, content rating, target audience 13+, advertising ID, independence) and `docs/play/store-listing/` (titles, short/full descriptions and release notes in `en`, `ar`, `fr`, `es`, `de`, all within Play length limits and carrying the estimates-only disclaimer).
+- **Release checklist:** `docs/play/release-checklist.md` covers hosting the policy, replacing test AdMob IDs with production IDs (`admobAppId` Gradle property + `--dart-define=ADMOB_ANDROID_BANNER_ID=...`), upload-keystore signing, building and verifying the AAB, QA and rollout.
+- **Guardrail tests:** `test/privacy_policy_ui_test.dart` (offline policy, Arabic RTL, narrow layout in every language) and `test/play_compliance_test.dart` (hosted policy matches ARB strings, listing length limits, required declarations, manifest permissions, forbidden-brand scan).
+
 ## Project structure
 
 ```
@@ -132,6 +142,7 @@ lib/
 ├── app/                   # App bootstrap (MizanApp)
 ├── core/                  # Shared infrastructure
 │   ├── ads/               # AdMob banner, UMP consent controller & scope
+│   ├── legal/             # Offline in-app privacy policy page
 │   ├── l10n/              # ARB files + generated AppLocalizations
 │   ├── localization/      # Locale controller, scope & delegates
 │   ├── theme/             # Colours, typography, spacing, theme & controllers

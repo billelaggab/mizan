@@ -39,7 +39,7 @@ Aplicación Android gratuita (con anuncios) para estimar las facturas de electri
 - [x] **Paso 6:** Historial y almacenamiento local
 - [x] **Paso 7:** Gráficos
 - [x] **Paso 8:** Anuncios (AdMob) + consentimiento (UMP)
-- [ ] **Paso 9:** Cumplimiento de Google Play (privacidad · permisos · ficha de la tienda)
+- [x] **Paso 9:** Cumplimiento de Google Play (privacidad · permisos · ficha de la tienda)
 - [ ] **Paso 10:** Compilación final (AAB) y QA
 
 ## Desarrollo
@@ -117,6 +117,16 @@ La app es gratuita gracias a los banners de Google AdMob, condicionados al flujo
 - **Configuración:** por defecto se usan los IDs de prueba oficiales de Google (banner `ca-app-pub-3940256099942544/9214589741`, ID de app `ca-app-pub-3940256099942544~3347511713`). Para una versión de producción define el banner con `--dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-.../...` y añade `admobAppId=ca-app-pub-...~...` en `android/gradle.properties`; el manifiesto lee `${admobAppId}`. Para pruebas de consentimiento: `--dart-define=ADMOB_CONSENT_DEBUG_GEOGRAPHY=eea|us|other` y `--dart-define=ADMOB_CONSENT_TEST_DEVICE_IDS=<hashed-id,...>`.
 - Pruebas: `test/ads_test.dart` (IDs de prueba, control por consentimiento, manejo de errores, actualización del formulario de privacidad, seguridad al liberar) y `test/ads_ui_test.dart` (inicialización al arranque, visibilidad/acción de opciones de privacidad, árabe RTL, consentimiento denegado, fallo de banner en inicio y resultados).
 
+## Cumplimiento de Google Play y privacidad
+
+El material de envío a Google Play está en `docs/play/`; la política alojada es `docs/privacy-policy.html` (cinco idiomas, árabe RTL, compatible con modo claro/oscuro; publícala con GitHub Pages desde `/docs`).
+
+- **Política de privacidad en la app:** un botón *Política de privacidad* al pie de la pantalla de inicio abre una página sin conexión traducida a los cinco idiomas (fecha de entrada en vigor `2026-12-21`): almacenamiento solo local, datos de Google Mobile Ads, consentimiento UMP, privacidad de los niños, conservación y contacto mediante el gestor de incidencias.
+- **Permisos:** solo permisos normales (`INTERNET` y los del SDK de anuncios: `AD_ID`, `ACCESS_NETWORK_STATE`, Privacy Sandbox); sin ubicación, cámara, micrófono, contactos, almacenamiento ni permisos en tiempo de ejecución. Consulta `docs/play/permissions.md`.
+- **Respuestas de Play Console:** `docs/play/data-safety.md` (tipos de datos de Google Mobile Ads, finalidades, cifrado), `docs/play/app-content.md` (anuncios, acceso, clasificación, público 13+, ID de publicidad, independencia) y `docs/play/store-listing/` (títulos, descripciones corta/larga y notas de versión en `en`, `ar`, `fr`, `es`, `de`, dentro de los límites de Play y con el aviso de solo estimación).
+- **Lista de verificación de lanzamiento:** `docs/play/release-checklist.md` cubre el alojamiento de la política, la sustitución de los ID de prueba de AdMob por los de producción (`admobAppId` en Gradle + `--dart-define=ADMOB_ANDROID_BANNER_ID=...`), la firma con la clave de carga, la compilación y verificación del AAB, las pruebas de calidad y el despliegue.
+- **Pruebas de control:** `test/privacy_policy_ui_test.dart` (política sin conexión, árabe RTL, pantalla estrecha en todos los idiomas) y `test/play_compliance_test.dart` (la política alojada coincide con las cadenas ARB, límites de longitud de la ficha, declaraciones obligatorias, permisos del manifiesto, escaneo de marcas prohibidas).
+
 ## Estructura del proyecto
 
 ```
@@ -125,6 +135,7 @@ lib/
 ├── app/                   # Inicialización (MizanApp)
 ├── core/                  # Infraestructura compartida
 │   ├── ads/               # Banner AdMob, controlador y ámbito de consentimiento UMP
+│   ├── legal/             # Página de política de privacidad sin conexión
 │   ├── l10n/              # Archivos ARB + AppLocalizations generadas
 │   ├── localization/      # Controlador de idioma, ámbito y delegados
 │   ├── theme/             # Colores, tipografía, espaciado y temas
