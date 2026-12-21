@@ -413,4 +413,41 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get historyDeleted => 'Estimación eliminada';
+
+  @override
+  String get chartsTitle => 'Gráficos';
+
+  @override
+  String get chartsSubtitle => 'Gasto mensual y mezcla de energía';
+
+  @override
+  String get chartsMonthlyTitle => 'Gasto mensual estimado';
+
+  @override
+  String get chartsMonthlySubtitle => 'Últimos 6 meses, electricidad y gas';
+
+  @override
+  String get chartsMonthlyTotal => 'Total de 6 meses';
+
+  @override
+  String get chartsMonthlyAverage => 'Promedio mensual';
+
+  @override
+  String get chartsEnergyMixTitle => 'Distribución del gasto energético';
+
+  @override
+  String get chartsEnergyMixSubtitle => 'Parte del gasto estimado por energía';
+
+  @override
+  String get chartsTotal => 'Total';
+
+  @override
+  String get chartsNoRecent => 'No hay estimaciones en los últimos 6 meses.';
+
+  @override
+  String get chartsEmptyTitle => 'Aún no hay datos para graficar';
+
+  @override
+  String get chartsEmptyBody =>
+      'Calcula una factura y tus tendencias de gasto aparecerán aquí.';
 }

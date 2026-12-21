@@ -37,7 +37,7 @@ Application Android gratuite (soutenue par la publicité) pour estimer les factu
 - [x] **Étape 4 :** Moteur de calcul (électricité · gaz) avec tests unitaires
 - [x] **Étape 5 :** Écrans de saisie et de résultats
 - [x] **Étape 6 :** Historique et stockage local
-- [ ] **Étape 7 :** Graphiques
+- [x] **Étape 7 :** Graphiques
 - [ ] **Étape 8 :** Publicités (AdMob) + consentement (UMP)
 - [ ] **Étape 9 :** Conformité Google Play (confidentialité · autorisations · fiche Play)
 - [ ] **Étape 10 :** Build final (AAB) et QA
@@ -97,6 +97,15 @@ Chaque calcul réussi est enregistré automatiquement dans un historique hors li
 - Les libellés, dates et dialogues sont localisés dans les cinq langues ; les horodatages utilisent les noms de mois de la locale avec des chiffres latins.
 - Tests : `test/history_test.dart` (sérialisation, contrôleur, persistance, plafond, corruption) et `test/history_ui_test.dart` (enregistrement, réouverture, suppression, effacement, persistance après redémarrage, arabe RTL).
 
+## Graphiques
+
+`lib/features/calculator/presentation/charts_page.dart` transforme l'historique en visualisations, accessible depuis la carte *Graphiques* de l'accueil ou l'icône graphique de la barre d'historique.
+
+- **Dépenses mensuelles estimées :** diagramme à barres groupées des 6 derniers mois calendaires, séparant électricité et gaz (énergie TTC) par mois, avec le total sur 6 mois et la moyenne mensuelle. Les mois sont libellés dans la locale courante avec des chiffres latins et la mise en page s'adapte au RTL.
+- **Répartition des dépenses énergétiques :** diagramme en anneau indiquant la part et le montant de l'électricité face au gaz sur toutes les estimations enregistrées, avec un total compact au centre et des libellés sémantiques accessibles.
+- L'agrégation pure Dart se trouve dans `lib/features/calculator/domain/history_stats.dart` (`HistoryStats.monthlySpend`, `HistoryStats.energyMix`) ; un historique vide affiche un message localisé à la place des graphiques.
+- Tests : `test/history_stats_test.dart` (regroupement mensuel, changement d'année, entrées hors fenêtre, répartitions) et `test/charts_ui_test.dart` (état vide, graphiques depuis les factures enregistrées, accès depuis l'historique, arabe RTL et mise en page étroite).
+
 ## Structure du projet
 
 ```
@@ -110,7 +119,7 @@ lib/
 │   ├── widgets/           # Widgets partagés (logo, menu de choix…)
 │   └── app_info.dart      # Métadonnées de l'application
 └── features/              # Fonctionnalités (un dossier par fonctionnalité)
-    ├── calculator/        # Moteur de facturation (domain/), historique local (data/) + interface saisie/résultats (presentation/)
+    ├── calculator/        # Moteur de facturation (domain/), historique local (data/) + interface saisie/résultats/graphiques (presentation/)
     └── home/              # Écran d'accueil + widgets
 assets/
 └── fonts/                 # Cairo, Tajawal, Alyamama + licences OFL

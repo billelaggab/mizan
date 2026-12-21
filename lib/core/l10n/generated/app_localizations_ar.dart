@@ -409,4 +409,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get historyDeleted => 'تم حذف التقدير';
+
+  @override
+  String get chartsTitle => 'الرسوم البيانية';
+
+  @override
+  String get chartsSubtitle => 'المصاريف الشهرية ومزيج الطاقة';
+
+  @override
+  String get chartsMonthlyTitle => 'المصاريف الشهرية المقدّرة';
+
+  @override
+  String get chartsMonthlySubtitle => 'آخر 6 أشهر، الكهرباء والغاز';
+
+  @override
+  String get chartsMonthlyTotal => 'مجموع 6 أشهر';
+
+  @override
+  String get chartsMonthlyAverage => 'المتوسط الشهري';
+
+  @override
+  String get chartsEnergyMixTitle => 'توزيع مصاريف الطاقة';
+
+  @override
+  String get chartsEnergyMixSubtitle => 'حصة المصاريف المقدّرة حسب الطاقة';
+
+  @override
+  String get chartsTotal => 'الإجمالي';
+
+  @override
+  String get chartsNoRecent => 'لا توجد تقديرات في آخر 6 أشهر.';
+
+  @override
+  String get chartsEmptyTitle => 'لا توجد بيانات للرسم بعد';
+
+  @override
+  String get chartsEmptyBody => 'احسب فاتورة وستظهر هنا اتجاهات مصاريفك.';
 }

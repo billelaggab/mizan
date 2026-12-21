@@ -419,4 +419,43 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get historyDeleted => 'Estimation supprimée';
+
+  @override
+  String get chartsTitle => 'Graphiques';
+
+  @override
+  String get chartsSubtitle =>
+      'Dépenses mensuelles et répartition de l\'énergie';
+
+  @override
+  String get chartsMonthlyTitle => 'Dépenses mensuelles estimées';
+
+  @override
+  String get chartsMonthlySubtitle => '6 derniers mois, électricité et gaz';
+
+  @override
+  String get chartsMonthlyTotal => 'Total sur 6 mois';
+
+  @override
+  String get chartsMonthlyAverage => 'Moyenne mensuelle';
+
+  @override
+  String get chartsEnergyMixTitle => 'Répartition des dépenses énergétiques';
+
+  @override
+  String get chartsEnergyMixSubtitle =>
+      'Part des dépenses estimées par énergie';
+
+  @override
+  String get chartsTotal => 'Total';
+
+  @override
+  String get chartsNoRecent => 'Aucune estimation sur les 6 derniers mois.';
+
+  @override
+  String get chartsEmptyTitle => 'Aucune donnée à afficher';
+
+  @override
+  String get chartsEmptyBody =>
+      'Calculez une facture et vos tendances de dépenses apparaîtront ici.';
 }

@@ -7,6 +7,7 @@ import '../data/history_scope.dart';
 import '../domain/bill_calculator.dart';
 import '../domain/bill_history_entry.dart';
 import 'calculator_result_page.dart';
+import 'charts_page.dart';
 import 'widgets/history_card.dart';
 
 /// Screen listing every saved estimate, newest first.
@@ -23,6 +24,11 @@ class HistoryPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(l10n.historyTitle),
         actions: <Widget>[
+          IconButton(
+            onPressed: () => _openCharts(context),
+            icon: const Icon(Icons.bar_chart_rounded),
+            tooltip: l10n.chartsTitle,
+          ),
           if (entries.isNotEmpty)
             IconButton(
               onPressed: () => _confirmClear(context, history),
@@ -53,6 +59,14 @@ class HistoryPage extends StatelessWidget {
                 );
               },
             ),
+    );
+  }
+
+  void _openCharts(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) => const ChartsPage(),
+      ),
     );
   }
 

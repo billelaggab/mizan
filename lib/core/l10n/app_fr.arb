@@ -127,5 +127,17 @@
   "historyClearConfirmBody": "Toutes les estimations enregistrées seront supprimées de cet appareil.",
   "historyCancel": "Annuler",
   "historyClear": "Effacer",
-  "historyDeleted": "Estimation supprimée"
+  "historyDeleted": "Estimation supprimée",
+  "chartsTitle": "Graphiques",
+  "chartsSubtitle": "Dépenses mensuelles et répartition de l'énergie",
+  "chartsMonthlyTitle": "Dépenses mensuelles estimées",
+  "chartsMonthlySubtitle": "6 derniers mois, électricité et gaz",
+  "chartsMonthlyTotal": "Total sur 6 mois",
+  "chartsMonthlyAverage": "Moyenne mensuelle",
+  "chartsEnergyMixTitle": "Répartition des dépenses énergétiques",
+  "chartsEnergyMixSubtitle": "Part des dépenses estimées par énergie",
+  "chartsTotal": "Total",
+  "chartsNoRecent": "Aucune estimation sur les 6 derniers mois.",
+  "chartsEmptyTitle": "Aucune donnée à afficher",
+  "chartsEmptyBody": "Calculez une facture et vos tendances de dépenses apparaîtront ici."
 }

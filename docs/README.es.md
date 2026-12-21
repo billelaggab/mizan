@@ -37,7 +37,7 @@ Aplicación Android gratuita (con anuncios) para estimar las facturas de electri
 - [x] **Paso 4:** Motor de cálculo (electricidad · gas) con pruebas unitarias
 - [x] **Paso 5:** Pantallas de entrada y resultados
 - [x] **Paso 6:** Historial y almacenamiento local
-- [ ] **Paso 7:** Gráficos
+- [x] **Paso 7:** Gráficos
 - [ ] **Paso 8:** Anuncios (AdMob) + consentimiento (UMP)
 - [ ] **Paso 9:** Cumplimiento de Google Play (privacidad · permisos · ficha de la tienda)
 - [ ] **Paso 10:** Compilación final (AAB) y QA
@@ -97,6 +97,15 @@ Cada cálculo correcto se guarda automáticamente en un historial sin conexión 
 - Las etiquetas, fechas y diálogos están localizados en los cinco idiomas; las marcas de tiempo usan los nombres de mes de la configuración regional con dígitos latinos.
 - Pruebas: `test/history_test.dart` (serialización, controlador, persistencia, límite, corrupción) y `test/history_ui_test.dart` (guardar, reabrir, eliminar, borrar, persistencia tras reinicio, árabe RTL).
 
+## Gráficos
+
+`lib/features/calculator/presentation/charts_page.dart` convierte el historial guardado en visualizaciones, accesible desde la tarjeta *Gráficos* de la pantalla de inicio o el icono de gráfico de la barra del historial.
+
+- **Gasto mensual estimado:** gráfico de barras agrupadas de los últimos 6 meses naturales, separando electricidad y gas (energía TTC) por mes, con el total de 6 meses y el promedio mensual. Los meses se etiquetan en la configuración regional actual con dígitos latinos y el diseño se adapta a RTL.
+- **Distribución del gasto energético:** gráfico de anillo con la parte e importe de electricidad frente a gas en todas las estimaciones guardadas, con un total compacto en el centro y etiquetas semánticas accesibles.
+- La agregación en Dart puro está en `lib/features/calculator/domain/history_stats.dart` (`HistoryStats.monthlySpend`, `HistoryStats.energyMix`); un historial vacío muestra un mensaje localizado en lugar de gráficos.
+- Pruebas: `test/history_stats_test.dart` (agrupación mensual, cambio de año, entradas fuera de la ventana, repartos) y `test/charts_ui_test.dart` (estado vacío, gráficos desde facturas guardadas, acceso desde el historial, árabe RTL y diseño estrecho).
+
 ## Estructura del proyecto
 
 ```
@@ -110,7 +119,7 @@ lib/
 │   ├── widgets/           # Widgets compartidos (logo, menú de elección…)
 │   └── app_info.dart      # Metadatos de la aplicación
 └── features/              # Funcionalidades (una carpeta por función)
-    ├── calculator/        # Motor de facturación (domain/), historial local (data/) + interfaz de entrada/resultados (presentation/)
+    ├── calculator/        # Motor de facturación (domain/), historial local (data/) + interfaz de entrada/resultados/gráficos (presentation/)
     └── home/              # Pantalla de inicio + widgets
 assets/
 └── fonts/                 # Cairo, Tajawal, Alyamama + licencias OFL

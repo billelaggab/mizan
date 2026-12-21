@@ -37,7 +37,7 @@ Kostenlose (werbefinanzierte) Android-App zur Schätzung von Strom-, Gas- und Wa
 - [x] **Schritt 4:** Berechnungs-Engine (Strom · Gas) mit Unit-Tests
 - [x] **Schritt 5:** Eingabe- und Ergebnisbildschirme
 - [x] **Schritt 6:** Verlauf und lokale Speicherung
-- [ ] **Schritt 7:** Diagramme
+- [x] **Schritt 7:** Diagramme
 - [ ] **Schritt 8:** Werbung (AdMob) + Einwilligung (UMP)
 - [ ] **Schritt 9:** Google-Play-Konformität (Datenschutz · Berechtigungen · Store-Eintrag)
 - [ ] **Schritt 10:** Finaler Release-Build (AAB) und QA
@@ -97,6 +97,15 @@ Jede erfolgreiche Berechnung wird automatisch in einem Offline-Verlauf in `Share
 - Beschriftungen, Datumsangaben und Dialoge sind in allen fünf Sprachen lokalisiert; Zeitstempel verwenden die Monatsnamen der Locale mit lateinischen Ziffern.
 - Tests: `test/history_test.dart` (Serialisierung, Controller, Persistenz, Obergrenze, Beschädigung) und `test/history_ui_test.dart` (Speichern, Wiederöffnen, Löschen, Leeren, Persistenz nach Neustart, arabisches RTL).
 
+## Diagramme
+
+`lib/features/calculator/presentation/charts_page.dart` verwandelt den gespeicherten Verlauf in visuelle Auswertungen, erreichbar über die Karte *Diagramme* auf dem Startbildschirm oder das Diagrammsymbol in der Verlaufsleiste.
+
+- **Geschätzte Monatsausgaben:** gruppiertes Balkendiagramm der letzten 6 Kalendermonate, das Strom- und Gasausgaben (Energie-TTC) je Monat trennt, mit 6-Monats-Gesamt und Monatsdurchschnitt. Die Monate sind in der aktuellen Locale mit lateinischen Ziffern beschriftet und das Layout passt sich an RTL an.
+- **Aufteilung der Energieausgaben:** Donut-Diagramm mit Anteil und Betrag von Strom gegenüber Gas über alle gespeicherten Schätzungen, mit kompaktem Gesamtbetrag in der Mitte und zugänglichen semantischen Beschriftungen.
+- Die reine Dart-Aggregation liegt in `lib/features/calculator/domain/history_stats.dart` (`HistoryStats.monthlySpend`, `HistoryStats.energyMix`); ein leerer Verlauf zeigt einen lokalisierten Platzhalter statt Diagrammen.
+- Tests: `test/history_stats_test.dart` (Monatsgruppierung, Jahreswechsel, Einträge außerhalb des Fensters, Aufteilungen) und `test/charts_ui_test.dart` (Leerzustand, Diagramme aus gespeicherten Rechnungen, Zugang über den Verlauf, arabisches RTL und schmales Layout).
+
 ## Projektstruktur
 
 ```
@@ -110,7 +119,7 @@ lib/
 │   ├── widgets/           # Gemeinsame Widgets (Logo, Auswahlmenü…)
 │   └── app_info.dart      # App-Metadaten
 └── features/              # Funktionen (ein Ordner pro Funktion)
-    ├── calculator/        # Abrechnungs-Engine (domain/), lokaler Verlauf (data/) + Eingabe-/Ergebnis-UI (presentation/)
+    ├── calculator/        # Abrechnungs-Engine (domain/), lokaler Verlauf (data/) + Eingabe-/Ergebnis-/Diagramm-UI (presentation/)
     └── home/              # Startbildschirm + Widgets
 assets/
 └── fonts/                 # Cairo, Tajawal, Alyamama + OFL-Lizenzen

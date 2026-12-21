@@ -127,5 +127,17 @@
   "historyClearConfirmBody": "ستُحذف جميع التقديرات المحفوظة من هذا الجهاز.",
   "historyCancel": "إلغاء",
   "historyClear": "حذف",
-  "historyDeleted": "تم حذف التقدير"
+  "historyDeleted": "تم حذف التقدير",
+  "chartsTitle": "الرسوم البيانية",
+  "chartsSubtitle": "المصاريف الشهرية ومزيج الطاقة",
+  "chartsMonthlyTitle": "المصاريف الشهرية المقدّرة",
+  "chartsMonthlySubtitle": "آخر 6 أشهر، الكهرباء والغاز",
+  "chartsMonthlyTotal": "مجموع 6 أشهر",
+  "chartsMonthlyAverage": "المتوسط الشهري",
+  "chartsEnergyMixTitle": "توزيع مصاريف الطاقة",
+  "chartsEnergyMixSubtitle": "حصة المصاريف المقدّرة حسب الطاقة",
+  "chartsTotal": "الإجمالي",
+  "chartsNoRecent": "لا توجد تقديرات في آخر 6 أشهر.",
+  "chartsEmptyTitle": "لا توجد بيانات للرسم بعد",
+  "chartsEmptyBody": "احسب فاتورة وستظهر هنا اتجاهات مصاريفك."
 }

@@ -414,4 +414,42 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get historyDeleted => 'Schätzung gelöscht';
+
+  @override
+  String get chartsTitle => 'Diagramme';
+
+  @override
+  String get chartsSubtitle => 'Monatliche Ausgaben und Energiemix';
+
+  @override
+  String get chartsMonthlyTitle => 'Geschätzte Monatsausgaben';
+
+  @override
+  String get chartsMonthlySubtitle => 'Letzte 6 Monate, Strom und Gas';
+
+  @override
+  String get chartsMonthlyTotal => 'Gesamt für 6 Monate';
+
+  @override
+  String get chartsMonthlyAverage => 'Monatsdurchschnitt';
+
+  @override
+  String get chartsEnergyMixTitle => 'Aufteilung der Energieausgaben';
+
+  @override
+  String get chartsEnergyMixSubtitle =>
+      'Anteil der geschätzten Ausgaben nach Energie';
+
+  @override
+  String get chartsTotal => 'Gesamt';
+
+  @override
+  String get chartsNoRecent => 'Keine Schätzungen in den letzten 6 Monaten.';
+
+  @override
+  String get chartsEmptyTitle => 'Noch keine Daten für Diagramme';
+
+  @override
+  String get chartsEmptyBody =>
+      'Berechnen Sie eine Rechnung und Ihre Ausgabentrends erscheinen hier.';
 }

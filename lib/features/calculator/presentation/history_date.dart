@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Formats a saved-estimate timestamp in the current locale.
@@ -9,8 +10,8 @@ String formatHistoryTimestamp(BuildContext context, DateTime createdAt) {
   final MaterialLocalizations material = MaterialLocalizations.of(context);
   final bool use24Hour =
       MediaQuery.maybeOf(context)?.alwaysUse24HourFormat ?? true;
-  final String date = _latinDigits(material.formatMediumDate(local));
-  final String time = _latinDigits(
+  final String date = latinDigits(material.formatMediumDate(local));
+  final String time = latinDigits(
     material.formatTimeOfDay(
       TimeOfDay.fromDateTime(local),
       alwaysUse24HourFormat: use24Hour,
@@ -19,7 +20,15 @@ String formatHistoryTimestamp(BuildContext context, DateTime createdAt) {
   return '$date · $time';
 }
 
-String _latinDigits(String input) {
+/// Short localized month name for chart axes (`Dec`, `ديسمبر`…), using Latin
+/// digits.
+String formatChartMonth(BuildContext context, DateTime month) {
+  final String code = Localizations.localeOf(context).languageCode;
+  return latinDigits(DateFormat('MMM', code).format(month));
+}
+
+/// Converts Arabic-Indic and Extended Arabic-Indic digits to Latin digits.
+String latinDigits(String input) {
   final StringBuffer buffer = StringBuffer();
   for (final int rune in input.runes) {
     if (rune >= 0x0660 && rune <= 0x0669) {

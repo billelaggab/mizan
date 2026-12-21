@@ -541,5 +541,53 @@
   "historyDeleted": "Estimate deleted",
   "@historyDeleted": {
     "description": "Snackbar message shown after deleting a saved estimate."
+  },
+  "chartsTitle": "Charts",
+  "@chartsTitle": {
+    "description": "Title of the charts screen and the card opening it."
+  },
+  "chartsSubtitle": "Monthly spending and energy mix",
+  "@chartsSubtitle": {
+    "description": "Subtitle of the card opening the charts screen."
+  },
+  "chartsMonthlyTitle": "Monthly estimated spending",
+  "@chartsMonthlyTitle": {
+    "description": "Title of the monthly spending bar chart."
+  },
+  "chartsMonthlySubtitle": "Last 6 months, electricity and gas",
+  "@chartsMonthlySubtitle": {
+    "description": "Subtitle of the monthly spending bar chart."
+  },
+  "chartsMonthlyTotal": "6-month total",
+  "@chartsMonthlyTotal": {
+    "description": "Label of the total over the charted period."
+  },
+  "chartsMonthlyAverage": "Monthly average",
+  "@chartsMonthlyAverage": {
+    "description": "Label of the monthly average spending."
+  },
+  "chartsEnergyMixTitle": "Energy spending mix",
+  "@chartsEnergyMixTitle": {
+    "description": "Title of the energy spending mix donut chart."
+  },
+  "chartsEnergyMixSubtitle": "Share of estimated spending by energy",
+  "@chartsEnergyMixSubtitle": {
+    "description": "Subtitle of the energy spending mix donut chart."
+  },
+  "chartsTotal": "Total",
+  "@chartsTotal": {
+    "description": "Short total label shown in the donut chart centre."
+  },
+  "chartsNoRecent": "No estimates in the last 6 months.",
+  "@chartsNoRecent": {
+    "description": "Shown in the monthly chart when the recent months are empty."
+  },
+  "chartsEmptyTitle": "No data to chart yet",
+  "@chartsEmptyTitle": {
+    "description": "Heading shown on the charts screen before any estimate exists."
+  },
+  "chartsEmptyBody": "Calculate a bill and your spending trends will appear here.",
+  "@chartsEmptyBody": {
+    "description": "Body text shown on the charts screen before any estimate exists."
   }
 }

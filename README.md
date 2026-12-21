@@ -37,7 +37,7 @@ A free (ad-supported) Android app to estimate electricity, gas and water bills *
 - [x] **Step 4:** Calculation engine (electricity · gas) with unit tests
 - [x] **Step 5:** Input & results screens
 - [x] **Step 6:** History & local storage
-- [ ] **Step 7:** Charts
+- [x] **Step 7:** Charts
 - [ ] **Step 8:** Ads (AdMob) + consent (UMP)
 - [ ] **Step 9:** Google Play compliance (privacy · permissions · store listing)
 - [ ] **Step 10:** Final release build (AAB) and QA
@@ -104,6 +104,15 @@ Every successful calculation is saved automatically in an offline history stored
 - History labels, dates and dialogs are localized in all five languages; timestamps use locale month names with Latin digits.
 - Tests: `test/history_test.dart` (serialization, controller, persistence, cap, corruption) and `test/history_ui_test.dart` (save, reopen, delete, clear, persistence across restart, Arabic RTL).
 
+## Charts
+
+`lib/features/calculator/presentation/charts_page.dart` turns the saved history into visual insights, reachable from the *Charts* card on the home screen or the chart icon in the history app bar.
+
+- **Monthly estimated spending:** grouped bar chart of the last 6 calendar months, splitting electricity and gas spending (energy TTC) per month, with the 6-month total and monthly average. Months are labelled in the current locale with Latin digits and the layout adapts to RTL.
+- **Energy spending mix:** donut chart with the share and amount of electricity vs gas across all saved estimates, plus a compact centre total and accessible semantic labels.
+- Pure-Dart aggregation lives in `lib/features/calculator/domain/history_stats.dart` (`HistoryStats.monthlySpend`, `HistoryStats.energyMix`); empty histories show a localized placeholder instead of charts.
+- Tests: `test/history_stats_test.dart` (month buckets, year boundaries, out-of-window entries, splits) and `test/charts_ui_test.dart` (empty state, charts from saved bills, history entry point, Arabic RTL and narrow layout).
+
 ## Project structure
 
 ```
@@ -117,7 +126,7 @@ lib/
 │   ├── widgets/           # Shared widgets (brand mark, choice menu…)
 │   └── app_info.dart      # App metadata
 └── features/              # Features (one folder per feature)
-    ├── calculator/        # Billing engine (domain/), local history (data/) + input/results UI (presentation/)
+    ├── calculator/        # Billing engine (domain/), local history (data/) + input/results/charts UI (presentation/)
     └── home/              # Home screen + widgets (hero banner, service card)
 assets/
 └── fonts/                 # Cairo, Tajawal, Alyamama + OFL licenses

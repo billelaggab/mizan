@@ -871,6 +871,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Estimate deleted'**
   String get historyDeleted;
+
+  /// Title of the charts screen and the card opening it.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts'**
+  String get chartsTitle;
+
+  /// Subtitle of the card opening the charts screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly spending and energy mix'**
+  String get chartsSubtitle;
+
+  /// Title of the monthly spending bar chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly estimated spending'**
+  String get chartsMonthlyTitle;
+
+  /// Subtitle of the monthly spending bar chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 6 months, electricity and gas'**
+  String get chartsMonthlySubtitle;
+
+  /// Label of the total over the charted period.
+  ///
+  /// In en, this message translates to:
+  /// **'6-month total'**
+  String get chartsMonthlyTotal;
+
+  /// Label of the monthly average spending.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly average'**
+  String get chartsMonthlyAverage;
+
+  /// Title of the energy spending mix donut chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy spending mix'**
+  String get chartsEnergyMixTitle;
+
+  /// Subtitle of the energy spending mix donut chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of estimated spending by energy'**
+  String get chartsEnergyMixSubtitle;
+
+  /// Short total label shown in the donut chart centre.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get chartsTotal;
+
+  /// Shown in the monthly chart when the recent months are empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No estimates in the last 6 months.'**
+  String get chartsNoRecent;
+
+  /// Heading shown on the charts screen before any estimate exists.
+  ///
+  /// In en, this message translates to:
+  /// **'No data to chart yet'**
+  String get chartsEmptyTitle;
+
+  /// Body text shown on the charts screen before any estimate exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate a bill and your spending trends will appear here.'**
+  String get chartsEmptyBody;
 }
 
 class _AppLocalizationsDelegate

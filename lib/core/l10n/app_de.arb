@@ -127,5 +127,17 @@
   "historyClearConfirmBody": "Alle gespeicherten Schätzungen werden von diesem Gerät entfernt.",
   "historyCancel": "Abbrechen",
   "historyClear": "Löschen",
-  "historyDeleted": "Schätzung gelöscht"
+  "historyDeleted": "Schätzung gelöscht",
+  "chartsTitle": "Diagramme",
+  "chartsSubtitle": "Monatliche Ausgaben und Energiemix",
+  "chartsMonthlyTitle": "Geschätzte Monatsausgaben",
+  "chartsMonthlySubtitle": "Letzte 6 Monate, Strom und Gas",
+  "chartsMonthlyTotal": "Gesamt für 6 Monate",
+  "chartsMonthlyAverage": "Monatsdurchschnitt",
+  "chartsEnergyMixTitle": "Aufteilung der Energieausgaben",
+  "chartsEnergyMixSubtitle": "Anteil der geschätzten Ausgaben nach Energie",
+  "chartsTotal": "Gesamt",
+  "chartsNoRecent": "Keine Schätzungen in den letzten 6 Monaten.",
+  "chartsEmptyTitle": "Noch keine Daten für Diagramme",
+  "chartsEmptyBody": "Berechnen Sie eine Rechnung und Ihre Ausgabentrends erscheinen hier."
 }

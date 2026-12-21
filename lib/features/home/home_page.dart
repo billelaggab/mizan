@@ -21,6 +21,7 @@ import '../calculator/domain/bill_history_entry.dart';
 import '../calculator/domain/tariffs.dart';
 import '../calculator/presentation/calculator_page.dart';
 import '../calculator/presentation/calculator_result_page.dart';
+import '../calculator/presentation/charts_page.dart';
 import '../calculator/presentation/history_page.dart';
 import '../calculator/presentation/widgets/history_card.dart';
 import 'widgets/hero_banner.dart';
@@ -217,6 +218,8 @@ class HomePage extends StatelessWidget {
                       ),
                     ),
                 const SizedBox(height: AppSpacing.xl),
+                _ChartsEntryCard(onTap: () => _openCharts(context)),
+                const SizedBox(height: AppSpacing.xl),
                 _DisclaimerCard(text: l10n.disclaimerShort),
                 const SizedBox(height: AppSpacing.lg),
                 Center(
@@ -243,11 +246,84 @@ class HomePage extends StatelessWidget {
     );
   }
 
+  void _openCharts(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) => const ChartsPage(),
+      ),
+    );
+  }
+
   void _openHistoryResult(BuildContext context, BillHistoryEntry entry) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (BuildContext context) => CalculatorResultPage(
           result: BillCalculator.calculate(entry.input),
+        ),
+      ),
+    );
+  }
+}
+
+/// Card opening the spending charts screen.
+class _ChartsEntryCard extends StatelessWidget {
+  const _ChartsEntryCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final ThemeData theme = Theme.of(context);
+
+    return Card(
+      margin: EdgeInsets.zero,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: AppRadius.card,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          child: Row(
+            children: <Widget>[
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.primary.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
+                ),
+                child: Icon(
+                  Icons.bar_chart_rounded,
+                  color: theme.colorScheme.primary,
+                  size: 24,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(l10n.chartsTitle, style: theme.textTheme.titleSmall),
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.chartsSubtitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ],
+          ),
         ),
       ),
     );
