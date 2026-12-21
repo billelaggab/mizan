@@ -376,4 +376,42 @@ class AppLocalizationsDe extends AppLocalizations {
   String perDayTh(String value) {
     return '$value th/Tag';
   }
+
+  @override
+  String get historyTitle => 'Verlauf';
+
+  @override
+  String get historyRecent => 'Letzte Schätzungen';
+
+  @override
+  String get historyViewAll => 'Alle anzeigen';
+
+  @override
+  String get historyEmptyTitle => 'Noch keine Schätzungen gespeichert';
+
+  @override
+  String get historyEmptyBody =>
+      'Jede berechnete Rechnung wird hier auf Ihrem Gerät gespeichert.';
+
+  @override
+  String get historyDelete => 'Löschen';
+
+  @override
+  String get historyClearAll => 'Alle löschen';
+
+  @override
+  String get historyClearConfirmTitle => 'Verlauf löschen?';
+
+  @override
+  String get historyClearConfirmBody =>
+      'Alle gespeicherten Schätzungen werden von diesem Gerät entfernt.';
+
+  @override
+  String get historyCancel => 'Abbrechen';
+
+  @override
+  String get historyClear => 'Löschen';
+
+  @override
+  String get historyDeleted => 'Schätzung gelöscht';
 }

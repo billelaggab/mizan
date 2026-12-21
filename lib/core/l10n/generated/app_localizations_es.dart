@@ -375,4 +375,42 @@ class AppLocalizationsEs extends AppLocalizations {
   String perDayTh(String value) {
     return '$value th/día';
   }
+
+  @override
+  String get historyTitle => 'Historial';
+
+  @override
+  String get historyRecent => 'Últimas estimaciones';
+
+  @override
+  String get historyViewAll => 'Ver todo';
+
+  @override
+  String get historyEmptyTitle => 'Aún no hay estimaciones guardadas';
+
+  @override
+  String get historyEmptyBody =>
+      'Cada factura que calcules se guarda aquí en tu dispositivo.';
+
+  @override
+  String get historyDelete => 'Eliminar';
+
+  @override
+  String get historyClearAll => 'Borrar todo';
+
+  @override
+  String get historyClearConfirmTitle => '¿Borrar el historial?';
+
+  @override
+  String get historyClearConfirmBody =>
+      'Todas las estimaciones guardadas se eliminarán de este dispositivo.';
+
+  @override
+  String get historyCancel => 'Cancelar';
+
+  @override
+  String get historyClear => 'Borrar';
+
+  @override
+  String get historyDeleted => 'Estimación eliminada';
 }

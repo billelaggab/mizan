@@ -115,5 +115,17 @@
   "unitM3": "م³",
   "unitKw": "ك.و",
   "perDayKwh": "{value} ك.و.س/يوم",
-  "perDayTh": "{value} ث.ح/يوم"
+  "perDayTh": "{value} ث.ح/يوم",
+  "historyTitle": "السجل",
+  "historyRecent": "آخر التقديرات",
+  "historyViewAll": "عرض الكل",
+  "historyEmptyTitle": "لا توجد تقديرات محفوظة بعد",
+  "historyEmptyBody": "يُحفظ هنا على جهازك كل حساب تقوم به.",
+  "historyDelete": "حذف",
+  "historyClearAll": "حذف الكل",
+  "historyClearConfirmTitle": "حذف السجل؟",
+  "historyClearConfirmBody": "ستُحذف جميع التقديرات المحفوظة من هذا الجهاز.",
+  "historyCancel": "إلغاء",
+  "historyClear": "حذف",
+  "historyDeleted": "تم حذف التقدير"
 }

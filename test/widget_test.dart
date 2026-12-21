@@ -35,6 +35,13 @@ Future<void> _scrollTo(WidgetTester tester, String text) async {
   await tester.pumpAndSettle();
 }
 
+void _jumpToTop(WidgetTester tester) {
+  tester
+      .state<ScrollableState>(find.byType(Scrollable).first)
+      .position
+      .jumpTo(0);
+}
+
 void main() {
   testWidgets('uses Arabic and RTL when the device language is unsupported', (
     WidgetTester tester,
@@ -105,6 +112,8 @@ void main() {
       final String nativeName = kLocaleNativeNames[locale.languageCode]!;
       final AppLocalizations l10n = await _localizations(locale.languageCode);
 
+      _jumpToTop(tester);
+      await tester.pumpAndSettle();
       await tester.tap(find.byIcon(Icons.translate_rounded));
       await tester.pumpAndSettle();
       await tester.tap(find.text(nativeName).last);

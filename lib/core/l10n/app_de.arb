@@ -115,5 +115,17 @@
   "unitM3": "m³",
   "unitKw": "kW",
   "perDayKwh": "{value} kWh/Tag",
-  "perDayTh": "{value} th/Tag"
+  "perDayTh": "{value} th/Tag",
+  "historyTitle": "Verlauf",
+  "historyRecent": "Letzte Schätzungen",
+  "historyViewAll": "Alle anzeigen",
+  "historyEmptyTitle": "Noch keine Schätzungen gespeichert",
+  "historyEmptyBody": "Jede berechnete Rechnung wird hier auf Ihrem Gerät gespeichert.",
+  "historyDelete": "Löschen",
+  "historyClearAll": "Alle löschen",
+  "historyClearConfirmTitle": "Verlauf löschen?",
+  "historyClearConfirmBody": "Alle gespeicherten Schätzungen werden von diesem Gerät entfernt.",
+  "historyCancel": "Abbrechen",
+  "historyClear": "Löschen",
+  "historyDeleted": "Schätzung gelöscht"
 }

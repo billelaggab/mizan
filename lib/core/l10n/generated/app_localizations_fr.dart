@@ -381,4 +381,42 @@ class AppLocalizationsFr extends AppLocalizations {
   String perDayTh(String value) {
     return '$value th/jour';
   }
+
+  @override
+  String get historyTitle => 'Historique';
+
+  @override
+  String get historyRecent => 'Dernières estimations';
+
+  @override
+  String get historyViewAll => 'Tout voir';
+
+  @override
+  String get historyEmptyTitle => 'Aucune estimation enregistrée';
+
+  @override
+  String get historyEmptyBody =>
+      'Chaque facture calculée est enregistrée ici sur votre appareil.';
+
+  @override
+  String get historyDelete => 'Supprimer';
+
+  @override
+  String get historyClearAll => 'Tout effacer';
+
+  @override
+  String get historyClearConfirmTitle => 'Effacer l\'historique ?';
+
+  @override
+  String get historyClearConfirmBody =>
+      'Toutes les estimations enregistrées seront supprimées de cet appareil.';
+
+  @override
+  String get historyCancel => 'Annuler';
+
+  @override
+  String get historyClear => 'Effacer';
+
+  @override
+  String get historyDeleted => 'Estimation supprimée';
 }

@@ -115,5 +115,17 @@
   "unitM3": "m³",
   "unitKw": "kW",
   "perDayKwh": "{value} kWh/día",
-  "perDayTh": "{value} th/día"
+  "perDayTh": "{value} th/día",
+  "historyTitle": "Historial",
+  "historyRecent": "Últimas estimaciones",
+  "historyViewAll": "Ver todo",
+  "historyEmptyTitle": "Aún no hay estimaciones guardadas",
+  "historyEmptyBody": "Cada factura que calcules se guarda aquí en tu dispositivo.",
+  "historyDelete": "Eliminar",
+  "historyClearAll": "Borrar todo",
+  "historyClearConfirmTitle": "¿Borrar el historial?",
+  "historyClearConfirmBody": "Todas las estimaciones guardadas se eliminarán de este dispositivo.",
+  "historyCancel": "Cancelar",
+  "historyClear": "Borrar",
+  "historyDeleted": "Estimación eliminada"
 }

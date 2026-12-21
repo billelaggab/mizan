@@ -36,7 +36,7 @@ Aplicación Android gratuita (con anuncios) para estimar las facturas de electri
 - [x] **Paso 3:** Sistema de diseño (Modern UI · Material 3 · Modo oscuro · fuentes árabe/latina)
 - [x] **Paso 4:** Motor de cálculo (electricidad · gas) con pruebas unitarias
 - [x] **Paso 5:** Pantallas de entrada y resultados
-- [ ] **Paso 6:** Historial y almacenamiento local
+- [x] **Paso 6:** Historial y almacenamiento local
 - [ ] **Paso 7:** Gráficos
 - [ ] **Paso 8:** Anuncios (AdMob) + consentimiento (UMP)
 - [ ] **Paso 9:** Cumplimiento de Google Play (privacidad · permisos · ficha de la tienda)
@@ -88,6 +88,15 @@ Alcance: electricidad de baja tensión (`54M`, `54NM` progresivas; `51M`, `51NM`
 
 Las pruebas de widgets, formato y análisis de números están en `test/calculator_ui_test.dart`, `test/calculator_data_test.dart` y `test/number_input_test.dart`.
 
+## Historial y almacenamiento local
+
+Cada cálculo correcto se guarda automáticamente en un historial sin conexión almacenado en `SharedPreferences` (clave `calculator.history`, del más reciente al más antiguo, máximo 50 entradas). La pantalla de inicio muestra las tres últimas estimaciones con un botón *Ver todo* que abre la pantalla de historial; al tocar una tarjeta se vuelve a abrir el desglose completo del resultado.
+
+- Las entradas guardan todos los datos de la factura (modo, tarifas, kWh/franjas/PMD, volumen/th/PCS del gas, uso, wilaya, tipo de municipio, forma de pago) y una marca de tiempo UTC; el resultado se recalcula con el mismo motor determinista al abrirse, por lo que las estimaciones guardadas y las nuevas siempre coinciden.
+- La pantalla de historial permite eliminar una entrada y borrar todas tras un diálogo de confirmación; las entradas corruptas o antiguas se omiten sin perder el resto del historial.
+- Las etiquetas, fechas y diálogos están localizados en los cinco idiomas; las marcas de tiempo usan los nombres de mes de la configuración regional con dígitos latinos.
+- Pruebas: `test/history_test.dart` (serialización, controlador, persistencia, límite, corrupción) y `test/history_ui_test.dart` (guardar, reabrir, eliminar, borrar, persistencia tras reinicio, árabe RTL).
+
 ## Estructura del proyecto
 
 ```
@@ -101,7 +110,7 @@ lib/
 │   ├── widgets/           # Widgets compartidos (logo, menú de elección…)
 │   └── app_info.dart      # Metadatos de la aplicación
 └── features/              # Funcionalidades (una carpeta por función)
-    ├── calculator/        # Motor de facturación (domain/) + interfaz de entrada/resultados (presentation/)
+    ├── calculator/        # Motor de facturación (domain/), historial local (data/) + interfaz de entrada/resultados (presentation/)
     └── home/              # Pantalla de inicio + widgets
 assets/
 └── fonts/                 # Cairo, Tajawal, Alyamama + licencias OFL

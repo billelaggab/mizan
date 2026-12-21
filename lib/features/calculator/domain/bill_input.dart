@@ -112,7 +112,11 @@ abstract final class AlgeriaZones {
 
 /// Billing location: support zone and housing-tax class of the commune.
 class BillingLocation {
-  const BillingLocation({required this.zone, required this.isChefLieu});
+  const BillingLocation({
+    required this.zone,
+    required this.isChefLieu,
+    this.wilayaCode,
+  });
 
   /// Builds a location from a wilaya code.
   ///
@@ -129,6 +133,7 @@ class BillingLocation {
       isChefLieu:
           AlgeriaZones.alwaysChefLieuWilayas.contains(code) ||
           communeIsChefLieu,
+      wilayaCode: code,
     );
   }
 
@@ -138,6 +143,9 @@ class BillingLocation {
   /// Whether the commune has the higher housing-tax rate (chef-lieu de daïra,
   /// or any commune of Alger, Annaba, Constantine and Oran).
   final bool isChefLieu;
+
+  /// Two-digit wilaya code when the location was built from a wilaya.
+  final String? wilayaCode;
 }
 
 /// Electricity consumption input.

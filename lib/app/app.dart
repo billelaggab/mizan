@@ -11,6 +11,8 @@ import '../core/theme/font_controller.dart';
 import '../core/theme/font_scope.dart';
 import '../core/theme/theme_controller.dart';
 import '../core/theme/theme_scope.dart';
+import '../features/calculator/data/history_controller.dart';
+import '../features/calculator/data/history_scope.dart';
 import '../features/home/home_page.dart';
 
 /// Root widget of the Mizan application.
@@ -21,6 +23,7 @@ class MizanApp extends StatefulWidget {
     this.localeController,
     this.themeController,
     this.fontController,
+    this.historyController,
   });
 
   /// Persistent storage used to remember the user's settings.
@@ -30,6 +33,7 @@ class MizanApp extends StatefulWidget {
   final LocaleController? localeController;
   final ThemeController? themeController;
   final FontController? fontController;
+  final HistoryController? historyController;
 
   @override
   State<MizanApp> createState() => _MizanAppState();
@@ -47,6 +51,10 @@ class _MizanAppState extends State<MizanApp> {
   late final FontController _fontController =
       widget.fontController ?? FontController(preferences: widget.preferences);
 
+  late final HistoryController _historyController =
+      widget.historyController ??
+      HistoryController(preferences: widget.preferences);
+
   @override
   void dispose() {
     // Only dispose the controllers we created ourselves.
@@ -59,37 +67,43 @@ class _MizanAppState extends State<MizanApp> {
     if (widget.fontController == null) {
       _fontController.dispose();
     }
+    if (widget.historyController == null) {
+      _historyController.dispose();
+    }
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return LocaleScope(
-      controller: _localeController,
-      child: ThemeScope(
-        controller: _themeController,
-        child: FontScope(
-          controller: _fontController,
-          child: ListenableBuilder(
-            listenable: Listenable.merge(<Listenable>[
-              _localeController,
-              _themeController,
-              _fontController,
-            ]),
-            builder: (BuildContext context, Widget? _) {
-              return MaterialApp(
-                debugShowCheckedModeBanner: false,
-                onGenerateTitle: (BuildContext context) =>
-                    AppLocalizations.of(context).appName,
-                locale: _localeController.value,
-                supportedLocales: kSupportedLocales,
-                localizationsDelegates: kLocalizationDelegates,
-                theme: AppTheme.light(_fontController.value),
-                darkTheme: AppTheme.dark(_fontController.value),
-                themeMode: _themeController.value,
-                home: const HomePage(),
-              );
-            },
+    return HistoryScope(
+      controller: _historyController,
+      child: LocaleScope(
+        controller: _localeController,
+        child: ThemeScope(
+          controller: _themeController,
+          child: FontScope(
+            controller: _fontController,
+            child: ListenableBuilder(
+              listenable: Listenable.merge(<Listenable>[
+                _localeController,
+                _themeController,
+                _fontController,
+              ]),
+              builder: (BuildContext context, Widget? _) {
+                return MaterialApp(
+                  debugShowCheckedModeBanner: false,
+                  onGenerateTitle: (BuildContext context) =>
+                      AppLocalizations.of(context).appName,
+                  locale: _localeController.value,
+                  supportedLocales: kSupportedLocales,
+                  localizationsDelegates: kLocalizationDelegates,
+                  theme: AppTheme.light(_fontController.value),
+                  darkTheme: AppTheme.dark(_fontController.value),
+                  themeMode: _themeController.value,
+                  home: const HomePage(),
+                );
+              },
+            ),
           ),
         ),
       ),

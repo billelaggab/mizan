@@ -36,7 +36,7 @@ Kostenlose (werbefinanzierte) Android-App zur Schätzung von Strom-, Gas- und Wa
 - [x] **Schritt 3:** Designsystem (Modern UI · Material 3 · Dunkelmodus · arabische/lateinische Schriften)
 - [x] **Schritt 4:** Berechnungs-Engine (Strom · Gas) mit Unit-Tests
 - [x] **Schritt 5:** Eingabe- und Ergebnisbildschirme
-- [ ] **Schritt 6:** Verlauf und lokale Speicherung
+- [x] **Schritt 6:** Verlauf und lokale Speicherung
 - [ ] **Schritt 7:** Diagramme
 - [ ] **Schritt 8:** Werbung (AdMob) + Einwilligung (UMP)
 - [ ] **Schritt 9:** Google-Play-Konformität (Datenschutz · Berechtigungen · Store-Eintrag)
@@ -88,6 +88,15 @@ Umfang: Niederspannungsstrom (`54M`, `54NM` gestaffelt; `51M`, `51NM`, `52M`, `5
 
 Widget-, Formatter- und Zahlenparser-Tests liegen in `test/calculator_ui_test.dart`, `test/calculator_data_test.dart` und `test/number_input_test.dart`.
 
+## Verlauf und lokale Speicherung
+
+Jede erfolgreiche Berechnung wird automatisch in einem Offline-Verlauf in `SharedPreferences` gespeichert (Schlüssel `calculator.history`, neueste zuerst, höchstens 50 Einträge). Der Startbildschirm zeigt die drei letzten Schätzungen mit einer Schaltfläche *Alle anzeigen*, die den Verlaufsbildschirm öffnet; ein Tippen auf eine Karte öffnet wieder die vollständige Ergebnisaufschlüsselung.
+
+- Einträge speichern alle Rechnungsdaten (Modus, Tarife, kWh/Zeitfenster/PMD, Gasvolumen/th/PCS, Nutzung, Wilaya, Gemeindetyp, Zahlungsart) sowie einen UTC-Zeitstempel; das Ergebnis wird beim Öffnen mit derselben deterministischen Engine neu berechnet, sodass gespeicherte und neue Schätzungen stets übereinstimmen.
+- Der Verlaufsbildschirm unterstützt das Löschen eines Eintrags und nach Bestätigungsdialog das Leeren des gesamten Verlaufs; beschädigte oder veraltete Einträge werden übersprungen, ohne den restlichen Verlauf zu verlieren.
+- Beschriftungen, Datumsangaben und Dialoge sind in allen fünf Sprachen lokalisiert; Zeitstempel verwenden die Monatsnamen der Locale mit lateinischen Ziffern.
+- Tests: `test/history_test.dart` (Serialisierung, Controller, Persistenz, Obergrenze, Beschädigung) und `test/history_ui_test.dart` (Speichern, Wiederöffnen, Löschen, Leeren, Persistenz nach Neustart, arabisches RTL).
+
 ## Projektstruktur
 
 ```
@@ -101,7 +110,7 @@ lib/
 │   ├── widgets/           # Gemeinsame Widgets (Logo, Auswahlmenü…)
 │   └── app_info.dart      # App-Metadaten
 └── features/              # Funktionen (ein Ordner pro Funktion)
-    ├── calculator/        # Abrechnungs-Engine (domain/) + Eingabe-/Ergebnis-UI (presentation/)
+    ├── calculator/        # Abrechnungs-Engine (domain/), lokaler Verlauf (data/) + Eingabe-/Ergebnis-UI (presentation/)
     └── home/              # Startbildschirm + Widgets
 assets/
 └── fonts/                 # Cairo, Tajawal, Alyamama + OFL-Lizenzen

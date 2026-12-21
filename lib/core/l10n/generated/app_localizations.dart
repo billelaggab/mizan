@@ -799,6 +799,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value} th/day'**
   String perDayTh(String value);
+
+  /// Title of the saved estimates history screen.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historyTitle;
+
+  /// Section title above the recent estimates on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent estimates'**
+  String get historyRecent;
+
+  /// Button opening the full estimate history.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get historyViewAll;
+
+  /// Heading shown when the bill history is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved estimates yet'**
+  String get historyEmptyTitle;
+
+  /// Body text shown when the bill history is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Every bill you calculate is saved here on your device.'**
+  String get historyEmptyBody;
+
+  /// Tooltip and label for deleting one saved estimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get historyDelete;
+
+  /// Action that clears the whole saved history.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get historyClearAll;
+
+  /// Title of the confirmation dialog before clearing the history.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history?'**
+  String get historyClearConfirmTitle;
+
+  /// Body of the confirmation dialog before clearing the history.
+  ///
+  /// In en, this message translates to:
+  /// **'All saved estimates will be removed from this device.'**
+  String get historyClearConfirmBody;
+
+  /// Button that dismisses the clear-history dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get historyCancel;
+
+  /// Button that confirms clearing the history.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get historyClear;
+
+  /// Snackbar message shown after deleting a saved estimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate deleted'**
+  String get historyDeleted;
 }
 
 class _AppLocalizationsDelegate

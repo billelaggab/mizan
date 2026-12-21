@@ -36,7 +36,7 @@ Application Android gratuite (soutenue par la publicité) pour estimer les factu
 - [x] **Étape 3 :** Système de design (Modern UI · Material 3 · Mode sombre · polices arabe/latin)
 - [x] **Étape 4 :** Moteur de calcul (électricité · gaz) avec tests unitaires
 - [x] **Étape 5 :** Écrans de saisie et de résultats
-- [ ] **Étape 6 :** Historique et stockage local
+- [x] **Étape 6 :** Historique et stockage local
 - [ ] **Étape 7 :** Graphiques
 - [ ] **Étape 8 :** Publicités (AdMob) + consentement (UMP)
 - [ ] **Étape 9 :** Conformité Google Play (confidentialité · autorisations · fiche Play)
@@ -88,6 +88,15 @@ Périmètre : électricité basse tension (`54M`, `54NM` progressifs ; `51M`, `5
 
 Les tests de widgets, de formatage et d'analyse des nombres se trouvent dans `test/calculator_ui_test.dart`, `test/calculator_data_test.dart` et `test/number_input_test.dart`.
 
+## Historique et stockage local
+
+Chaque calcul réussi est enregistré automatiquement dans un historique hors ligne stocké dans `SharedPreferences` (clé `calculator.history`, du plus récent au plus ancien, 50 entrées maximum). L'accueil affiche les trois dernières estimations avec un bouton *Tout voir* qui ouvre l'écran d'historique ; toucher une carte rouvre le détail complet du résultat.
+
+- Les entrées conservent toutes les données de la facture (mode, tarifs, kWh/plages/PMD, volume/th/PCS du gaz, usage, wilaya, type de commune, mode de paiement) et un horodatage UTC ; le résultat est recalculé avec le même moteur déterministe à l'ouverture, si bien que les estimations enregistrées et nouvelles coïncident toujours.
+- L'écran d'historique permet de supprimer une entrée et de tout effacer après confirmation ; les entrées corrompues ou obsolètes sont ignorées sans perdre le reste de l'historique.
+- Les libellés, dates et dialogues sont localisés dans les cinq langues ; les horodatages utilisent les noms de mois de la locale avec des chiffres latins.
+- Tests : `test/history_test.dart` (sérialisation, contrôleur, persistance, plafond, corruption) et `test/history_ui_test.dart` (enregistrement, réouverture, suppression, effacement, persistance après redémarrage, arabe RTL).
+
 ## Structure du projet
 
 ```
@@ -101,7 +110,7 @@ lib/
 │   ├── widgets/           # Widgets partagés (logo, menu de choix…)
 │   └── app_info.dart      # Métadonnées de l'application
 └── features/              # Fonctionnalités (un dossier par fonctionnalité)
-    ├── calculator/        # Moteur de facturation (domain/) + interface saisie/résultats (presentation/)
+    ├── calculator/        # Moteur de facturation (domain/), historique local (data/) + interface saisie/résultats (presentation/)
     └── home/              # Écran d'accueil + widgets
 assets/
 └── fonts/                 # Cairo, Tajawal, Alyamama + licences OFL

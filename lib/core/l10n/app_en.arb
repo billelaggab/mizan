@@ -493,5 +493,53 @@
         "example": "10.5"
       }
     }
+  },
+  "historyTitle": "History",
+  "@historyTitle": {
+    "description": "Title of the saved estimates history screen."
+  },
+  "historyRecent": "Recent estimates",
+  "@historyRecent": {
+    "description": "Section title above the recent estimates on the home screen."
+  },
+  "historyViewAll": "View all",
+  "@historyViewAll": {
+    "description": "Button opening the full estimate history."
+  },
+  "historyEmptyTitle": "No saved estimates yet",
+  "@historyEmptyTitle": {
+    "description": "Heading shown when the bill history is empty."
+  },
+  "historyEmptyBody": "Every bill you calculate is saved here on your device.",
+  "@historyEmptyBody": {
+    "description": "Body text shown when the bill history is empty."
+  },
+  "historyDelete": "Delete",
+  "@historyDelete": {
+    "description": "Tooltip and label for deleting one saved estimate."
+  },
+  "historyClearAll": "Clear all",
+  "@historyClearAll": {
+    "description": "Action that clears the whole saved history."
+  },
+  "historyClearConfirmTitle": "Clear history?",
+  "@historyClearConfirmTitle": {
+    "description": "Title of the confirmation dialog before clearing the history."
+  },
+  "historyClearConfirmBody": "All saved estimates will be removed from this device.",
+  "@historyClearConfirmBody": {
+    "description": "Body of the confirmation dialog before clearing the history."
+  },
+  "historyCancel": "Cancel",
+  "@historyCancel": {
+    "description": "Button that dismisses the clear-history dialog."
+  },
+  "historyClear": "Clear",
+  "@historyClear": {
+    "description": "Button that confirms clearing the history."
+  },
+  "historyDeleted": "Estimate deleted",
+  "@historyDeleted": {
+    "description": "Snackbar message shown after deleting a saved estimate."
   }
 }

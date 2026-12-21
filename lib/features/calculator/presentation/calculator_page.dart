@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../data/history_controller.dart';
+import '../data/history_scope.dart';
 import '../domain/bill_calculator.dart';
 import '../domain/bill_input.dart';
 import '../domain/bill_result.dart';
@@ -199,7 +201,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
     );
   }
 
-  void _calculate() {
+  Future<void> _calculate() async {
     final AppLocalizations l10n = AppLocalizations.of(context);
     FocusScope.of(context).unfocus();
 
@@ -211,7 +213,13 @@ class _CalculatorPageState extends State<CalculatorPage> {
       return;
     }
 
-    final BillResult result = BillCalculator.calculate(_buildInput());
+    final BillInput input = _buildInput();
+    final BillResult result = BillCalculator.calculate(input);
+    final HistoryController history = HistoryScope.read(context);
+    await history.add(input);
+    if (!mounted) {
+      return;
+    }
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (BuildContext context) =>

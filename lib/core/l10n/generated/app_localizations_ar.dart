@@ -372,4 +372,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String perDayTh(String value) {
     return '$value ث.ح/يوم';
   }
+
+  @override
+  String get historyTitle => 'السجل';
+
+  @override
+  String get historyRecent => 'آخر التقديرات';
+
+  @override
+  String get historyViewAll => 'عرض الكل';
+
+  @override
+  String get historyEmptyTitle => 'لا توجد تقديرات محفوظة بعد';
+
+  @override
+  String get historyEmptyBody => 'يُحفظ هنا على جهازك كل حساب تقوم به.';
+
+  @override
+  String get historyDelete => 'حذف';
+
+  @override
+  String get historyClearAll => 'حذف الكل';
+
+  @override
+  String get historyClearConfirmTitle => 'حذف السجل؟';
+
+  @override
+  String get historyClearConfirmBody =>
+      'ستُحذف جميع التقديرات المحفوظة من هذا الجهاز.';
+
+  @override
+  String get historyCancel => 'إلغاء';
+
+  @override
+  String get historyClear => 'حذف';
+
+  @override
+  String get historyDeleted => 'تم حذف التقدير';
 }

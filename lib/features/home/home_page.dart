@@ -14,8 +14,15 @@ import '../../core/theme/theme_controller.dart';
 import '../../core/theme/theme_scope.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/choice_menu_button.dart';
+import '../calculator/data/history_controller.dart';
+import '../calculator/data/history_scope.dart';
+import '../calculator/domain/bill_calculator.dart';
+import '../calculator/domain/bill_history_entry.dart';
 import '../calculator/domain/tariffs.dart';
 import '../calculator/presentation/calculator_page.dart';
+import '../calculator/presentation/calculator_result_page.dart';
+import '../calculator/presentation/history_page.dart';
+import '../calculator/presentation/widgets/history_card.dart';
 import 'widgets/hero_banner.dart';
 import 'widgets/service_card.dart';
 
@@ -32,6 +39,10 @@ class HomePage extends StatelessWidget {
     final LocaleController localeController = LocaleScope.of(context);
     final ThemeController themeController = ThemeScope.of(context);
     final FontController fontController = FontScope.of(context);
+    final HistoryController historyController = HistoryScope.of(context);
+    final List<BillHistoryEntry> recentHistory = historyController.entries
+        .take(3)
+        .toList();
 
     final List<_ServiceSpec> services = <_ServiceSpec>[
       _ServiceSpec(
@@ -174,6 +185,38 @@ class HomePage extends StatelessWidget {
                 const SizedBox(height: AppSpacing.md),
                 _ServiceGrid(services: services),
                 const SizedBox(height: AppSpacing.xl),
+                Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: Text(
+                        l10n.historyRecent,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                    ),
+                    if (historyController.entries.isNotEmpty)
+                      TextButton(
+                        onPressed: () => _openHistory(context),
+                        child: Text(l10n.historyViewAll),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.md),
+                if (recentHistory.isEmpty)
+                  _EmptyHistoryCard(
+                    title: l10n.historyEmptyTitle,
+                    body: l10n.historyEmptyBody,
+                  )
+                else
+                  for (final BillHistoryEntry entry in recentHistory)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                      child: HistoryCard(
+                        key: ValueKey<String>('recent-${entry.id}'),
+                        entry: entry,
+                        onTap: () => _openHistoryResult(context, entry),
+                      ),
+                    ),
+                const SizedBox(height: AppSpacing.xl),
                 _DisclaimerCard(text: l10n.disclaimerShort),
                 const SizedBox(height: AppSpacing.lg),
                 Center(
@@ -182,6 +225,71 @@ class HomePage extends StatelessWidget {
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: theme.colorScheme.outline,
                     ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _openHistory(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) => const HistoryPage(),
+      ),
+    );
+  }
+
+  void _openHistoryResult(BuildContext context, BillHistoryEntry entry) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) => CalculatorResultPage(
+          result: BillCalculator.calculate(entry.input),
+        ),
+      ),
+    );
+  }
+}
+
+/// Compact placeholder shown on the home screen before the first estimate.
+class _EmptyHistoryCard extends StatelessWidget {
+  const _EmptyHistoryCard({required this.title, required this.body});
+
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerLow,
+        borderRadius: AppRadius.card,
+        border: Border.all(color: theme.colorScheme.outlineVariant),
+      ),
+      child: Row(
+        children: <Widget>[
+          Icon(
+            Icons.history_rounded,
+            color: theme.colorScheme.onSurfaceVariant,
+            size: 22,
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(title, style: theme.textTheme.titleSmall),
+                const SizedBox(height: 2),
+                Text(
+                  body,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
               ],
