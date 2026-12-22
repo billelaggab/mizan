@@ -40,7 +40,7 @@ Application Android gratuite (soutenue par la publicité) pour estimer les factu
 - [x] **Étape 7 :** Graphiques
 - [x] **Étape 8 :** Publicités (AdMob) + consentement (UMP)
 - [x] **Étape 9 :** Conformité Google Play (confidentialité · autorisations · fiche Play)
-- [ ] **Étape 10 :** Build final (AAB) et QA
+- [x] **Étape 10 :** Build final (AAB) et QA
 
 ## Développement
 
@@ -116,6 +116,14 @@ L'application est gratuite grâce aux bannières Google AdMob, conditionnées au
 - **Options de confidentialité :** lorsque UMP l'exige, un bouton localisé *Options de confidentialité* apparaît sur l'accueil (au-dessus de la bannière) et rouvre le formulaire d'options de confidentialité.
 - **Configuration :** les identifiants de test officiels de Google sont utilisés par défaut (bannière `ca-app-pub-3940256099942544/9214589741`, ID d'application `ca-app-pub-3940256099942544~3347511713`). Pour une version de production, définissez la bannière avec `--dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-.../...` et ajoutez `admobAppId=ca-app-pub-...~...` dans `android/gradle.properties` ; le manifeste lit `${admobAppId}`. Pour les tests de consentement : `--dart-define=ADMOB_CONSENT_DEBUG_GEOGRAPHY=eea|us|other` et `--dart-define=ADMOB_CONSENT_TEST_DEVICE_IDS=<hashed-id,...>`.
 - Tests : `test/ads_test.dart` (identifiants de test, filtrage par consentement, gestion des erreurs, actualisation du formulaire, sécurité à la destruction) et `test/ads_ui_test.dart` (initialisation au démarrage, visibilité/action des options de confidentialité, arabe RTL, refus du consentement, échec de bannière sur l'accueil et les résultats).
+
+## Build de version et QA
+
+La version `1.0.0+1` (versionName `1.0.0`, versionCode `1`) est prête pour Play Console une fois les identifiants AdMob de production et le keystore d'upload fournis.
+
+- **Signature :** `android/app/build.gradle.kts` lit `android/key.properties` (`keyAlias`, `keyPassword`, `storeFile`, `storePassword`) lorsqu'il existe et signe les builds release avec le keystore d'upload ; sinon, les builds release locaux utilisent la signature debug pour les tests QA uniquement. `android/key.properties`, `*.jks` et `*.keystore` sont ignorés par Git. Activez Play App Signing.
+- **Build :** ajoutez `admobAppId=ca-app-pub-...~...` dans vos propriétés Gradle utilisateur, puis lancez `flutter build appbundle --release --dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-.../...`. Sortie : `build/app/outputs/bundle/release/app-release.aab`.
+- **Vérification :** `flutter analyze` sans remarque, 167 tests réussis (`flutter test`), et un AAB release signé construit et vérifié localement (package `com.dzair.mizan`, versionName `1.0.0`, versionCode `1`, minSdk 24, targetSdk 36, libellé `Mizan`, uniquement des autorisations normales). Les étapes de QA manuelle sur appareil sont dans `docs/play/release-checklist.md`.
 
 ## Conformité Google Play et confidentialité
 

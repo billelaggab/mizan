@@ -40,7 +40,7 @@
 - [x] **الخطوة 7:** الرسوم البيانية
 - [x] **الخطوة 8:** الإعلانات (AdMob) + الموافقة (UMP)
 - [x] **الخطوة 9:** توافق Google Play (الخصوصية · الأذونات · وصف المتجر)
-- [ ] **الخطوة 10:** بناء الإصدار النهائي (AAB) واختبارات QA
+- [x] **الخطوة 10:** بناء الإصدار النهائي (AAB) واختبارات QA
 
 ## التطوير
 
@@ -116,6 +116,14 @@ flutter test
 - **خيارات الخصوصية:** عندما تشترطها UMP يظهر زر «خيارات الخصوصية» المحلي في الشاشة الرئيسية (فوق البانر) ويعيد فتح نموذج خيارات الخصوصية.
 - **الإعداد:** تُستعمل معرّفات Google التجريبية الرسمية افتراضياً (البانر `ca-app-pub-3940256099942544/9214589741` ومعرّف التطبيق `ca-app-pub-3940256099942544~3347511713`). للإصدار الإنتاجي عيّن البانر عبر `--dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-.../...` وأضف `admobAppId=ca-app-pub-...~...` في `android/gradle.properties`؛ إذ يقرأ المانيفست `${admobAppId}`. لاختبار الموافقة يمكن استعمال `--dart-define=ADMOB_CONSENT_DEBUG_GEOGRAPHY=eea|us|other` و`--dart-define=ADMOB_CONSENT_TEST_DEVICE_IDS=<hashed-id,...>`.
 - الاختبارات: `test/ads_test.dart` (المعرّفات التجريبية، بوابة الموافقة، معالجة الأخطاء، تحديث خيارات الخصوصية، أمان التخلص) و`test/ads_ui_test.dart` (تهيئة التشغيل، ظهور/ضغط خيارات الخصوصية، العربية RTL، رفض الموافقة، فشل البانر في الرئيسية والنتائج).
+
+## بناء الإصدار واختبارات QA
+
+الإصدار `1.0.0+1` (versionName `1.0.0` وversionCode `1`) جاهز للرفع إلى Play Console بعد توفير معرّفات AdMob الإنتاجية ومفتاح الرفع.
+
+- **التوقيع:** يقرأ `android/app/build.gradle.kts` الملف `android/key.properties` (`keyAlias` و`keyPassword` و`storeFile` و`storePassword`) عند وجوده ويوقّع إصدارات release بمفتاح الرفع؛ ودونه يعود البناء المحلي إلى توقيع debug لأغراض QA فقط. الملفات `android/key.properties` و`*.jks` و`*.keystore` مستثناة من Git. فعّل Play App Signing.
+- **البناء:** ضع `admobAppId=ca-app-pub-...~...` في خصائص Gradle على مستوى المستخدم ثم نفّذ `flutter build appbundle --release --dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-.../...`. الناتج: `build/app/outputs/bundle/release/app-release.aab`.
+- **التحقق:** `flutter analyze` دون ملاحظات، ونجاح 167 اختباراً (`flutter test`)، وبناء AAB موقّع والتحقق منه محلياً (الحزمة `com.dzair.mizan`، versionName `1.0.0`، versionCode `1`، minSdk 24، targetSdk 36، الاسم `Mizan`، أذونات عادية فقط). خطوات الفحص اليدوي على الجهاز في `docs/play/release-checklist.md`.
 
 ## الامتثال لمتجر Google Play والخصوصية
 

@@ -177,6 +177,8 @@ void main() {
         'Feature graphic',
         'screenshots',
         'App icon',
+        'Alyamama',
+        'feature_graphic_ar_1024x500.png',
       ]) {
         expect(readme, contains(token), reason: 'Missing "$token"');
       }
@@ -210,6 +212,11 @@ void main() {
       expectPng('docs/play/store-listing/assets/play_icon_512.png', 512, 512);
       expectPng(
         'docs/play/store-listing/assets/feature_graphic_1024x500.png',
+        1024,
+        500,
+      );
+      expectPng(
+        'docs/play/store-listing/assets/feature_graphic_ar_1024x500.png',
         1024,
         500,
       );

@@ -40,7 +40,7 @@ Aplicación Android gratuita (con anuncios) para estimar las facturas de electri
 - [x] **Paso 7:** Gráficos
 - [x] **Paso 8:** Anuncios (AdMob) + consentimiento (UMP)
 - [x] **Paso 9:** Cumplimiento de Google Play (privacidad · permisos · ficha de la tienda)
-- [ ] **Paso 10:** Compilación final (AAB) y QA
+- [x] **Paso 10:** Compilación final (AAB) y QA
 
 ## Desarrollo
 
@@ -116,6 +116,14 @@ La app es gratuita gracias a los banners de Google AdMob, condicionados al flujo
 - **Opciones de privacidad:** cuando UMP lo exige, aparece en la pantalla de inicio (sobre el banner) un botón localizado *Opciones de privacidad* que reabre el formulario de opciones de privacidad.
 - **Configuración:** por defecto se usan los IDs de prueba oficiales de Google (banner `ca-app-pub-3940256099942544/9214589741`, ID de app `ca-app-pub-3940256099942544~3347511713`). Para una versión de producción define el banner con `--dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-.../...` y añade `admobAppId=ca-app-pub-...~...` en `android/gradle.properties`; el manifiesto lee `${admobAppId}`. Para pruebas de consentimiento: `--dart-define=ADMOB_CONSENT_DEBUG_GEOGRAPHY=eea|us|other` y `--dart-define=ADMOB_CONSENT_TEST_DEVICE_IDS=<hashed-id,...>`.
 - Pruebas: `test/ads_test.dart` (IDs de prueba, control por consentimiento, manejo de errores, actualización del formulario de privacidad, seguridad al liberar) y `test/ads_ui_test.dart` (inicialización al arranque, visibilidad/acción de opciones de privacidad, árabe RTL, consentimiento denegado, fallo de banner en inicio y resultados).
+
+## Compilación de lanzamiento y QA
+
+La versión `1.0.0+1` (versionName `1.0.0`, versionCode `1`) está lista para Play Console una vez proporcionados los ID de AdMob de producción y el almacén de claves de carga.
+
+- **Firma:** `android/app/build.gradle.kts` lee `android/key.properties` (`keyAlias`, `keyPassword`, `storeFile`, `storePassword`) cuando existe y firma las builds release con la clave de carga; sin él, las builds release locales usan la firma de depuración solo para QA. `android/key.properties`, `*.jks` y `*.keystore` están ignorados por Git. Activa Play App Signing.
+- **Compilación:** añade `admobAppId=ca-app-pub-...~...` a tus propiedades de Gradle de usuario y ejecuta `flutter build appbundle --release --dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-.../...`. Salida: `build/app/outputs/bundle/release/app-release.aab`.
+- **Verificación:** `flutter analyze` sin avisos, 167 pruebas superadas (`flutter test`), y un AAB release firmado compilado y verificado localmente (paquete `com.dzair.mizan`, versionName `1.0.0`, versionCode `1`, minSdk 24, targetSdk 36, etiqueta `Mizan`, solo permisos normales). Los pasos de QA manual en dispositivo están en `docs/play/release-checklist.md`.
 
 ## Cumplimiento de Google Play y privacidad
 

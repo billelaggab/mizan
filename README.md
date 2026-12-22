@@ -40,7 +40,7 @@ A free (ad-supported) Android app to estimate electricity, gas and water bills *
 - [x] **Step 7:** Charts
 - [x] **Step 8:** Ads (AdMob) + consent (UMP)
 - [x] **Step 9:** Google Play compliance (privacy · permissions · store listing)
-- [ ] **Step 10:** Final release build (AAB) and QA
+- [x] **Step 10:** Final release build (AAB) and QA
 
 ## Development
 
@@ -123,6 +123,14 @@ The app is free thanks to Google AdMob banner ads, gated by Google's User Messag
 - **Privacy options:** when UMP requires it, a localized *Privacy options* button appears on the home screen (above the banner) and reopens the privacy options form.
 - **Configuration:** Google's official test IDs are used by default (banner `ca-app-pub-3940256099942544/9214589741`, app ID `ca-app-pub-3940256099942544~3347511713`). For a production release set the banner with `--dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-.../...` and add `admobAppId=ca-app-pub-...~...` to `android/gradle.properties`; the manifest reads `${admobAppId}`. For consent QA, `--dart-define=ADMOB_CONSENT_DEBUG_GEOGRAPHY=eea|us|other` and `--dart-define=ADMOB_CONSENT_TEST_DEVICE_IDS=<hashed-id,...>` configure UMP debug settings.
 - Tests: `test/ads_test.dart` (test IDs, consent gating, failure handling, privacy form refresh, dispose safety) and `test/ads_ui_test.dart` (startup init, privacy options visibility/tap, Arabic RTL, denied consent, banner failure on home and results).
+
+## Release build and QA
+
+Version `1.0.0+1` (versionName `1.0.0`, versionCode `1`) is ready for Play Console once production AdMob IDs and the upload keystore are supplied.
+
+- **Signing:** `android/app/build.gradle.kts` reads `android/key.properties` (`keyAlias`, `keyPassword`, `storeFile`, `storePassword`) when present and signs release builds with the upload keystore; without it, release builds fall back to debug signing for local QA only. `android/key.properties`, `*.jks` and `*.keystore` are git-ignored. Enroll in Play App Signing.
+- **Build:** set `admobAppId=ca-app-pub-...~...` in your user-level Gradle properties, then run `flutter build appbundle --release --dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-.../...`. Output: `build/app/outputs/bundle/release/app-release.aab`.
+- **Verification:** `flutter analyze` reports no issues, 167 tests pass (`flutter test`), and a signed release AAB was built and verified locally (package `com.dzair.mizan`, versionName `1.0.0`, versionCode `1`, minSdk 24, targetSdk 36, label `Mizan`, only normal permissions). Manual on-device QA steps are in `docs/play/release-checklist.md`.
 
 ## Play compliance and privacy
 
