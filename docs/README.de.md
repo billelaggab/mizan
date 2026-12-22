@@ -1,5 +1,7 @@
 # Mizan · ميزان
 
+![Mizan — intelligenter Rechnungsrechner](play/store-listing/assets/feature_graphic_1024x500.png)
+
 Kostenlose (werbefinanzierte) Android-App zur Schätzung von Strom-, Gas- und Wasserrechnungen **bevor die offizielle Rechnung eintrifft**, mit Diagrammen und monatlicher Ausgabenverfolgung. Entwickelt mit Flutter.
 
 **Übersetzungen:** [English](../README.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [Español](README.es.md)

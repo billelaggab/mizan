@@ -235,6 +235,37 @@ void main() {
         );
       });
     });
+
+    test(
+      'README banners embed the store feature graphic in every language',
+      () {
+        const Map<String, String> readmes = <String, String>{
+          'README.md':
+              'docs/play/store-listing/assets/feature_graphic_1024x500.png',
+          'docs/README.ar.md':
+              'play/store-listing/assets/feature_graphic_ar_1024x500.png',
+          'docs/README.fr.md':
+              'play/store-listing/assets/feature_graphic_1024x500.png',
+          'docs/README.es.md':
+              'play/store-listing/assets/feature_graphic_1024x500.png',
+          'docs/README.de.md':
+              'play/store-listing/assets/feature_graphic_1024x500.png',
+        };
+        readmes.forEach((String path, String image) {
+          final String readme = _read(path);
+          final RegExpMatch? match = RegExp(r'!\[[^\]]*\]\(([^)]+)\)')
+              .firstMatch(readme);
+          expect(match, isNotNull, reason: '$path has no embedded image');
+          expect(match!.group(1), image, reason: '$path must embed $image');
+          final String asset = path.startsWith('docs/') ? 'docs/$image' : image;
+          expect(
+            File(asset).existsSync(),
+            isTrue,
+            reason: 'Missing ${File(asset).path}',
+          );
+        });
+      },
+    );
   });
 
   group('Play Console documentation', () {

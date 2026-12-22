@@ -1,5 +1,7 @@
 # Mizan · ميزان
 
+![Mizan — smart utility bill calculator](docs/play/store-listing/assets/feature_graphic_1024x500.png)
+
 A free (ad-supported) Android app to estimate electricity, gas and water bills **before the official invoice arrives**, with charts and monthly expense tracking. Built with Flutter.
 
 **Translations:** [العربية](docs/README.ar.md) · [Français](docs/README.fr.md) · [Español](docs/README.es.md) · [Deutsch](docs/README.de.md)
