@@ -33,7 +33,15 @@ Generated and committed in [`assets/`](assets/); the Android launcher icons (`mi
 - [x] **App icon**: [`assets/play_icon_512.png`](assets/play_icon_512.png) — `512 × 512` 24-bit PNG, full-bleed emerald gradient with the white balance glyph (Play applies its own mask; the legacy launcher icons use the same mark with rounded corners). Upload it in Play Console → **Main store listing → App icon**.
 - [x] **Feature graphic (English)**: [`assets/feature_graphic_1024x500.png`](assets/feature_graphic_1024x500.png) — `1024 × 500` 24-bit PNG (no transparency), drawn with the bundled **Alyamama** font: brand name **Mizan**, tagline, `FREE • OFFLINE • 5 LANGUAGES` and the estimates-only disclaimer; no badges, ratings, store logos or misleading claims. Upload it in **Feature graphic**.
 - [x] **Feature graphic (Arabic)**: [`assets/feature_graphic_ar_1024x500.png`](assets/feature_graphic_ar_1024x500.png) — `1024 × 500` 24-bit PNG, right-to-left composition in **Alyamama**: **ميزان**، «حاسبة الفواتير الذكية»، «مجاني • بدون إنترنت • 5 لغات» وتنبيه «تقدير فقط — ليست فاتورة رسمية». Use it for the Arabic store listing where localized graphics are supported (otherwise keep the English graphic as the shared asset).
-- [ ] **Phone screenshots**: 2–8 PNG/JPG, 16:9 or 9:16, each side between 320 px and 3840 px (1080 × 2400 recommended). Suggested set: home in Arabic, electricity result breakdown, gas input, history, charts, privacy policy. Show the real UI without fake device frames or added claims.
+- [x] **Phone screenshots**: 8 PNG files (24-bit RGB, 1080 × 2340, ~20:9 within Play's ≤ 2.3:1 phone limit), Arabic UI in the **Alyamama** font, captured on a Redmi Note 8 (Android 11) from the release build `1.0.0+1` with production AdMob IDs. Real UI only, no device frames or added claims. Files live in [`assets/screenshots/`](assets/screenshots/):
+  1. [`phone_01_home_ar.png`](assets/screenshots/phone_01_home_ar.png) — home with hero banner, calculator cards and recent estimates
+  2. [`phone_02_calculator_ar.png`](assets/screenshots/phone_02_calculator_ar.png) — electricity tariff and consumption input
+  3. [`phone_03_electricity_result_ar.png`](assets/screenshots/phone_03_electricity_result_ar.png) — electricity estimate with progressive brackets and taxes
+  4. [`phone_04_gas_input_ar.png`](assets/screenshots/phone_04_gas_input_ar.png) — gas volume and PCS input
+  5. [`phone_05_gas_result_ar.png`](assets/screenshots/phone_05_gas_result_ar.png) — gas estimate breakdown
+  6. [`phone_06_history_ar.png`](assets/screenshots/phone_06_history_ar.png) — saved estimates history
+  7. [`phone_07_charts_ar.png`](assets/screenshots/phone_07_charts_ar.png) — monthly spending chart and energy mix
+  8. [`phone_08_privacy_ar.png`](assets/screenshots/phone_08_privacy_ar.png) — in-app privacy policy
 - [ ] **7-inch and 10-inch tablet screenshots** (recommended): 2–8 landscape/portrait screenshots if tablet layouts are supported; the app is responsive and tested on narrow phones.
 - [ ] **Optional promotional video**: a 30-second YouTube link if available (not required).
 
