@@ -21,7 +21,7 @@ Kostenlose (werbefinanzierte) Android-App zur Schätzung von Strom-, Gas- und Wa
 | **Paketname** | `com.dzair.mizan` |
 | **Aktuelle Version** | 1.0.0+1 |
 | **Sprachen** | العربية (Hauptsprache, RTL) · English · Français · Español · Deutsch |
-| **Lizenz** | Proprietär — alle Rechte vorbehalten |
+| **Lizenz** | [Apache-Lizenz 2.0](../LICENSE) |
 
 ## Geplante Funktionen
 
@@ -140,6 +140,12 @@ Die Unterlagen für die Google-Play-Einreichung liegen in `docs/play/`; die geho
 - **Play-Console-Antworten:** `docs/play/data-safety.md` (Datentypen von Google Mobile Ads, Zwecke, Verschlüsselung), `docs/play/app-content.md` (Werbung, Zugriff, Altersfreigabe, Zielgruppe 13+, Werbe-ID, Unabhängigkeit) und `docs/play/store-listing/` (Titel, Kurz-/Langbeschreibung und Versionshinweise in `en`, `ar`, `fr`, `es`, `de`, innerhalb der Play-Grenzen und mit dem Hinweis „nur Schätzung“).
 - **Release-Checkliste:** `docs/play/release-checklist.md` behandelt das Hosten der Erklärung, den Austausch der AdMob-Test-IDs gegen Produktions-IDs (`admobAppId` in Gradle + `--dart-define=ADMOB_ANDROID_BANNER_ID=...`), die Signierung mit dem Upload-Schlüssel, den Bau und die Prüfung des AAB, QA und die Veröffentlichung.
 - **Schutztests:** `test/privacy_policy_ui_test.dart` (Offline-Erklärung, arabisches RTL, schmale Bildschirme in allen Sprachen) und `test/play_compliance_test.dart` (gehostete Erklärung stimmt mit ARB-Texten überein, Längenlimits des Store-Eintrags, Pflichtangaben, Manifest-Berechtigungen, Scan auf verbotene Marken).
+
+## Lizenz
+
+Das Projekt steht unter der [Apache-Lizenz 2.0](../LICENSE).
+Copyright 2026 Billel Aggab. Siehe [NOTICE](../NOTICE) für Attributionen und Hinweise zu Drittkomponenten.
+Die mitgelieferten Schriften bleiben unter der SIL Open Font License 1.1 (siehe `assets/fonts/licenses/`).
 
 ## Projektstruktur
 

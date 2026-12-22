@@ -21,7 +21,7 @@ Application Android gratuite (soutenue par la publicité) pour estimer les factu
 | **Nom du package** | `com.dzair.mizan` |
 | **Version actuelle** | 1.0.0+1 |
 | **Langues** | العربية (principale, RTL) · English · Français · Español · Deutsch |
-| **Licence** | Propriétaire — tous droits réservés |
+| **Licence** | [Licence Apache 2.0](../LICENSE) |
 
 ## Fonctionnalités prévues
 
@@ -140,6 +140,12 @@ Les éléments de soumission Google Play se trouvent dans `docs/play/` ; la poli
 - **Réponses Play Console :** `docs/play/data-safety.md` (types de données Google Mobile Ads, finalités, chiffrement), `docs/play/app-content.md` (publicités, accès, classement, public cible 13+, identifiant publicitaire, indépendance) et `docs/play/store-listing/` (titres, descriptions courtes/longues et notes de version en `en`, `ar`, `fr`, `es`, `de`, dans les limites Play et avec la mention estimation uniquement).
 - **Liste de contrôle de version :** `docs/play/release-checklist.md` couvre l'hébergement de la politique, le remplacement des identifiants AdMob de test par ceux de production (`admobAppId` côté Gradle + `--dart-define=ADMOB_ANDROID_BANNER_ID=...`), la signature avec la clé d'upload, la compilation et la vérification de l'AAB, les tests QA et le déploiement.
 - **Tests de garde :** `test/privacy_policy_ui_test.dart` (politique hors ligne, arabe RTL, écran étroit dans chaque langue) et `test/play_compliance_test.dart` (politique hébergée alignée sur les chaînes ARB, limites de longueur de la fiche, déclarations requises, autorisations du manifeste, scan des marques interdites).
+
+## Licence
+
+Le projet est distribué sous la [licence Apache 2.0](../LICENSE).
+Copyright 2026 Billel Aggab. Voir [NOTICE](../NOTICE) pour les attributions et les mentions des tiers.
+Les polices intégrées restent sous SIL Open Font License 1.1 (voir `assets/fonts/licenses/`).
 
 ## Structure du projet
 

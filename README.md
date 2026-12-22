@@ -21,7 +21,7 @@ A free (ad-supported) Android app to estimate electricity, gas and water bills *
 | **Package name** | `com.dzair.mizan` |
 | **Current version** | 1.0.0+1 |
 | **Languages** | العربية (primary, RTL) · English · Français · Español · Deutsch |
-| **License** | Proprietary — all rights reserved |
+| **License** | [Apache License 2.0](LICENSE) |
 
 ## Planned features
 
@@ -147,6 +147,12 @@ Google Play submission material lives in `docs/play/`; the hosted policy is `doc
 - **Play Console answers:** `docs/play/data-safety.md` (Google Mobile Ads data types, purposes, encryption), `docs/play/app-content.md` (ads, app access, content rating, target audience 13+, advertising ID, independence) and `docs/play/store-listing/` (titles, short/full descriptions and release notes in `en`, `ar`, `fr`, `es`, `de`, all within Play length limits and carrying the estimates-only disclaimer).
 - **Release checklist:** `docs/play/release-checklist.md` covers hosting the policy, replacing test AdMob IDs with production IDs (`admobAppId` Gradle property + `--dart-define=ADMOB_ANDROID_BANNER_ID=...`), upload-keystore signing, building and verifying the AAB, QA and rollout.
 - **Guardrail tests:** `test/privacy_policy_ui_test.dart` (offline policy, Arabic RTL, narrow layout in every language) and `test/play_compliance_test.dart` (hosted policy matches ARB strings, listing length limits, required declarations, manifest permissions, forbidden-brand scan).
+
+## License
+
+The project is licensed under the [Apache License, Version 2.0](LICENSE).
+Copyright 2026 Billel Aggab. See [NOTICE](NOTICE) for attribution and third-party notices.
+Bundled fonts remain under the SIL Open Font License 1.1 (see `assets/fonts/licenses/`).
 
 ## Project structure
 

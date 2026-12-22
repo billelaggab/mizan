@@ -21,7 +21,7 @@ Aplicación Android gratuita (con anuncios) para estimar las facturas de electri
 | **Nombre del paquete** | `com.dzair.mizan` |
 | **Versión actual** | 1.0.0+1 |
 | **Idiomas** | العربية (principal, RTL) · English · Français · Español · Deutsch |
-| **Licencia** | Propietaria — todos los derechos reservados |
+| **Licencia** | [Licencia Apache 2.0](../LICENSE) |
 
 ## Funciones previstas
 
@@ -140,6 +140,12 @@ El material de envío a Google Play está en `docs/play/`; la política alojada 
 - **Respuestas de Play Console:** `docs/play/data-safety.md` (tipos de datos de Google Mobile Ads, finalidades, cifrado), `docs/play/app-content.md` (anuncios, acceso, clasificación, público 13+, ID de publicidad, independencia) y `docs/play/store-listing/` (títulos, descripciones corta/larga y notas de versión en `en`, `ar`, `fr`, `es`, `de`, dentro de los límites de Play y con el aviso de solo estimación).
 - **Lista de verificación de lanzamiento:** `docs/play/release-checklist.md` cubre el alojamiento de la política, la sustitución de los ID de prueba de AdMob por los de producción (`admobAppId` en Gradle + `--dart-define=ADMOB_ANDROID_BANNER_ID=...`), la firma con la clave de carga, la compilación y verificación del AAB, las pruebas de calidad y el despliegue.
 - **Pruebas de control:** `test/privacy_policy_ui_test.dart` (política sin conexión, árabe RTL, pantalla estrecha en todos los idiomas) y `test/play_compliance_test.dart` (la política alojada coincide con las cadenas ARB, límites de longitud de la ficha, declaraciones obligatorias, permisos del manifiesto, escaneo de marcas prohibidas).
+
+## Licencia
+
+El proyecto se distribuye bajo la [Licencia Apache 2.0](../LICENSE).
+Copyright 2026 Billel Aggab. Consulta [NOTICE](../NOTICE) para las atribuciones y avisos de terceros.
+Las fuentes integradas siguen bajo SIL Open Font License 1.1 (ver `assets/fonts/licenses/`).
 
 ## Estructura del proyecto
 
