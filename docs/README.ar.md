@@ -1,10 +1,14 @@
-# ميزان · Mizan
+<div align="center">
 
-![ميزان — حاسبة الفواتير الذكية](play/store-listing/assets/feature_graphic_ar_1024x500.png)
+# ميزان · Mizan
 
 تطبيق أندرويد مجاني (مدعوم بإعلانات) لحساب فواتير الكهرباء والغاز والمياه **قبل وصول الفاتورة الرسمية**، مع رسوم بيانية وتتبّع المصاريف الشهرية. مبني بـ Flutter.
 
 **الترجمات:** [English](../README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md)
+
+![ميزان — حاسبة الفواتير الذكية](play/store-listing/assets/feature_graphic_ar_1024x500.png)
+
+</div>
 
 ---
 

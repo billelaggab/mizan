@@ -1,10 +1,14 @@
-# Mizan · ميزان
+<div align="center">
 
-![Mizan — calculadora inteligente de facturas](play/store-listing/assets/feature_graphic_1024x500.png)
+# Mizan · ميزان
 
 Aplicación Android gratuita (con anuncios) para estimar las facturas de electricidad, gas y agua **antes de recibir la factura oficial**, con gráficos y seguimiento de gastos mensuales. Desarrollada con Flutter.
 
 **Traducciones:** [English](../README.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+
+![Mizan — calculadora inteligente de facturas](play/store-listing/assets/feature_graphic_1024x500.png)
+
+</div>
 
 ---
 
