@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mizan · ميزان — حاسبة الفواتير الذكية</title>
+  <meta name="description" content="ميزان تطبيق أندرويد مجاني يعمل دون اتصال لتقدير فواتير الكهرباء والغاز في الجزائر، مع سجل محلي ورسوم بيانية بخمس لغات.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mizan · ميزان — حاسبة الفواتير الذكية">
+  <meta property="og:description" content="تقدير كهرباء وغاز، سجل محلي، ورسوم بيانية — تطبيق أندرويد مستقل ومجاني.">
+  <meta property="og:image" content="https://billelaggab.github.io/mizan/play/store-listing/assets/feature_graphic_1024x500.png">
+  <link rel="icon" type="image/png" href="play/store-listing/assets/play_icon_512.png">
+  <style>
+    :root {
+      --bg: #f6faf8;
+      --surface: #ffffff;
+      --text: #12241e;
+      --muted: #4c5f58;
+      --brand: #0e7a5a;
+      --brand-strong: #0a5e45;
+      --border: #cfe2da;
+      --callout: #e8f4ef;
+      --shadow: 0 18px 45px rgba(14, 122, 90, 0.16);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1512;
+        --surface: #12201b;
+        --text: #e7f2ed;
+        --muted: #a9c0b7;
+        --brand: #58c8a2;
+        --brand-strong: #7ad9b8;
+        --border: #244037;
+        --callout: #153027;
+        --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", "Noto Sans", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--brand); }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1rem;
+    }
+    header .wrap, main, footer {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    header .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: var(--brand);
+      font-weight: 800;
+      font-size: 1.08rem;
+    }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.9rem;
+      margin-inline-start: auto;
+      font-size: 0.95rem;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.15rem 0;
+      border-bottom: 2px solid transparent;
+    }
+    nav a:hover, nav a:focus { border-bottom-color: var(--brand); }
+    main { padding: 1.25rem 1rem 1rem; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(180px, 0.75fr);
+      align-items: center;
+      gap: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .pill {
+      display: inline-block;
+      background: var(--callout);
+      color: var(--brand);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.2rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0.75rem 0 0.5rem;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      line-height: 1.3;
+      color: var(--brand);
+    }
+    .lead {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 0.65rem 1rem;
+      font-weight: 700;
+    }
+    .btn.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      .btn.primary { color: #07271e; }
+    }
+    .btn:hover, .btn:focus { filter: brightness(1.05); }
+    .hero-art {
+      justify-self: center;
+      width: min(100%, 230px);
+      height: auto;
+      border-radius: 26px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    section { margin-top: 2rem; }
+    h2 {
+      font-size: 1.35rem;
+      margin: 0 0 0.85rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.1rem 1.2rem;
+    }
+    .card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+      color: var(--brand);
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .disclaimer {
+      background: var(--callout);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem 1.25rem;
+      font-size: 0.93rem;
+    }
+    .disclaimer p { margin: 0.35rem 0; }
+    .english {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.2rem 1.4rem;
+      text-align: left;
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+    .english h2 { color: var(--text); }
+    .english p { margin: 0.45rem 0; }
+    footer {
+      padding: 1.5rem 1rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+    footer p { margin: 0.25rem 0; }
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 1.35rem;
+        gap: 1.4rem;
+      }
+      .hero-art { order: -1; width: min(70%, 210px); }
+      nav { margin-inline-start: 0; }
+      .english { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Mizan home">
+        <img src="play/store-listing/assets/play_icon_512.png" width="34" height="34" alt="">
+        <span>Mizan · ميزان</span>
+      </a>
+      <nav aria-label="التنقل">
+        <a href="#features">المزايا</a>
+        <a href="privacy-policy.html">سياسة الخصوصية</a>
+        <a href="#english" lang="en" dir="ltr">English</a>
+        <a href="https://github.com/billelaggab/mizan">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="pill">تطبيق أندرويد · مجاني · تقديرات دون اتصال</span>
+        <h1>قدّر فاتورتك قبل وصولها</h1>
+        <p class="lead">
+          ميزان تطبيق مستقل لتقدير فواتير الكهرباء والغاز في الجزائر: شرائح التعريفة، الرسوم والضرائب،
+          سجل محلي للتقديرات، ورسوم بيانية للمصاريف — بخمس لغات وبخطوط عربية أنيقة.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/billelaggab/mizan">المستودع على GitHub</a>
+          <a class="btn" href="privacy-policy.html">سياسة الخصوصية</a>
+        </div>
+      </div>
+      <img class="hero-art" src="play/store-listing/assets/screenshots/phone_01_home_ar.png"
+           width="1080" height="2340"
+           alt="لقطة من الشاشة الرئيسية لتطبيق ميزان باللغة العربية">
+    </section>
+
+    <section id="features">
+      <h2>ماذا يقدّم ميزان؟</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>حاسبات الكهرباء والغاز</h3>
+          <p>تقديرات للتعريفات التدريجية والمزدوجة والشرائح الزمنية، والغاز بالحجم أو الوحدة الحرارية أو قراءة العداد.</p>
+        </article>
+        <article class="card">
+          <h3>تفاصيل شفافة</h3>
+          <p>عرض كل شريحة وسعرها، الرسم الثابت، الرسوم والضرائب، والمجموع التقديري للدفع مع المتوسط الشهري.</p>
+        </article>
+        <article class="card">
+          <h3>سجل ورسوم بيانية</h3>
+          <p>حفظ آخر 50 تقديرًا على جهازك، وإعادة فتحها أو حذفها، مع رسم للمصاريف الشهرية وتوزيع الطاقة.</p>
+        </article>
+        <article class="card">
+          <h3>خمس لغات ومظهر مرن</h3>
+          <p>العربية والإنجليزية والفرنسية والإسبانية والألمانية، مع الوضع الفاتح والداكن وثلاثة خطوط مضمّنة.</p>
+        </article>
+        <article class="card">
+          <h3>خصوصية أولًا</h3>
+          <p>لا حسابات ولا خوادم للمطوّر؛ بياناتك المحلية تبقى على جهازك، والإعلانات تظهر وفق موافقة الخصوصية.</p>
+        </article>
+        <article class="card">
+          <h3>مفتوح المصدر</h3>
+          <p>الكود المصدري متاح على GitHub بموجب رخصة Apache 2.0، مع توثيق كامل لسياسات Google Play.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="disclaimer" role="note">
+      <p><strong>تنبيه:</strong> ميزان أداة تقدير مستقلة، وليست فاتورة رسمية، ولا ترتبط بأي جهة حكومية أو مزوّد خدمة ولا تحظى بتأييدها. النتائج تقديرية للاسترشاد فقط.</p>
+      <p lang="en" dir="ltr"><strong>Disclaimer:</strong> Mizan is an independent estimation tool. It is not an official invoice and is not affiliated with, endorsed by, or connected to any government body or utility provider.</p>
+    </section>
+
+    <section id="english" class="english" lang="en" dir="ltr">
+      <h2>Mizan in English</h2>
+      <p>Mizan is a free, ad-supported Android app that estimates electricity and gas bills in Algeria. It runs calculations offline, saves up to 50 estimates locally and charts spending by month and energy source.</p>
+      <p>Source code, release notes and contribution guidelines are available on <a href="https://github.com/billelaggab/mizan">GitHub</a> under the <a href="https://github.com/billelaggab/mizan/blob/main/LICENSE">Apache License 2.0</a>.</p>
+      <p>Read the <a href="privacy-policy.html">privacy policy</a> · <a href="https://github.com/billelaggab/mizan/issues">issue tracker</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Billel Aggab · <a href="https://github.com/billelaggab/mizan/blob/main/LICENSE">Apache License 2.0</a></p>
+    <p><a href="privacy-policy.html">Privacy policy</a> · <a href="https://github.com/billelaggab/mizan">GitHub</a> · <a href="https://github.com/billelaggab/mizan/issues">Issues</a></p>
+  </footer>
+</body>
+</html>

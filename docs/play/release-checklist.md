@@ -58,10 +58,10 @@ The AdMob app ID is read by Gradle from `admobAppId` in `android/gradle.properti
 
 ### Verify the artifact
 
-- [ ] `unzip -l build/app/outputs/bundle/release/app-release.aab` shows `base/manifest/AndroidManifest.xml` and native Google Mobile Ads libraries.
-- [ ] Using `bundletool dump manifest --bundle=build/app/outputs/bundle/release/app-release.aab` (or installing through an internal-testing track): package `com.dzair.mizan`, `versionName 1.0.0`, `versionCode 1`, `minSdk 24`, `targetSdk 36`, label `Mizan`, production AdMob app ID, no test AdMob IDs.
-- [ ] Permissions match [permissions.md](permissions.md) — only normal permissions; no dangerous runtime permissions.
-- [ ] Build is signed with the upload key (not debug) when `android/key.properties` is present.
+- [x] `unzip -l build/app/outputs/bundle/release/app-release.aab` shows `base/manifest/AndroidManifest.xml` and native Google Mobile Ads libraries.
+- [x] Using `bundletool dump manifest --bundle=build/app/outputs/bundle/release/app-release.aab` (or installing through an internal-testing track): package `com.dzair.mizan`, `versionName 1.0.0`, `versionCode 1`, `minSdk 24`, `targetSdk 36`, label `Mizan`, production AdMob app ID, no test AdMob IDs.
+- [x] Permissions match [permissions.md](permissions.md) — only normal permissions; no dangerous runtime permissions.
+- [x] Build is signed with the upload key (not debug) when `android/key.properties` is present.
 - [ ] Install the AAB through Play Console **Internal testing** (or `bundletool build-apks --local-testing` + `adb install-multiple`) and run the QA pass below.
 
 ## 5. Release QA pass

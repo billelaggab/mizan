@@ -1,0 +1,97 @@
+name: Bug report
+description: Report a reproducible problem with the Mizan Android app
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Mizan. Please do not include signing keys, keystore passwords, AdMob account details or other secrets.
+
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Shown at the bottom of the home screen (for example 1.0.0).
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      placeholder: "Redmi Note 8, Android 11"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: App language
+      options:
+        - العربية
+        - English
+        - Français
+        - Español
+        - Deutsch
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Home screen
+        - Electricity calculator
+        - Gas calculator
+        - Combined bill
+        - History
+        - Charts
+        - Privacy policy, consent or ads
+        - Language, theme or font
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. See ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or logs
+      description: Remove any personal information before attaching.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This report is about the app and not a request for an official bill.
+          required: true

@@ -8,6 +8,12 @@ A free (ad-supported) Android app to estimate electricity, gas and water bills *
 
 ![Mizan — smart utility bill calculator](docs/play/store-listing/assets/feature_graphic_1024x500.png)
 
+[![CI](https://github.com/billelaggab/mizan/actions/workflows/ci.yml/badge.svg)](https://github.com/billelaggab/mizan/actions/workflows/ci.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Flutter 3.50](https://img.shields.io/badge/Flutter-3.50.1-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+
+**Links:** [Website](https://billelaggab.github.io/mizan/) · [Privacy policy](https://billelaggab.github.io/mizan/privacy-policy.html) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Issues](https://github.com/billelaggab/mizan/issues)
+
 </div>
 
 ---
@@ -136,7 +142,7 @@ Version `1.0.0+1` (versionName `1.0.0`, versionCode `1`) is ready for Play Conso
 
 - **Signing:** `android/app/build.gradle.kts` reads `android/key.properties` (`keyAlias`, `keyPassword`, `storeFile`, `storePassword`) when present and signs release builds with the upload keystore; without it, release builds fall back to debug signing for local QA only. `android/key.properties`, `*.jks` and `*.keystore` are git-ignored. Enroll in Play App Signing.
 - **Build:** set `admobAppId=ca-app-pub-...~...` in your user-level Gradle properties, then run `flutter build appbundle --release --dart-define=ADMOB_ANDROID_BANNER_ID=ca-app-pub-.../...`. Output: `build/app/outputs/bundle/release/app-release.aab`.
-- **Verification:** `flutter analyze` reports no issues, 167 tests pass (`flutter test`), and a signed release AAB was built and verified locally (package `com.dzair.mizan`, versionName `1.0.0`, versionCode `1`, minSdk 24, targetSdk 36, label `Mizan`, only normal permissions). Manual on-device QA steps are in `docs/play/release-checklist.md`.
+- **Verification:** `flutter analyze` reports no issues, 168 tests pass (`flutter test`), and a signed release AAB was built and verified locally (package `com.dzair.mizan`, versionName `1.0.0`, versionCode `1`, minSdk 24, targetSdk 36, label `Mizan`, only normal permissions). Manual on-device QA steps are in `docs/play/release-checklist.md`.
 
 ## Play compliance and privacy
 

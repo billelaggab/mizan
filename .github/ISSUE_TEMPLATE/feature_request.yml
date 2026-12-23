@@ -1,0 +1,57 @@
+name: Feature request
+description: Suggest an improvement or a new calculator for Mizan
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Mizan is an independent estimates-only tool. Ideas for calculators, accessibility, localization and offline features are welcome.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Electricity calculator
+        - Gas calculator
+        - Combined bill
+        - Water or salary calculator
+        - History or charts
+        - Language, theme or fonts
+        - Privacy, consent or ads
+        - Repository, docs or tooling
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What would you like to solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behaviour or interface you have in mind.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This request keeps the app independent and estimates-only.
+          required: true
