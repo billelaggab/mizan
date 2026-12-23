@@ -3,300 +3,1952 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>Mizan · ميزان — حاسبة الفواتير الذكية</title>
-  <meta name="description" content="ميزان تطبيق أندرويد مجاني يعمل دون اتصال لتقدير فواتير الكهرباء والغاز في الجزائر، مع سجل محلي ورسوم بيانية بخمس لغات.">
+  <meta name="color-scheme" content="light">
+  <title>ميزان · Mizan — حاسبة الفواتير الذكية</title>
+  <meta name="description" content="ميزان تطبيق أندرويد مجاني ومستقل لتقدير فواتير الكهرباء والغاز في الجزائر: شرائح واضحة، رسوم وضرائب مفصّلة، سجل محلي، ورسوم بيانية بخمس لغات.">
+  <meta name="theme-color" content="#05231b">
+  <link rel="canonical" href="https://billelaggab.github.io/mizan/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Mizan · ميزان — حاسبة الفواتير الذكية">
-  <meta property="og:description" content="تقدير كهرباء وغاز، سجل محلي، ورسوم بيانية — تطبيق أندرويد مستقل ومجاني.">
+  <meta property="og:title" content="ميزان · Mizan — اعرف فاتورتك قبل أن تصلك">
+  <meta property="og:description" content="تقدير كهرباء وغاز بتفصيل واضح، دون اتصال وبخمس لغات.">
   <meta property="og:image" content="https://billelaggab.github.io/mizan/play/store-listing/assets/feature_graphic_1024x500.png">
+  <meta property="og:locale" content="ar_DZ">
+  <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="play/store-listing/assets/play_icon_512.png">
+  <link rel="preload" href="assets/fonts/Alyamama-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/Alyamama-Bold.ttf" as="font" type="font/ttf" crossorigin>
   <style>
+    @font-face {
+      font-family: "Alyamama";
+      src: url("assets/fonts/Alyamama-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Alyamama";
+      src: url("assets/fonts/Alyamama-SemiBold.ttf") format("truetype");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Alyamama";
+      src: url("assets/fonts/Alyamama-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
-      --bg: #f6faf8;
-      --surface: #ffffff;
-      --text: #12241e;
-      --muted: #4c5f58;
-      --brand: #0e7a5a;
-      --brand-strong: #0a5e45;
-      --border: #cfe2da;
-      --callout: #e8f4ef;
-      --shadow: 0 18px 45px rgba(14, 122, 90, 0.16);
+      --forest-950: #05231b;
+      --forest-900: #073126;
+      --forest-800: #0a4534;
+      --emerald: #0e7a5a;
+      --emerald-deep: #0a5f46;
+      --mint-50: #f4faf7;
+      --mint-100: #e7f5ef;
+      --mint-200: #cfe9dd;
+      --mint-300: #9ed9c0;
+      --mint-400: #6fd0ae;
+      --ink: #0e2c22;
+      --muted: #506b61;
+      --paper: #fcfffd;
+      --amber: #f3b63f;
+      --amber-soft: #fff3d9;
+      --amber-ink: #6b4307;
+      --coral: #e86c4b;
+      --line: #d5e9e0;
+      --radius-lg: 2rem;
+      --radius-md: 1.35rem;
+      --shadow-soft: 0 24px 60px rgba(5, 35, 27, 0.13);
+      --shell: 1180px;
+      --font: "Alyamama", "Segoe UI", Tahoma, sans-serif;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b1512;
-        --surface: #12201b;
-        --text: #e7f2ed;
-        --muted: #a9c0b7;
-        --brand: #58c8a2;
-        --brand-strong: #7ad9b8;
-        --border: #244037;
-        --callout: #153027;
-        --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
-      }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+    }
+
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", "Noto Sans", sans-serif;
-      line-height: 1.7;
+      background: var(--mint-50);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    a { color: var(--brand); }
-    header {
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 4px;
+      border-radius: 0.35rem;
+    }
+
+    ::selection {
+      background: var(--mint-300);
+      color: var(--forest-950);
+    }
+
+    .skip-link {
+      position: fixed;
+      inset-block-start: -100px;
+      inset-inline-start: 1rem;
+      z-index: 100;
+      background: var(--amber);
+      color: var(--forest-950);
+      padding: 0.65rem 1rem;
+      border-radius: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      inset-block-start: 1rem;
+    }
+
+    .shell {
+      width: min(100% - clamp(2rem, 6vw, 4rem), var(--shell));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
       position: sticky;
-      top: 0;
-      z-index: 2;
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.7rem 1rem;
+      inset-block-start: 0;
+      z-index: 60;
+      background: rgba(5, 35, 27, 0.9);
+      border-bottom: 1px solid rgba(158, 217, 192, 0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
-    header .wrap, main, footer {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-    header .wrap {
+
+    .header-inner {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem 1rem;
+      gap: 1rem;
+      min-height: 4.2rem;
     }
+
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.65rem;
+      color: #ffffff;
       text-decoration: none;
-      color: var(--brand);
-      font-weight: 800;
-      font-size: 1.08rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+      flex-shrink: 0;
     }
-    .brand img { width: 34px; height: 34px; border-radius: 9px; }
-    nav {
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 0.7rem;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+
+    .site-nav {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem 0.9rem;
-      margin-inline-start: auto;
-      font-size: 0.95rem;
-    }
-    nav a {
-      color: var(--text);
-      text-decoration: none;
-      padding: 0.15rem 0;
-      border-bottom: 2px solid transparent;
-    }
-    nav a:hover, nav a:focus { border-bottom-color: var(--brand); }
-    main { padding: 1.25rem 1rem 1rem; }
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(180px, 0.75fr);
       align-items: center;
-      gap: 2rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 2rem;
-      box-shadow: var(--shadow);
+      gap: 0.35rem 1.25rem;
+      margin-inline-start: auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
+      padding-block: 0.4rem;
     }
-    .pill {
-      display: inline-block;
-      background: var(--callout);
-      color: var(--brand);
-      border: 1px solid var(--border);
+
+    .site-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .site-nav a {
+      color: #cbe6da;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding-block: 0.25rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: #ffffff;
+      border-bottom-color: var(--amber);
+    }
+
+    .site-nav .nav-github {
+      color: var(--forest-950);
+      background: var(--mint-300);
+      border: 0;
+      padding: 0.36rem 0.9rem;
       border-radius: 999px;
-      padding: 0.2rem 0.75rem;
-      font-size: 0.85rem;
       font-weight: 700;
     }
-    h1 {
-      margin: 0.75rem 0 0.5rem;
-      font-size: clamp(1.7rem, 4vw, 2.5rem);
-      line-height: 1.3;
-      color: var(--brand);
+
+    .site-nav .nav-github:hover,
+    .site-nav .nav-github:focus-visible {
+      background: #ffffff;
+      color: var(--forest-950);
     }
-    .lead {
-      margin: 0 0 1.25rem;
-      color: var(--muted);
-      font-size: 1.05rem;
+
+    /* Hero */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      color: #edf9f3;
+      background:
+        radial-gradient(620px 440px at 12% 12%, rgba(243, 182, 63, 0.2), transparent 68%),
+        radial-gradient(720px 560px at 88% 92%, rgba(111, 208, 174, 0.2), transparent 68%),
+        linear-gradient(148deg, var(--forest-950) 8%, #08392b 58%, #0b4937 100%);
+      padding-block: clamp(3rem, 6vw, 5.6rem) clamp(4rem, 8vw, 6.4rem);
     }
-    .actions {
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(234, 248, 241, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(234, 248, 241, 0.055) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), transparent 88%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), transparent 88%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: -140px;
+      inset-block-end: -190px;
+      z-index: -1;
+      width: 430px;
+      height: 430px;
+      border-radius: 50%;
+      border: 1px solid rgba(158, 217, 192, 0.15);
+      box-shadow:
+        0 0 0 44px rgba(158, 217, 192, 0.035),
+        0 0 0 96px rgba(158, 217, 192, 0.025);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0;
+      padding: 0.34rem 0.85rem 0.34rem 0.95rem;
+      border: 1px solid rgba(158, 217, 192, 0.25);
+      border-radius: 999px;
+      background: rgba(237, 249, 243, 0.07);
+      color: #cfe9dd;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 0 4px rgba(243, 182, 63, 0.16);
+    }
+
+    .hero h1 {
+      margin: 1.2rem 0 1.15rem;
+      color: #ffffff;
+      font-size: clamp(2.75rem, 6vw, 5.1rem);
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+    }
+
+    .hero h1 span {
+      display: block;
+    }
+
+    .hero .lead {
+      max-width: 50ch;
+      margin: 0 0 1.9rem;
+      color: #c4e2d5;
+      font-size: clamp(1.04rem, 1.5vw, 1.19rem);
+      line-height: 1.95;
+    }
+
+    .hero-actions,
+    .trust-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
+      gap: 0.75rem;
     }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 0.45rem;
+      min-height: 3.05rem;
+      padding: 0.62rem 1.45rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
       text-decoration: none;
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: var(--surface);
-      border-radius: 12px;
-      padding: 0.65rem 1rem;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.4;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: #2a1800;
+      box-shadow: 0 14px 32px rgba(243, 182, 63, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: #ffca62;
+      box-shadow: 0 18px 38px rgba(243, 182, 63, 0.25);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.045);
+      color: #eefaf4;
+      border-color: rgba(207, 233, 221, 0.32);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(207, 233, 221, 0.55);
+    }
+
+    .btn-solid {
+      background: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 14px 30px rgba(14, 122, 90, 0.18);
+    }
+
+    .btn-solid:hover {
+      background: var(--emerald-deep);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(14, 122, 90, 0.28);
+      color: var(--emerald-deep);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--emerald);
+      background: rgba(14, 122, 90, 0.05);
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.45rem;
+      margin: 1.55rem 0 0;
+      padding: 0;
+      list-style: none;
+      color: #b8d9ca;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .hero-points li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .hero-points svg {
+      width: 17px;
+      height: 17px;
+      color: var(--mint-400);
+      flex-shrink: 0;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 590px;
+      padding-block: 1rem 2.4rem;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: min(94%, 440px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 42% 36%, rgba(243, 182, 63, 0.35), rgba(243, 182, 63, 0.08) 48%, transparent 70%);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .phone-frame {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 268px);
+      margin-inline-start: 1.7rem;
+    }
+
+    .phone-shot {
+      width: 100%;
+      height: auto;
+      border-radius: 2rem;
+      border: 1px solid rgba(237, 249, 243, 0.28);
+      box-shadow:
+        0 40px 85px rgba(0, 0, 0, 0.43),
+        0 0 0 7px rgba(255, 255, 255, 0.055);
+    }
+
+    .float-stamp {
+      position: absolute;
+      z-index: 3;
+      top: 12%;
+      inset-inline-end: 2%;
+      padding: 0.28rem 0.78rem;
+      border: 2px solid rgba(243, 182, 63, 0.75);
+      border-radius: 0.65rem;
+      color: var(--amber);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transform: rotate(-7deg);
+      background: rgba(5, 35, 27, 0.45);
+      backdrop-filter: blur(4px);
+    }
+
+    .estimate-slip {
+      position: absolute;
+      z-index: 2;
+      inset-inline-end: -0.35rem;
+      inset-block-end: 0;
+      width: min(74%, 278px);
+      padding: 1.05rem 1.1rem 1.15rem;
+      border-radius: 1.35rem;
+      background: #fffdf7;
+      color: #14342a;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.36);
+      transform: rotate(2.2deg);
+      border: 1px solid rgba(14, 122, 90, 0.12);
+    }
+
+    .slip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #5a7369;
+    }
+
+    .slip-badge {
+      background: var(--mint-100);
+      color: var(--emerald-deep);
+      border-radius: 999px;
+      padding: 0.05rem 0.55rem;
+      font-size: 0.76rem;
       font-weight: 700;
     }
-    .btn.primary {
-      background: var(--brand);
-      border-color: var(--brand);
-      color: #ffffff;
+
+    .slip-total {
+      margin-top: 0.25rem;
+      font-size: 2.05rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--emerald-deep);
+      font-variant-numeric: tabular-nums;
     }
-    @media (prefers-color-scheme: dark) {
-      .btn.primary { color: #07271e; }
+
+    .slip-total small {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #577168;
     }
-    .btn:hover, .btn:focus { filter: brightness(1.05); }
-    .hero-art {
-      justify-self: center;
-      width: min(100%, 230px);
-      height: auto;
-      border-radius: 26px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-    section { margin-top: 2rem; }
-    h2 {
-      font-size: 1.35rem;
-      margin: 0 0 0.85rem;
-    }
-    .grid {
+
+    .slip-lines {
+      list-style: none;
+      margin: 0.7rem 0 0;
+      padding: 0.72rem 0;
+      border-top: 1px dashed #c5d9cf;
+      border-bottom: 1px dashed #c5d9cf;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
+      gap: 0.35rem;
+      font-size: 0.85rem;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.1rem 1.2rem;
+
+    .slip-lines li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: #456157;
     }
-    .card h3 {
-      margin: 0 0 0.35rem;
-      font-size: 1.05rem;
-      color: var(--brand);
+
+    .slip-lines strong {
+      color: #173c30;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
-    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-    .disclaimer {
-      background: var(--callout);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1rem 1.25rem;
+
+    .slip-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 0.65rem 0 0;
+      font-size: 0.76rem;
+      color: #6a8178;
+      font-weight: 600;
+    }
+
+    /* Stats band */
+    .stats {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding-block: 1.35rem;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding-inline: 1.2rem;
+    }
+
+    .stat + .stat {
+      border-inline-start: 1px solid var(--line);
+    }
+
+    .stat strong {
+      font-size: clamp(1.85rem, 3vw, 2.35rem);
+      line-height: 1.1;
+      font-weight: 700;
+      color: var(--emerald);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat span {
+      max-width: 11ch;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    /* Shared section styles */
+    .section {
+      padding-block: clamp(4rem, 8vw, 6.5rem);
+    }
+
+    .section-head {
+      max-width: 700px;
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .section-head h2,
+    .trust-copy h2,
+    .english-copy h2,
+    .screens-head h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4.2vw, 3.15rem);
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: -0.01em;
+    }
+
+    .section-head p {
+      margin: 0.7rem 0 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.9;
+    }
+
+    /* Features bento */
+    .features {
+      padding-block-start: clamp(3.3rem, 7vw, 5.5rem);
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .feature {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      padding: clamp(1.35rem, 2.6vw, 2.05rem);
+    }
+
+    .feature h3 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.35rem, 2vw, 1.7rem);
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .feature p {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.9;
+    }
+
+    .feature-bill {
+      grid-column: span 7;
+      color: #edf9f3;
+      background:
+        radial-gradient(360px 260px at 95% 0%, rgba(243, 182, 63, 0.18), transparent 65%),
+        linear-gradient(155deg, #062a21, #0c4b39);
+      border: 1px solid rgba(207, 233, 221, 0.18);
+    }
+
+    .feature-bill p {
+      color: #b9d9cb;
+    }
+
+    .feature-gas {
+      grid-column: span 5;
+      color: #3b2a13;
+      background:
+        radial-gradient(280px 220px at 100% 0%, rgba(255, 255, 255, 0.65), transparent 70%),
+        #fff4de;
+      border: 1px solid #eed6aa;
+    }
+
+    .feature-gas p {
+      color: #725732;
+    }
+
+    .feature-charts {
+      grid-column: span 5;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+
+    .feature-charts p {
+      color: var(--muted);
+    }
+
+    .feature-lang {
+      grid-column: span 7;
+      background:
+        radial-gradient(320px 220px at 4% 95%, rgba(111, 208, 174, 0.28), transparent 70%),
+        #e5f5ee;
+      border: 1px solid #c4e4d6;
+    }
+
+    .feature-lang p {
+      color: #426357;
+    }
+
+    .bill-lines {
+      display: grid;
+      gap: 0.72rem;
+      margin-top: 1.35rem;
+    }
+
+    .bill-line {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      column-gap: 0.8rem;
+      row-gap: 0.26rem;
+    }
+
+    .bill-line .name {
       font-size: 0.93rem;
+      font-weight: 600;
+      color: #eaf8f1;
     }
-    .disclaimer p { margin: 0.35rem 0; }
-    .english {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.2rem 1.4rem;
-      text-align: left;
-      font-size: 0.96rem;
-      color: var(--muted);
+
+    .bill-line .name small {
+      margin-inline-start: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #94c2af;
+      font-variant-numeric: tabular-nums;
     }
-    .english h2 { color: var(--text); }
-    .english p { margin: 0.45rem 0; }
-    footer {
-      padding: 1.5rem 1rem 2.5rem;
-      color: var(--muted);
+
+    .bill-line .amount {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bill-bar {
+      grid-column: 1 / -1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(237, 249, 243, 0.1);
+      overflow: hidden;
+    }
+
+    .bill-bar i {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      border-radius: inherit;
+      background: linear-gradient(90deg, #f3b63f, #f8d17a);
+    }
+
+    .bill-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.3rem;
+      padding-top: 1.05rem;
+      border-top: 1px dashed rgba(207, 233, 221, 0.3);
+    }
+
+    .bill-summary span {
+      color: #b9d9cb;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .bill-summary strong {
+      color: #ffffff;
+      font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+      font-weight: 700;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gas-switch {
+      display: inline-flex;
+      gap: 0.15rem;
+      margin-top: 1.15rem;
+      padding: 0.25rem;
+      border-radius: 999px;
+      background: #f8e3bd;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .gas-switch span {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      color: #77562a;
+    }
+
+    .gas-switch .active {
+      background: #3a2912;
+      color: #fff8eb;
+    }
+
+    .gas-readout {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.78rem;
+      padding: 0.8rem 0.95rem;
+      border-radius: 1.05rem;
+      background: rgba(255, 253, 248, 0.8);
+      border: 1px solid #efd6a9;
+    }
+
+    .gas-readout strong {
+      color: #3a2912;
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gas-eq {
+      color: #b46a13;
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gas-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.76rem;
+      margin: 0.75rem 0 0;
       font-size: 0.88rem;
+      font-weight: 600;
+      color: #77562a;
+    }
+
+    .gas-total strong {
+      color: #3a2912;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-box {
+      margin-top: 1.1rem;
+      padding: 0.85rem 0.9rem 0.75rem;
+      border-radius: 1.1rem;
+      background: var(--mint-50);
+      border: 1px solid #e0f0e8;
+    }
+
+    .chart-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #648076;
+    }
+
+    .chart-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .chart-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .legend-dot.electricity { background: var(--amber); }
+    .legend-dot.gas { background: var(--coral); }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .chart-months {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      margin-top: 0.15rem;
+      color: #6b857b;
+      font-size: 0.75rem;
+      font-weight: 600;
       text-align: center;
     }
-    footer p { margin: 0.25rem 0; }
-    @media (max-width: 720px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 1.35rem;
-        gap: 1.4rem;
+
+    .lang-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.1rem;
+    }
+
+    .lang-chip {
+      padding: 0.32rem 0.86rem;
+      border-radius: 999px;
+      background: rgba(252, 255, 253, 0.72);
+      border: 1px solid rgba(14, 122, 90, 0.15);
+      color: #1d4a3b;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .lang-chip.primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .lang-notes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 1.1rem;
+    }
+
+    .lang-note {
+      padding: 0.7rem 0.8rem;
+      border-radius: 0.95rem;
+      background: rgba(252, 255, 253, 0.7);
+      border: 1px solid rgba(14, 122, 90, 0.12);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.6;
+      color: #315f50;
+    }
+
+    /* Steps */
+    .steps-section {
+      background: var(--paper);
+      border-block: 1px solid var(--line);
+    }
+
+    .steps-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .steps-intro h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.38;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .steps-intro p {
+      margin: 0.65rem 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: none;
+    }
+
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1.1rem;
+      padding-block: 1.25rem;
+    }
+
+    .step + .step {
+      border-top: 1px solid var(--line);
+    }
+
+    .step-num {
+      display: grid;
+      place-items: center;
+      width: 2.85rem;
+      height: 2.85rem;
+      border-radius: 1rem;
+      background: var(--mint-100);
+      border: 1px solid #bfe1d3;
+      color: var(--emerald);
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step h3 {
+      margin: 0.08rem 0 0.15rem;
+      font-size: 1.24rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.85;
+    }
+
+    /* Screens */
+    .screens {
+      position: relative;
+      overflow: hidden;
+      color: #eaf8f1;
+      background:
+        radial-gradient(560px 400px at 12% 10%, rgba(243, 182, 63, 0.12), transparent 68%),
+        radial-gradient(640px 520px at 90% 90%, rgba(111, 208, 174, 0.14), transparent 68%),
+        linear-gradient(155deg, #06251d, #0a3d2e);
+    }
+
+    .screens-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 0.75rem 2rem;
+      margin-bottom: clamp(1.8rem, 4vw, 2.8rem);
+    }
+
+    .screens-head h2 {
+      color: #ffffff;
+    }
+
+    .screens-head p {
+      max-width: 44ch;
+      margin: 0;
+      color: #b4d6c7;
+      font-size: 1rem;
+    }
+
+    .screen-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1rem, 2.5vw, 1.7rem);
+      align-items: start;
+    }
+
+    .screen-card {
+      margin: 0;
+      text-align: center;
+    }
+
+    .screen-frame {
+      display: block;
+      width: min(100%, 292px);
+      margin-inline: auto;
+      border-radius: 1.75rem;
+      overflow: hidden;
+      border: 1px solid rgba(207, 233, 221, 0.22);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.34);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .screen-frame img {
+      width: 100%;
+      height: auto;
+    }
+
+    .screen-card:nth-child(1) .screen-frame { transform: translateY(0.8rem); }
+    .screen-card:nth-child(3) .screen-frame { transform: translateY(0.8rem); }
+
+    .screen-card:hover .screen-frame {
+      border-color: rgba(243, 182, 63, 0.55);
+      transform: translateY(0) rotate(-1deg);
+    }
+
+    .screen-card figcaption {
+      margin-top: 1.35rem;
+    }
+
+    .screen-card figcaption strong {
+      display: block;
+      color: #ffffff;
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    .screen-card figcaption span {
+      display: block;
+      margin-top: 0.16rem;
+      color: #9cc6b5;
+      font-size: 0.84rem;
+    }
+
+    /* Trust */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    .trust-copy p {
+      margin: 0.85rem 0 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+      line-height: 1.95;
+    }
+
+    .trust-copy .trust-actions {
+      margin-top: 1.65rem;
+    }
+
+    .disclaimer-card {
+      position: relative;
+      padding: 1.6rem 1.65rem;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(240px 190px at 100% 0%, rgba(243, 182, 63, 0.18), transparent 70%),
+        var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .disclaimer-icon {
+      display: grid;
+      place-items: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      margin-bottom: 0.8rem;
+      border-radius: 0.85rem;
+      background: var(--amber-soft);
+      color: var(--amber-ink);
+      border: 1px solid #f2dba9;
+    }
+
+    .disclaimer-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .disclaimer-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.24rem;
+      font-weight: 700;
+    }
+
+    .disclaimer-card p {
+      margin: 0;
+      color: #3e5c51;
+      font-size: 0.94rem;
+      line-height: 1.9;
+    }
+
+    .disclaimer-card .disclaimer-en {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #e1eee7;
+      color: #6d837a;
+      font-size: 0.8rem;
+      line-height: 1.7;
+      text-align: left;
+    }
+
+    /* English */
+    .english-band {
+      background: #ffffff;
+      border-block: 1px solid var(--line);
+      padding-block: clamp(2.8rem, 5vw, 4rem);
+    }
+
+    .english-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: center;
+    }
+
+    .english-copy h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      line-height: 1.35;
+    }
+
+    .english-copy p {
+      margin: 0.55rem 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.85;
+      max-width: 68ch;
+    }
+
+    .english-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    .english-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--mint-50);
+      color: var(--emerald-deep);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .english-links a:hover {
+      border-color: var(--emerald);
+      background: var(--mint-100);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--forest-950);
+      color: #b8d7c9;
+      padding-block: 2.4rem 2rem;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(158, 217, 192, 0.16);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-decoration: none;
+    }
+
+    .footer-brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 0.7rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .footer-links a {
+      color: #cbe6da;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 0.25rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      padding-top: 1.2rem;
+      font-size: 0.82rem;
+      color: #8fb7a6;
+    }
+
+    .footer-bottom p {
+      margin: 0;
+    }
+
+    @media (hover: hover) {
+      .screen-card:hover .screen-frame {
+        transform: translateY(-0.35rem);
       }
-      .hero-art { order: -1; width: min(70%, 210px); }
-      nav { margin-inline-start: 0; }
-      .english { text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy > * {
+        animation: rise 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+
+      .hero-copy > *:nth-child(2) { animation-delay: 0.07s; }
+      .hero-copy > *:nth-child(3) { animation-delay: 0.13s; }
+      .hero-copy > *:nth-child(4) { animation-delay: 0.19s; }
+      .hero-copy > *:nth-child(5) { animation-delay: 0.24s; }
+
+      .hero-visual {
+        animation: rise 0.8s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .hero .lead {
+        max-width: 60ch;
+      }
+
+      .hero-visual {
+        min-height: 540px;
+        margin-top: 0.5rem;
+      }
+
+      .phone-frame {
+        width: min(68vw, 252px);
+        margin-inline-start: 2.2rem;
+      }
+
+      .estimate-slip {
+        inset-inline-end: max(0.5rem, calc(50% - 260px));
+        width: min(62vw, 270px);
+      }
+
+      .float-stamp {
+        inset-inline-end: max(1rem, calc(50% - 280px));
+      }
+
+      .trust-grid,
+      .steps-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .english-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .english-links {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .feature-bill,
+      .feature-lang {
+        grid-column: span 12;
+      }
+
+      .feature-gas,
+      .feature-charts {
+        grid-column: span 6;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.1rem 0;
+      }
+
+      .stat:nth-child(3) {
+        border-inline-start: 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      html {
+        scroll-padding-top: 7.6rem;
+      }
+
+      body {
+        font-size: 16px;
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+        min-height: 0;
+        gap: 0.1rem 0.8rem;
+        padding-block: 0.55rem 0.3rem;
+      }
+
+      .brand {
+        font-size: 1.1rem;
+      }
+
+      .brand img {
+        width: 33px;
+        height: 33px;
+      }
+
+      .site-nav {
+        width: 100%;
+        margin-inline-start: 0;
+        gap: 0.3rem 0.95rem;
+        padding-block: 0.15rem 0.2rem;
+        font-size: 0.88rem;
+        overflow-x: visible;
+        flex-wrap: wrap;
+      }
+
+      .site-nav .nav-optional {
+        display: none;
+      }
+
+      .hero {
+        padding-block-start: 2.6rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.4rem, 12vw, 3.5rem);
+      }
+
+      .hero-visual {
+        min-height: 500px;
+      }
+
+      .phone-frame {
+        width: min(72vw, 236px);
+        margin-inline-start: 1.4rem;
+      }
+
+      .estimate-slip {
+        inset-inline-end: 0;
+        width: min(67vw, 244px);
+        padding: 0.9rem 0.95rem 1rem;
+      }
+
+      .slip-total {
+        font-size: 1.75rem;
+      }
+
+      .float-stamp {
+        inset-inline-end: 0.25rem;
+        top: 7%;
+        font-size: 0.78rem;
+      }
+
+      .feature-gas,
+      .feature-charts {
+        grid-column: span 12;
+      }
+
+      .lang-notes {
+        grid-template-columns: 1fr;
+      }
+
+      .screens-head {
+        align-items: start;
+      }
+
+      .screen-strip {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 0.2rem 0 1.1rem;
+        margin-inline: calc(clamp(1rem, 4vw, 2rem) * -1);
+        padding-inline: clamp(1rem, 4vw, 2rem);
+        scrollbar-width: thin;
+        scrollbar-color: rgba(158, 217, 192, 0.35) transparent;
+      }
+
+      .screen-card {
+        flex: 0 0 min(76vw, 270px);
+        scroll-snap-align: center;
+      }
+
+      .screen-frame {
+        width: 100%;
+      }
+
+      .screen-card:nth-child(1) .screen-frame,
+      .screen-card:nth-child(3) .screen-frame {
+        transform: none;
+      }
+
+      .footer-top {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stat {
+        padding-inline: 0.75rem;
+        gap: 0.55rem;
+      }
+
+      .stat strong {
+        font-size: 1.7rem;
+      }
+
+      .stat span {
+        font-size: 0.78rem;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-actions .btn,
+      .trust-actions .btn {
+        width: 100%;
+      }
+
+      .hero-visual {
+        min-height: 450px;
+      }
+
+      .phone-frame {
+        width: min(70vw, 208px);
+        margin-inline-start: 1rem;
+      }
+
+      .estimate-slip {
+        width: min(64vw, 214px);
+        padding: 0.78rem 0.82rem 0.88rem;
+        border-radius: 1.1rem;
+      }
+
+      .slip-total {
+        font-size: 1.5rem;
+      }
+
+      .slip-lines {
+        font-size: 0.78rem;
+      }
+
+      .slip-foot {
+        font-size: 0.68rem;
+      }
+
+      .bill-summary {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+
+      .feature-lang .lang-chips {
+        gap: 0.38rem;
+      }
+
+      .lang-chip {
+        font-size: 0.79rem;
+        padding: 0.27rem 0.68rem;
+      }
     }
   </style>
 </head>
-<body>
-  <header>
-    <div class="wrap">
-      <a class="brand" href="./" aria-label="Mizan home">
-        <img src="play/store-listing/assets/play_icon_512.png" width="34" height="34" alt="">
-        <span>Mizan · ميزان</span>
+<body id="top">
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="ميزان، الصفحة الرئيسية">
+        <img src="play/store-listing/assets/play_icon_512.png" width="38" height="38" alt="">
+        <span>ميزان</span>
       </a>
-      <nav aria-label="التنقل">
+      <nav class="site-nav" aria-label="روابط الصفحة">
         <a href="#features">المزايا</a>
+        <a class="nav-optional" href="#how">كيف يعمل</a>
+        <a href="#screens">الشاشات</a>
+        <a class="nav-optional" href="#privacy">الخصوصية</a>
         <a href="privacy-policy.html">سياسة الخصوصية</a>
-        <a href="#english" lang="en" dir="ltr">English</a>
-        <a href="https://github.com/billelaggab/mizan">GitHub</a>
+        <a class="nav-optional" href="#english" lang="en" dir="ltr">English</a>
+        <a class="nav-github" href="https://github.com/billelaggab/mizan">GitHub</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
-      <div>
-        <span class="pill">تطبيق أندرويد · مجاني · تقديرات دون اتصال</span>
-        <h1>قدّر فاتورتك قبل وصولها</h1>
-        <p class="lead">
-          ميزان تطبيق مستقل لتقدير فواتير الكهرباء والغاز في الجزائر: شرائح التعريفة، الرسوم والضرائب،
-          سجل محلي للتقديرات، ورسوم بيانية للمصاريف — بخمس لغات وبخطوط عربية أنيقة.
-        </p>
-        <div class="actions">
-          <a class="btn primary" href="https://github.com/billelaggab/mizan">المستودع على GitHub</a>
-          <a class="btn" href="privacy-policy.html">سياسة الخصوصية</a>
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            تطبيق أندرويد مستقل ومجاني
+          </p>
+          <h1>
+            <span>اعرف فاتورتك</span>
+            <span>قبل أن تصلك.</span>
+          </h1>
+          <p class="lead">
+            ميزان يقدّر فاتورة الكهرباء والغاز في الجزائر خطوة بخطوة:
+            الشرائح، الرسوم والضرائب، والمجموع للدفع. يعمل دون اتصال،
+            بخمس لغات، وبخطوط عربية أنيقة.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#features">اكتشف المزايا</a>
+            <a class="btn btn-ghost" href="https://github.com/billelaggab/mizan/releases/tag/v1.0.0">
+              الإصدار 1.0.0 على GitHub
+            </a>
+          </div>
+          <ul class="hero-points" aria-label="مزايا سريعة">
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.2 10.4 3.6 3.6 8-8"/></svg>
+              بدون حساب
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.2 10.4 3.6 3.6 8-8"/></svg>
+              تقدير دون اتصال
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.2 10.4 3.6 3.6 8-8"/></svg>
+              سجل محلي خاص
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <span class="float-stamp" aria-hidden="true">تقدير فقط</span>
+          <div class="hero-glow" aria-hidden="true"></div>
+          <div class="phone-frame">
+            <img class="phone-shot"
+                 src="play/store-listing/assets/screenshots/phone_01_home_ar.png"
+                 width="1080" height="2340" fetchpriority="high"
+                 alt="الشاشة الرئيسية لتطبيق ميزان بالعربية: بطاقات الكهرباء والغاز وآخر التقديرات">
+          </div>
+          <aside class="estimate-slip" aria-label="مثال توضيحي لبطاقة تقدير كهرباء ربع سنوية">
+            <div class="slip-head">
+              <span>تقدير كهرباء ربع سنوي</span>
+              <span class="slip-badge">54M</span>
+            </div>
+            <div class="slip-total">6,886.73 <small>دج</small></div>
+            <ul class="slip-lines">
+              <li><span>الاستهلاك</span><strong>1,200 ك.و.س</strong></li>
+              <li><span>شهريًا</span><strong>≈ 2,295.58 دج</strong></li>
+            </ul>
+            <p class="slip-foot">
+              <span>3 أشهر (90 يومًا)</span>
+              <span>مثال توضيحي</span>
+            </p>
+          </aside>
         </div>
       </div>
-      <img class="hero-art" src="play/store-listing/assets/screenshots/phone_01_home_ar.png"
-           width="1080" height="2340"
-           alt="لقطة من الشاشة الرئيسية لتطبيق ميزان باللغة العربية">
     </section>
 
-    <section id="features">
-      <h2>ماذا يقدّم ميزان؟</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>حاسبات الكهرباء والغاز</h3>
-          <p>تقديرات للتعريفات التدريجية والمزدوجة والشرائح الزمنية، والغاز بالحجم أو الوحدة الحرارية أو قراءة العداد.</p>
-        </article>
-        <article class="card">
-          <h3>تفاصيل شفافة</h3>
-          <p>عرض كل شريحة وسعرها، الرسم الثابت، الرسوم والضرائب، والمجموع التقديري للدفع مع المتوسط الشهري.</p>
-        </article>
-        <article class="card">
-          <h3>سجل ورسوم بيانية</h3>
-          <p>حفظ آخر 50 تقديرًا على جهازك، وإعادة فتحها أو حذفها، مع رسم للمصاريف الشهرية وتوزيع الطاقة.</p>
-        </article>
-        <article class="card">
-          <h3>خمس لغات ومظهر مرن</h3>
-          <p>العربية والإنجليزية والفرنسية والإسبانية والألمانية، مع الوضع الفاتح والداكن وثلاثة خطوط مضمّنة.</p>
-        </article>
-        <article class="card">
-          <h3>خصوصية أولًا</h3>
-          <p>لا حسابات ولا خوادم للمطوّر؛ بياناتك المحلية تبقى على جهازك، والإعلانات تظهر وفق موافقة الخصوصية.</p>
-        </article>
-        <article class="card">
-          <h3>مفتوح المصدر</h3>
-          <p>الكود المصدري متاح على GitHub بموجب رخصة Apache 2.0، مع توثيق كامل لسياسات Google Play.</p>
-        </article>
+    <section class="stats" aria-label="أرقام ميزان">
+      <div class="shell stats-grid">
+        <div class="stat"><strong>5</strong><span>لغات واجهة كاملة</span></div>
+        <div class="stat"><strong>50</strong><span>تقديرًا محفوظًا محليًا</span></div>
+        <div class="stat"><strong>3</strong><span>خطوط مضمّنة</span></div>
+        <div class="stat"><strong>0</strong><span>حسابات أو خوادم للمطوّر</span></div>
       </div>
     </section>
 
-    <section class="disclaimer" role="note">
-      <p><strong>تنبيه:</strong> ميزان أداة تقدير مستقلة، وليست فاتورة رسمية، ولا ترتبط بأي جهة حكومية أو مزوّد خدمة ولا تحظى بتأييدها. النتائج تقديرية للاسترشاد فقط.</p>
-      <p lang="en" dir="ltr"><strong>Disclaimer:</strong> Mizan is an independent estimation tool. It is not an official invoice and is not affiliated with, endorsed by, or connected to any government body or utility provider.</p>
+    <section id="features" class="section features">
+      <div class="shell">
+        <header class="section-head">
+          <h2>حساب واضح، لا أرقام مبهمة.</h2>
+          <p>
+            كل شريحة وكل رسم ظاهر أمامك. اختر الكهرباء أو الغاز أو الاثنين معًا
+            في فاتورة واحدة، واعرف من أين جاء كل دينار.
+          </p>
+        </header>
+
+        <div class="bento">
+          <article class="feature feature-bill">
+            <h3>تفصيل كامل لكل شريحة</h3>
+            <p>
+              اختر التعريفة والقدرة المشتركة وأدخل استهلاكك، ليظهر لك حساب كل شريحة
+              والرسم الثابت والرسوم والضرائب.
+            </p>
+            <div class="bill-lines" aria-label="مثال على تفصيل فاتورة كهرباء">
+              <div class="bill-line">
+                <span class="name">الشريحة 1 <small>125 ك.و.س × 1.7787</small></span>
+                <span class="amount">242.35 دج</span>
+                <div class="bill-bar"><i style="--w: 6%"></i></div>
+              </div>
+              <div class="bill-line">
+                <span class="name">الشريحة 2 <small>125 ك.و.س × 4.1789</small></span>
+                <span class="amount">569.37 دج</span>
+                <div class="bill-bar"><i style="--w: 14%"></i></div>
+              </div>
+              <div class="bill-line">
+                <span class="name">الشريحة 3 <small>750 ك.و.س × 4.8120</small></span>
+                <span class="amount">4,294.71 دج</span>
+                <div class="bill-bar"><i style="--w: 100%"></i></div>
+              </div>
+              <div class="bill-line">
+                <span class="name">الشريحة 4 <small>200 ك.و.س × 5.4796</small></span>
+                <span class="amount">1,304.14 دج</span>
+                <div class="bill-bar"><i style="--w: 31%"></i></div>
+              </div>
+            </div>
+            <div class="bill-summary">
+              <span>المجموع مع الرسم للكهرباء</span>
+              <strong>6,467.73 دج</strong>
+            </div>
+          </article>
+
+          <article class="feature feature-gas">
+            <h3>غاز بالطريقة التي تقيسه بها</h3>
+            <p>
+              أدخل الحجم بالمتر المكعب، أو الطاقة بالوحدات الحرارية، أو قراءتي العداد.
+              واضبط PCS ضمن المدى المسموح.
+            </p>
+            <div class="gas-switch" aria-hidden="true">
+              <span class="active">m³</span>
+              <span>th</span>
+              <span>قراءة العداد</span>
+            </div>
+            <div class="gas-readout">
+              <strong>250 م³</strong>
+              <span class="gas-eq">= 2,362.5 th</span>
+            </div>
+            <p class="gas-total">
+              <span>المجموع للدفع</span>
+              <strong>896.17 دج</strong>
+            </p>
+          </article>
+
+          <article class="feature feature-charts">
+            <h3>سجل ورسوم تفهم اتجاهك</h3>
+            <p>
+              تُحفظ آخر 50 تقديرًا على جهازك، وتتحول إلى رسم شهري ونسبة بين الكهرباء والغاز.
+            </p>
+            <div class="chart-box" aria-hidden="true">
+              <div class="chart-meta">
+                <span>مثال توضيحي</span>
+                <span class="chart-legend">
+                  <span><i class="legend-dot electricity"></i>كهرباء</span>
+                  <span><i class="legend-dot gas"></i>غاز</span>
+                </span>
+              </div>
+              <svg class="chart-svg" viewBox="0 0 360 130" role="img" aria-label="رسم توضيحي للمصاريف الشهرية">
+                <line x1="8" y1="112" x2="352" y2="112" stroke="#d6e9e0" stroke-width="1"/>
+                <line x1="8" y1="76" x2="352" y2="76" stroke="#e6f1ec" stroke-width="1"/>
+                <line x1="8" y1="40" x2="352" y2="40" stroke="#e6f1ec" stroke-width="1"/>
+                <g>
+                  <rect x="24" y="87" width="27" height="25" rx="7" fill="#f3b63f"/>
+                  <rect x="24" y="82" width="27" height="5" rx="2.5" fill="#e86c4b"/>
+                  <rect x="80" y="78" width="27" height="34" rx="7" fill="#f3b63f"/>
+                  <rect x="80" y="74" width="27" height="4" rx="2" fill="#e86c4b"/>
+                  <rect x="136" y="84" width="27" height="28" rx="7" fill="#f3b63f"/>
+                  <rect x="136" y="79" width="27" height="5" rx="2.5" fill="#e86c4b"/>
+                  <rect x="192" y="69" width="27" height="43" rx="7" fill="#f3b63f"/>
+                  <rect x="192" y="63" width="27" height="6" rx="3" fill="#e86c4b"/>
+                  <rect x="248" y="75" width="27" height="37" rx="7" fill="#f3b63f"/>
+                  <rect x="248" y="68" width="27" height="7" rx="3.5" fill="#e86c4b"/>
+                  <rect x="304" y="42" width="27" height="70" rx="7" fill="#f3b63f"/>
+                  <rect x="304" y="33" width="27" height="9" rx="4.5" fill="#e86c4b"/>
+                </g>
+              </svg>
+              <div class="chart-months">
+                <span>جويلية</span>
+                <span>أوت</span>
+                <span>سبتمبر</span>
+                <span>أكتوبر</span>
+                <span>نوفمبر</span>
+                <span>ديسمبر</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature feature-lang">
+            <h3>خمس لغات واتجاه صحيح</h3>
+            <p>
+              عربية أولًا باتجاه RTL كامل، ثم الإنجليزية والفرنسية والإسبانية والألمانية.
+              ثلاثة خطوط مضمّنة ومظهر فاتح أو داكن أو تلقائي.
+            </p>
+            <div class="lang-chips" aria-label="لغات التطبيق">
+              <span class="lang-chip primary">العربية</span>
+              <span class="lang-chip" lang="en" dir="ltr">English</span>
+              <span class="lang-chip" lang="fr" dir="ltr">Français</span>
+              <span class="lang-chip" lang="es" dir="ltr">Español</span>
+              <span class="lang-chip" lang="de" dir="ltr">Deutsch</span>
+            </div>
+            <div class="lang-notes">
+              <div class="lang-note">عربي أولًا واتجاه RTL كامل</div>
+              <div class="lang-note">Cairo · Tajawal · Alyamama</div>
+              <div class="lang-note">فاتح · داكن · حسب النظام</div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="english" class="english" lang="en" dir="ltr">
-      <h2>Mizan in English</h2>
-      <p>Mizan is a free, ad-supported Android app that estimates electricity and gas bills in Algeria. It runs calculations offline, saves up to 50 estimates locally and charts spending by month and energy source.</p>
-      <p>Source code, release notes and contribution guidelines are available on <a href="https://github.com/billelaggab/mizan">GitHub</a> under the <a href="https://github.com/billelaggab/mizan/blob/main/LICENSE">Apache License 2.0</a>.</p>
-      <p>Read the <a href="privacy-policy.html">privacy policy</a> · <a href="https://github.com/billelaggab/mizan/issues">issue tracker</a></p>
+    <section id="how" class="section steps-section">
+      <div class="shell steps-layout">
+        <div class="steps-intro">
+          <h2>ثلاث خطوات إلى رقم أوضح.</h2>
+          <p>بلا تسجيل ولا ربط بحساب. ابدأ بالحاسبة المناسبة لك مباشرة.</p>
+        </div>
+        <ol class="step-list">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <h3>اختر الطاقة</h3>
+              <p>كهرباء، غاز، أو فاتورة مشتركة للاثنين معًا.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <h3>أدخل الاستهلاك</h3>
+              <p>استهلاك الفصل، القدرة المشتركة، الولاية ونوع الاستعمال وطريقة الدفع.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <h3>اقرأ التفصيل</h3>
+              <p>المجموع التقديري للدفع مع الشرائح والرسوم، ويُحفظ تلقائيًا في السجل.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="screens" class="section screens">
+      <div class="shell">
+        <header class="screens-head">
+          <h2>لمحة من داخل التطبيق.</h2>
+          <p>لقطات حقيقية من نسخة أندرويد 1.0.0، بالعربية والإنجليزية وبخط Alyamama.</p>
+        </header>
+        <div class="screen-strip">
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img src="play/store-listing/assets/screenshots/phone_03_electricity_result_ar.png"
+                   width="1080" height="2340" loading="lazy"
+                   alt="شاشة نتيجة الكهرباء: المجموع 6,886.73 دج مع تفصيل الشرائح والرسوم">
+            </div>
+            <figcaption>
+              <strong>تفصيل الكهرباء</strong>
+              <span>كل شريحة وسعرها والرسوم والضرائب</span>
+            </figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img src="play/store-listing/assets/screenshots/phone_05_gas_result_en.png"
+                   width="1080" height="2340" loading="lazy"
+                   alt="English gas result screen showing the 896.17 DA estimate breakdown">
+            </div>
+            <figcaption>
+              <strong>الغاز بواجهة إنجليزية</strong>
+              <span>نفس الوضوح بخمس لغات</span>
+            </figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img src="play/store-listing/assets/screenshots/phone_07_charts_ar.png"
+                   width="1080" height="2340" loading="lazy"
+                   alt="شاشة الرسوم البيانية: المصاريف الشهرية وتوزيع الطاقة بين الكهرباء والغاز">
+            </div>
+            <figcaption>
+              <strong>الرسوم البيانية</strong>
+              <span>المصاريف الشهرية وتوزيع الطاقة</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="section trust">
+      <div class="shell trust-grid">
+        <div class="trust-copy">
+          <h2>مستقل، محلي، وواضح معك.</h2>
+          <p>
+            ميزان لا يطلب حسابًا ولا يرسل تقديراتك إلى خوادم المطوّر. تبقى مدخلاتك
+            وسجلك على جهازك، وتعمل الحاسبات دون اتصال. الإعلانات محدودة وتمر عبر
+            موافقة الخصوصية عندما يقتضي القانون.
+          </p>
+          <div class="trust-actions">
+            <a class="btn btn-solid" href="privacy-policy.html">سياسة الخصوصية</a>
+            <a class="btn btn-outline" href="https://github.com/billelaggab/mizan/issues">الإبلاغ عن مشكلة</a>
+          </div>
+        </div>
+        <aside class="disclaimer-card" role="note" aria-label="تنبيه مهم">
+          <div class="disclaimer-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 8v5"/>
+              <path d="M12 16.5h.01"/>
+            </svg>
+          </div>
+          <h3>تنبيه مهم</h3>
+          <p>
+            ميزان أداة تقدير مستقلة، وليست فاتورة رسمية، ولا ترتبط بأي جهة حكومية
+            أو مزوّد خدمة ولا تحظى بتأييدها. النتائج تقديرية للاسترشاد فقط.
+          </p>
+          <p class="disclaimer-en" lang="en" dir="ltr">
+            <strong>Disclaimer:</strong> Mizan is an independent estimation tool.
+            It is not an official invoice and is not affiliated with, endorsed by,
+            or connected to any government body or utility provider.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="english" class="english-band" lang="en" dir="ltr">
+      <div class="shell english-grid">
+        <div class="english-copy">
+          <h2>Mizan, in plain English</h2>
+          <p>
+            Mizan is a free, ad-supported Android app that estimates electricity
+            and gas bills in Algeria. It works offline, keeps up to 50 estimates
+            on your device and turns them into monthly spending and energy mix charts.
+          </p>
+        </div>
+        <div class="english-links">
+          <a href="https://github.com/billelaggab/mizan">Source on GitHub</a>
+          <a href="privacy-policy.html">Privacy policy</a>
+          <a href="https://github.com/billelaggab/mizan/blob/main/LICENSE">Apache 2.0</a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>© 2026 Billel Aggab · <a href="https://github.com/billelaggab/mizan/blob/main/LICENSE">Apache License 2.0</a></p>
-    <p><a href="privacy-policy.html">Privacy policy</a> · <a href="https://github.com/billelaggab/mizan">GitHub</a> · <a href="https://github.com/billelaggab/mizan/issues">Issues</a></p>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <a class="footer-brand" href="#top">
+          <img src="play/store-listing/assets/play_icon_512.png" width="38" height="38" alt="">
+          <span>ميزان</span>
+        </a>
+        <nav class="footer-links" aria-label="روابط المستودع">
+          <a href="#features">المزايا</a>
+          <a href="#screens">الشاشات</a>
+          <a href="privacy-policy.html">سياسة الخصوصية</a>
+          <a href="https://github.com/billelaggab/mizan">GitHub</a>
+          <a href="https://github.com/billelaggab/mizan/releases">الإصدارات</a>
+          <a href="https://github.com/billelaggab/mizan/issues">المسائل</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Billel Aggab. الكود مرخّص بموجب Apache License 2.0.</p>
+        <p>الخطوط المضمّنة: Cairo · Tajawal · Alyamama — رخصة SIL OFL 1.1.</p>
+      </div>
+    </div>
   </footer>
 </body>
 </html>
